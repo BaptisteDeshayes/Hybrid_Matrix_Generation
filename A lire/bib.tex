@@ -1,7 +1,8 @@
-% Utilise la generation de matrice pour les probleme binaire quadratique, et se rend compte que cela marche mieux sur 
-% des structure en bloc. Propose donc aussi des décompositions pour avoir ces structure
+% Utilise la generation de matrice pour trouver unemeilleur borne au probleme binaire quadratique, 
+% et se rend compte que cela marche mieux sur des structures en bloc. 
+% Propose donc aussi des décompositions pour avoir ces structures
 
-% Lecture et compréhension pas finis
+% Compréhension pas finis
 
 @article{bettiol:hal-03577349,
   TITLE = {{Mining for diamonds-Matrix generation algorithms for binary quadratically constrained quadratic problems}},
@@ -21,7 +22,13 @@
 
 
 
-% Pas lu
+% Présente comment transformer un probleme QBO en QUBO car ils disent que les QUBO c'est bien en quantique
+% Leur premiere idée et de tranformer les contrainte en un polynome positive (dans le cas d'un problelme en max)
+% que si toute les contraintes sont respecté.
+% La deuixeme methote penalise les contraintes violé, mais pas separement. Elle exploite les contraintes ayant
+% les même variables. Ceux qui permet de mettre moins de contrainte dans la fonction objective 
+
+% Lecture (Lu I, II, et III) et compréhension pas finis
 
 @misc{desantis2024optimizedquboformulationmethods,
       title={Optimized QUBO formulation methods for quantum computing}, 
