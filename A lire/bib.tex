@@ -24,11 +24,14 @@
 
 % Présente comment transformer un probleme QBO en QUBO car ils disent que les QUBO c'est bien en quantique
 % Leur premiere idée et de tranformer les contrainte en un polynome positive (dans le cas d'un problelme en max)
-% que si toute les contraintes sont respecté.
+% que si toute les contraintes sont respecté. Cela permet contraintrement a une relaxation classique de reduire au 
+% maximum le nombre de variable d'ecart.
 % La deuixeme methote penalise les contraintes violé, mais pas separement. Elle exploite les contraintes ayant
-% les même variables. Ceux qui permet de mettre moins de contrainte dans la fonction objective 
+% les même variables. Ceux qui permet de mettre moins de contrainte dans la fonction objective.
+%
+% Details au fur et mesure les techniques en les approffondissant et ls changes un peu pour des cas particulier.
 
-% Lecture (Lu I, II, et III) et compréhension pas finis
+%  Compréhension pas finis
 
 @misc{desantis2024optimizedquboformulationmethods,
       title={Optimized QUBO formulation methods for quantum computing}, 
@@ -42,7 +45,11 @@
 
 
 
-% Pas lu
+% Présente un algorithme de B&B et un alrogrithme basé sur le lagrangien, ou toute résolution de QUBO est faite
+% par quantique (il utilise l'ordinateur quantique en boite noir). Ils proposent plsuieurs branchment possible. 
+% Ils surestiment (en connaissance de cause) les capacité de l'ordinateur quantique, 
+
+% Compréhension pas finis
 
 @misc{ronagh2018solvingconstrainedquadraticbinary,
       title={Solving constrained quadratic binary problems via quantum adiabatic evolution}, 
