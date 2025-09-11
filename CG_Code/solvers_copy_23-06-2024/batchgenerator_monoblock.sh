@@ -1,0 +1,34 @@
+#!/bin/bash
+
+INSTANCES=../../instances/sonet/slimsonet/*
+BLOCKS=../../blocks/sonet/monoblocksonets/*
+out_path=../../output/sonet/arrow-fat/monoblock/
+path_arrowinst=../../instances/sonet/arrow-fat/
+
+pp='1'
+bigm='1'
+es='1'
+popu='0'
+addallcols='0'
+msdel='2'
+onecol='0'
+swap='0'
+seed='0'
+
+
+for inst in $INSTANCES; do
+	NEW_INST=$(echo ${inst} | rev | cut -d'/' -f-1 | rev )	
+	NEW_INST=${NEW_INST%.*}
+	#echo $NEW_INST
+	for block in $BLOCKS; do
+		NEW_BLOCK=$(echo ${block} | rev | cut -d'/' -f-1 | rev )
+		NEW_BLOCK=${NEW_BLOCK%.*}
+		#echo $NEW_BLOCK
+		if [[ $NEW_INST == "${NEW_BLOCK}"* ]]; then
+			for k in 1 2 3 4 5 6 7 8 9 10; do
+				string="./cpsolver $inst $block $out_path${NEW_INST}_${k}_${seed}_${es}_${msdel}.txt $pp $bigm $es $popu $addallcols $msdel $onecol $swap $k $seed $path_arrowinst"
+				echo $string
+			done
+		fi	
+	done
+done
