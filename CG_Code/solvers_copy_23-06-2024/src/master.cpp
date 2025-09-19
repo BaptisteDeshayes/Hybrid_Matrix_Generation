@@ -455,7 +455,6 @@ void master::solve(){
 	status = CPXlpopt (env, lp);
 //	debug
 	// cout << "master. " << CPXgetstat(env,lp) << endl;
-
 	if ( status ) {
 		cout<<"failed to solve the master. Problem = " << pb->name <<endl;
 	}
