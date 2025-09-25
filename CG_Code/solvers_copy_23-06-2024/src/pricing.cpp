@@ -4,6 +4,7 @@ using std::endl;
 #include "pricing.h"
 #include <math.h>
 
+
 //#include <assert.h>
 
 #define sgn(a) ((a) >= (0) ? (1) : (-1))
@@ -199,83 +200,130 @@ double pricing::getredcost(int l){//ha senso che sia qui dentro.
 }
 
 /////////////////
-//solve:
-void pricing::solve(int l){
-	terminate=0;
-	if (populate || earlystop){
-		status=setcutup(duals_conv);
-		if(status) cerr << "failed to set cut up" << endl;
-	}//endif populate
+// --- Résolution via CPLEX ---
+void pricing::solve_cplex() {
+    terminate = 0;
 
-	if(!pricingint){
-		status = CPXsetintparam(env, CPXPARAM_OptimalityTarget, 3);
-		status = CPXsetintparam(env, CPX_PARAM_QTOLININD, 1);//on these coefficients pay attention
-	}
-	status = CPXmipopt(env, lp);
-	//debug
-	//cout << CPXgetstat(env,lp) << endl;
-	if ( status ) {
-		fprintf (stderr, "Failed to optimize pricing problem. Error= %d\n",status);
-	}
+    if (populate || earlystop) {
+        status = setcutup(duals_conv);
+        if (status) cerr << "failed to set cut up" << endl;
+    }
 
-	status = CPXgetstat(env, lp);
-	if (status==103){//that is, infeasible
-//		cout << "block number : " << l << " ";
-//		cout << "optimality condition!" << endl;
-		terminate=1;
-	}
-	if (earlystop){
-		if (status==107||status==108){
-			cout << "timelimit reached (pricing), instance: " << pb->name << endl;
-			status=CPXgetbestobjval(env, lp, &bestbound);
-			if (status) cerr << "failed to set bestbound" <<endl;
-			alert=1;
-		}
-	}//endif earlystop
-	else{//else= if not earlystop
-		if (status==108){
-			cout << "timelimit reached (pricing), instance: " << pb->name << endl;
-			status=CPXgetbestobjval(env, lp, &bestbound);
-			if (status) cerr << "failed to set bestbound" <<endl;
-			alert=1;
-		}
-	}//endelse_earlystop
+    if (!pricingint) {
+        status = CPXsetintparam(env, CPXPARAM_OptimalityTarget, 3);
+        status = CPXsetintparam(env, CPX_PARAM_QTOLININD, 1);
+    }
 
-//if feasible:
-	if (!terminate){
-//now it solved and it is time ti get the solution pool.
-		if(populate){
-			status = CPXpopulate (env, lp);
-		if(status) cerr << "failed to call populate" << endl;
-		}//endif populate
+    // Résolution CPLEX
+    status = CPXmipopt(env, lp);
+    if (status) {
+        fprintf(stderr, "Failed to optimize pricing problem. Error= %d\n", status);
+    }
 
-//update xopt and sol:
-//if not feasible I do NOT update them!
-//so getredcost do not change, because both solpricing and duals of master do not change.
-// hence, redcost remains <0 and I have to add another flag (given by terminate!=0) to interrupt the cycle.
-//store them in structures which will be copied into other ones if needed. They simply contain 
-//the values after the current optimization.
+    status = CPXgetstat(env, lp);
+    if (status == 103) { // infeasible
+        terminate = 1;
+        return;
+    }
 
-//optvalue
-		status=CPXgetobjval(env, lp, &solpricing);
-		if(status) cout << "failed getsol pricing" << endl;
-//opt vector
-		status= CPXgetx(env, lp, xoptpricing, 0, CPXgetnumcols(env, lp)-1);
-		if (status){
-			cout << "type of problem solution: " << CPXgetstat(env, lp) << endl;
-			cout << "Error in getx_ pricing. Status = " << status << endl;
-		}
+    if (earlystop && (status == 107 || status == 108)) {
+        cout << "timelimit reached (pricing), instance: " << pb->name << endl;
+        status = CPXgetbestobjval(env, lp, &bestbound);
+        if (status) cerr << "failed to set bestbound" << endl;
+        alert = 1;
+    }
 
-		for(int i=0;i<dimblock;i++){
-			xoptblock[i]=xoptpricing[blockindices[i]];
-		}//endfor i
+    if (!terminate) {
+        if (populate) {
+            status = CPXpopulate(env, lp);
+            if (status) cerr << "failed to call populate" << endl;
+        }
 
-	}//endif_notterminate=> call populate, store opt val and vector
-	 return;
+        // Récupération de la solution
+        status = CPXgetobjval(env, lp, &solpricing);
+        if (status) cout << "failed getsol pricing" << endl;
 
-}//end solve
-/////
+        status = CPXgetx(env, lp, xoptpricing, 0, CPXgetnumcols(env, lp) - 1);
+        if (status) {
+            cout << "type of problem solution: " << CPXgetstat(env, lp) << endl;
+            cout << "Error in getx_ pricing. Status = " << status << endl;
+        }
+
+        for (int i = 0; i < dimblock; i++) {
+            xoptblock[i] = xoptpricing[blockindices[i]];
+        }
+    }
+}
+
+// --- Résolution via Python / Quantum Solver ---
+void pricing::solve_quantum() {
+    terminate = 0;
+
+    // Export du LP
+    status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
+    if (status) {
+        cerr << "Erreur export LP" << endl;
+        terminate = 1;
+        return;
+    }
+
+    // Appel du script Python
+    system("~/qantumenv/bin/python3.12 src/quantum_solve.py ");
+
+    double energy = 0.0;
+    auto sol = read_quantum_solution("quantum_solution.txt", energy);
+
+    if (sol.empty()) {
+        cerr << "Aucune solution lue depuis quantum_solution.txt" << endl;
+        terminate = 1;
+        return;
+    }
+	solpricing = energy;
+    cout << "Énergie solution = " << energy << endl;
+
+    // Initialiser toutes les variables à 0
+    for (int i = 0; i < CPXgetnumcols(env, lp); i++) {
+        xoptpricing[i] = 0.0;
+    }
+
+    // Remplir avec la solution Python
+    for (auto &kv : sol) {
+        string var = kv.first;
+        int value = kv.second;
+
+        if (var[0] == 'x') {
+            int idx = stoi(var.substr(1)) - 1; // x1 -> index 0
+            if (idx >= 0 && idx < CPXgetnumcols(env, lp)) {
+                xoptpricing[idx] = (double)value;
+            }
+        }
+    }
+
+    // Mettre à jour xoptblock
+    for (int i = 0; i < dimblock; i++) {
+        xoptblock[i] = xoptpricing[blockindices[i]];
+    }
+}
+
 ////
+
+unordered_map<string,int> pricing::read_quantum_solution(const string& filename, double &energy) {
+    unordered_map<string,int> solution;
+    ifstream infile(filename);
+    string var;
+    double val;
+
+    while (infile >> var >> val) {
+        if (var == "energy") {
+            energy = val;
+        } else {
+            solution[var] = (int)val;
+        }
+    }
+    return solution;
+}
+
+
 //getx
 double* pricing::getx(int l){
 	return xoptblock;
@@ -336,6 +384,8 @@ double pricing::getbestbound(){
 int* pricing::getblockindices(){
 	 return blockindices;
 }//end getbestbound
+
+
 
 //////////////////
 //end of file

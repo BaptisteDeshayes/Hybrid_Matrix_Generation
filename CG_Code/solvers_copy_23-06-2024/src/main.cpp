@@ -90,6 +90,7 @@ int main(int argc, char** argv) {
                 //cout << "xopt [" << i <<"] = " << xopt[i] << endl;
 	}
 	writer.close();
+	cout << "sol = " << sol << endl ;
 	return 0;
 }//end main.
 

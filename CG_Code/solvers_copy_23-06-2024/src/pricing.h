@@ -6,6 +6,8 @@ using namespace std;
 #include "parameters.h"
 #include "globalvariables.h"
 #include "qinstance.h"
+#include <fstream>
+#include <unordered_map>
 
 //class qinstance;
 
@@ -28,7 +30,8 @@ public:
 	void openblock(int);
 	void closeblock(int);
 	double getredcost(int);
-	void solve(int);
+	void solve_cplex();
+	void solve_quantum();
 
 	double* getx(int);
 
@@ -37,6 +40,9 @@ public:
 	//debug methods:
 	int write();
 	int write(char*);
+
+	//read the solution writted by the python file
+	unordered_map<string,int> read_quantum_solution(const string& filename, double &energy);
 
 	int getalert();
 	int getterminate();
