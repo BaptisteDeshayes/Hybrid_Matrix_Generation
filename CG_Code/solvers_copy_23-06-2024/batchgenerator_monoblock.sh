@@ -1,9 +1,9 @@
 #!/bin/bash
 
-INSTANCES=../../instances/sonet/slimsonet/*
-BLOCKS=../../blocks/sonet/monoblocksonets/*
-out_path=../../output/sonet/arrow-fat/monoblock/
-path_arrowinst=../../instances/sonet/arrow-fat/
+INSTANCES=../sonet/slimsonet/*
+BLOCKS=../blocks/monoblocksonets/*
+out_path=../output/monoblock/result.csv
+path_arrowinst=../sonet/output/
 
 pp='1'
 bigm='1'
