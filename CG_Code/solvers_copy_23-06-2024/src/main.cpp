@@ -75,6 +75,13 @@ int main(int argc, char** argv) {
 	tol = TOL_GLOB;
 	timelim = TIMELIMIT;
 
+	 // --- écrire l'entête CSV ---
+    writer << "output_name;par_pricing;BIGM_perc;earlystop;populate;addallcols;"
+           << "masterdel;onecol;swap_param;kframe;seed;pb_density;"
+           << "sol;k;dimlast;cputime;time_master;time_total_master;"
+           << "time_pricing;time_total_pricing"
+           << endl;
+
 	//BIGM = 0;
 	int n = pb.n;
 	pb.solve(par_pricing);

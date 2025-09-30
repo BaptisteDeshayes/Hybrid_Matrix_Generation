@@ -1,5 +1,5 @@
 \ENCODING=ISO-8859-1
-\Problem name: ../sonet (copia)/slimsonet/ins.16.v1_nc_qc.lp
+\Problem name: ../sonet/slimsonet/ins.16.v1_nc_qc.lp
 
 Minimize
  obj: - 19 x1 - 5 x3 - 56 x6 - 22 x10 - 758 x15 - 230 x21 - 213 x28 - 37 x36

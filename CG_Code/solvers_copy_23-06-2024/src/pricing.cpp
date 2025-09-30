@@ -202,6 +202,7 @@ double pricing::getredcost(int l){//ha senso che sia qui dentro.
 /////////////////
 // --- Résolution via CPLEX ---
 void pricing::solve_cplex() {
+	cout << "Classic solve for pricing" << endl ;
     terminate = 0;
 
     if (populate || earlystop) {
@@ -258,7 +259,7 @@ void pricing::solve_cplex() {
 // --- Résolution via Python / Quantum Solver ---
 void pricing::solve_quantum() {
     terminate = 0;
-
+	cout << "Quantum solve for pricing" << endl ;
     // Export du LP
     status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
     if (status) {
@@ -279,7 +280,7 @@ void pricing::solve_quantum() {
         return;
     }
 	solpricing = energy;
-    cout << "Énergie solution = " << energy << endl;
+    //cout << "Énergie solution = " << energy << endl;
 
     // Initialiser toutes les variables à 0
     for (int i = 0; i < CPXgetnumcols(env, lp); i++) {

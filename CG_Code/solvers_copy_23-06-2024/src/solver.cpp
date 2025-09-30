@@ -243,7 +243,6 @@ void solveCPR(qinstance* pb, int par_pricing) {
             }
 
             //vediamo se basta o bisogna fare di più
-            cout << "Resolution du pricing... " << endl;
             sub_gosolver = clock();
             //sub->solve_cplex();
             sub->solve_quantum();
@@ -253,7 +252,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
             if (!populate) {
                 //get red cost
                 red_cost = sub->getredcost(l);
-                cout << "Coup réduit : " << red_cost << endl;
+                cout << "Reduce cost: " << red_cost << endl;
 				//Useful verification if we use the software to do the pricing
                 if (red_cost >= 0) {
                     cout << "Verification du coup réduit avec Cplex" << endl;
