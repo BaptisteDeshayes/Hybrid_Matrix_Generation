@@ -588,6 +588,7 @@ qinstance::qinstance(char* sourcename, char* blockdataname, int _kframe, int see
             //cout << outname << endl;
             status= CPXwriteprob(env,lp, outname.c_str(), NULL);
             if ( status ) {
+				cout << status << endl ;
                 cout << "failed to write the new arrow lp problem"<<endl;
             }
         }
