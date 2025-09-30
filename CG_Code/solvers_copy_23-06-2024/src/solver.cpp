@@ -244,8 +244,8 @@ void solveCPR(qinstance* pb, int par_pricing) {
 
             //vediamo se basta o bisogna fare di più
             sub_gosolver = clock();
-            //sub->solve_cplex();
-            sub->solve_quantum();
+            sub->solve_cplex();
+            //sub->solve_quantum();
             sub_stop = clock();
             time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
 
