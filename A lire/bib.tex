@@ -97,7 +97,8 @@
 
 
 % Benchmark de la generation de colonne avec quatum annealing
-% Ca marche super bien !
+% Ca marche super bien mais s'arrete beaucoup trop tot et n'a donc pas une CG deterministe 
+% C'est les japonais qui ont essayé l'algo de bettiol
 
 @article{Hirama_2023,
    title={Efficient Algorithm for Binary Quadratic Problem by Column Generation and Quantum Annealing},
@@ -154,7 +155,6 @@ series = {GECCO '24 Companion}
 
 
 
-% Pas finis
 
 % Try to explain and predict wich type of problem in QUBO are specially good to be solved witg QA
 % They conclued by say QA works better for problem without constraint
@@ -167,4 +167,19 @@ series = {GECCO '24 Companion}
   year         = {2024},
   eprint       = {2408.00570},
   url          = {https://arxiv.org/html/2408.00570v1}
+}
+
+
+% Talk about two type of quantum algorithm in operationnal research, annealing-based quantum computing and the gate-model quantum computing
+% Explain the differecne and there principe. 
+%Conclued with 5 points (No new probleme can be solve, some probleme can be solve faster, writte a QA is non trivial, only for specific problem and more powerfull with classical computing)
+
+@misc{klug2024quantumoptimizationalgorithmsoperations,
+      title={Quantum Optimization Algorithms in Operations Research: Methods, Applications, and Implications}, 
+      author={Florian Klug},
+      year={2024},
+      eprint={2312.13636},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph},
+      url={https://arxiv.org/abs/2312.13636}, 
 }
