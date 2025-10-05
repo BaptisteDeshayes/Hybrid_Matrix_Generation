@@ -1,7 +1,7 @@
 #!/bin/bash
 
-INSTANCES=../sonet/slimsonet/*
-BLOCKS=../blocks/separatesonets/*
+INSTANCES=../../../instances/sonet/slimsonet/*
+BLOCKS=../../../instances/blocks/monoblocksonets/*
 out_path=../output/multiblock/result
 path_arrowinst=../sonet/output/
 
