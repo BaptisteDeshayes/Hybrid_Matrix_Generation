@@ -156,7 +156,6 @@ void solveCPR(qinstance* pb, int par_pricing) {
 
         old_sol = sol;
         sol = ms->getsol();
-
         //xoptmaster = ms->getx();
         //cout << "xopt master: " << endl;
         //for (i = 0; i < n; i++) {
@@ -169,9 +168,9 @@ void solveCPR(qinstance* pb, int par_pricing) {
         master_stop = clock();
         time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
 
-        //qui fare ciclo for sui blocchi l, che aggiorni la f.o., risolva
+        //here loop for on the l blocks, which update the fo, solve
         columncounter = 0;
-        //fare uno shuffle per non iniziare sempre dal primo
+        //do a shuffle so you don't always start with the first one
         for (i = 0; i < nblocks; i++) {
             orderblocks[i] = i;
         }

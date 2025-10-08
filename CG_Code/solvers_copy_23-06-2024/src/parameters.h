@@ -3,7 +3,7 @@
 #define TOL_GLOB 1e-7 				//the tolerance for the DW cycle. Va bene che sia minore dell'epsilon che ho messo nel cutup!
 #define MAXITER 100000				//fixed maximum number of SD iterations
 //aumentarlo un po? Che arrivi anche a 50000, tanto che problema c'è?
-#define TIMELIMIT 36000				//fixed maximum timelimit
+#define TIMELIMIT 3600				//fixed maximum timelimit; i changed to 1h but before it was 10h
 #define TIMELIMIT_PRICING 10800			//fixed timelimit for the pricing program
 #define TOL_REMOVE_EXTR_POINTS 1e-11		//tolerance for the "column dropping rule"
 #define TOL_REDCOSTS 1e-3                       //tolercance to count the vars with +ve red cost to eliminate

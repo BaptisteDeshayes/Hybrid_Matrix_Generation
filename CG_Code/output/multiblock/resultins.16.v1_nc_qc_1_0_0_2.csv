@@ -1,0 +1,2 @@
+output_name;par_pricing;BIGM_perc;earlystop;populate;addallcols;masterdel;onecol;swap_param;kframe;seed;pb_density;sol;k;dimlast;cputime;time_master;time_total_master;time_pricing;time_total_pricing
+../output/multiblock/resultins.16.v1_nc_qc_1_0_0_2.csv;1;1;0;0;0;2;0;0;1;0;0.084371;-155482;21;195;0.274032;0.042907;0.044705;0.189794;0.219959

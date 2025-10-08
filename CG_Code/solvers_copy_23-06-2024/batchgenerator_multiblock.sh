@@ -1,13 +1,13 @@
 #!/bin/bash
 
 INSTANCES=../../../instances/sonet/slimsonet/*
-BLOCKS=../../../instances/blocks/monoblocksonets/*
+BLOCKS=../../../instances/blocks/separatesonets/*
 out_path=../output/multiblock/result
 path_arrowinst=../sonet/output/
 
 pp='1'
 bigm='1'
-es='1'
+es='0'
 popu='0'
 addallcols='0'
 msdel='2'
