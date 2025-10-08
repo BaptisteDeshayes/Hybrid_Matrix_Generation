@@ -79,7 +79,7 @@ def parse_lp_objective(lp_file):
 #BinaryQuadraticModel(terme linéaire, terme quadratic, terme constant, type de la variable (SPIN pou -1/1 ou BINARY))
 #bqm = dimod.BinaryQuadraticModel(linear, quadratic, 0.0, vartype=dimod.BINARY)
 bqm = lp_to_bqm("pricing_problem.lp")
-
+#bqp = lp_to_bqm("test2.lp")
 
 # Choix du simulateur (ici simulation d'annealing)
 sampler = SimulatedAnnealingSampler()
