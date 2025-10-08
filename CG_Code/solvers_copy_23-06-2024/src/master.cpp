@@ -453,6 +453,8 @@ int master::write(char* newname){
 void master::solve(){
 //solve
 	status = CPXlpopt (env, lp);
+
+	ms->write((char*)"master_final_multi.lp");
 //	debug
 	// cout << "master. " << CPXgetstat(env,lp) << endl;
 	if ( status ) {
@@ -504,6 +506,8 @@ void master::solve(){
 
 	delete[] dj;
 
+	
+
 	return;
 }//end solve
 
@@ -511,13 +515,13 @@ void master::solve(){
 /////////////////////////////////////////////////////////////////////////
 //Addcol
 //so that I have Y - sum mu Y_0 =0
-void master::addcol( double* xp, int l){//xp ha dim pari alla dim del blocco l
+void master::addcol( double* xp, int l){//xp has dim equal to the block dim l
 	int i,j;
 	rcmaster.push_back(0);
         rchistory.push_back(0);
 	dimmu++;//colonne mu totali.
-	dimmubl[l]++;//vettore di dim mu dim per ogni blocco...che non cancello al momento quando tolgo colonne perché non ci sono ancora arrivato
-	sprintf(muname[0],"mu_b%d_%d",l,dimmubl[l]);//che in realtà se cancello colonne i nomi si ripetono.... allora non abbasso dimmubl quando cancello colonne e ok!
+	dimmubl[l]++;//vector of size mu dim for each block... which I’m not deleting for now when I remove columns, because I haven’t gotten to that part yet.
+	sprintf(muname[0],"mu_b%d_%d",l,dimmubl[l]);//that actually if I delete columns the names will repeat... then I won’t lower dimmubl when I delete columns, and ok!
 
 	int count=0;
 	int cmatbeg[]={0};

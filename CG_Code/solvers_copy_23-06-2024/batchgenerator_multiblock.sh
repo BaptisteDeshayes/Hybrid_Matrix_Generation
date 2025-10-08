@@ -2,12 +2,12 @@
 
 INSTANCES=../../../instances/sonet/slimsonet/*
 BLOCKS=../../../instances/blocks/separatesonets/*
-out_path=../output/multiblock/result
-path_arrowinst=../sonet/output/
+out_path=../../../instance/output/sonet/arrow_fat_mu/
+path_arrowinst=../../../instances/sonet/arrow_fat_mu/
 
 pp='1'
 bigm='1'
-es='0'
+es='1'
 popu='0'
 addallcols='0'
 msdel='2'
@@ -26,7 +26,7 @@ for inst in $INSTANCES; do
 		#echo $NEW_BLOCK
 		if [[ $NEW_INST == "${NEW_BLOCK}"* ]]; then
 			for k in 1 2 3 4 5 6 7 8 9 10; do
-				string="./cpsolver $inst $block $out_path${NEW_INST}_${k}_${seed}_${es}_${msdel}.csv $pp $bigm $es $popu $addallcols $msdel $onecol $swap $k $seed $path_arrowinst"
+				string="./cpsolver $inst $block $out_path${NEW_INST}_${k}_${seed}_${es}_${msdel}.txt $pp $bigm $es $popu $addallcols $msdel $onecol $swap $k $seed $path_arrowinst"
 				echo $string
 			done
 		fi	

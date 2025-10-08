@@ -182,7 +182,6 @@ void solveCPR(qinstance* pb, int par_pricing) {
             l = orderblocks[l_ind];
             //cout << "l= " << l << endl;
             dimblock = pb->sizes[l];
-
             //case addallcolumns:
             if (dimblock <= addallcols) {
                 if (j == 0) {
@@ -207,9 +206,9 @@ void solveCPR(qinstance* pb, int par_pricing) {
             sub->setduals_conv(duals_conv);
             sub->setDuals_matrix(Duals_matrix);
             //debug
-            //scrivo i costi duali del master e dopo chg obj scrivo il pricing per vedere se li scrive uguali
+            //I write the dual costs of the master and after chg obj I write the pricing to see if he writes them equal
             //for (i = 0; i < pb->sizes[l]; i++) {
-            //    for (j = 0; j <= i; j++) {
+            //   for (j = 0; j <= i; j++) {
             //        cout << "duals[" << i << "][" << j << "] = " << Duals_matrix[i][j] << endl;
             //    }
             //    cout << "last dual = " << duals_conv << endl;
@@ -218,7 +217,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
             //start working on pricing problem
             //prepare pricing for block l:
             //chg obj:
-            sub->chgobj(l); // aggiorna i valori di quel blocco
+            sub->chgobj(l); // update the values of that block
 
             //debug:
             //sub->write("pricing.lp");
@@ -241,9 +240,9 @@ void solveCPR(qinstance* pb, int par_pricing) {
                 }
             }
 
-            //vediamo se basta o bisogna fare di più
+            //let's see if enough is enough or more needs to be done
             sub_gosolver = clock();
-            sub->solve_cplex();
+            sub->solve_cplex(l);
             //sub->solve_quantum();
             sub_stop = clock();
             time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
@@ -251,11 +250,11 @@ void solveCPR(qinstance* pb, int par_pricing) {
             if (!populate) {
                 //get red cost
                 red_cost = sub->getredcost(l);
-                cout << "Reduce cost: " << red_cost << endl;
-				//Useful verification if we use the software to do the pricing
+                cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
+				//Useful verification if we use the qauntum software to do the pricing
                 if (red_cost >= 0) {
                     cout << "Verification du coup réduit avec Cplex" << endl;
-                    sub->solve_cplex();
+                    sub->solve_cplex(l);
 					red_cost = sub->getredcost(l);
                     cout << "     Coup réduit après verification : " << red_cost << endl;
                 }
