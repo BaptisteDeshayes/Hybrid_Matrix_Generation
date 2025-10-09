@@ -70,7 +70,7 @@ int main(int argc, char** argv) {
 	}
 	
 	ofstream writer(output_name);
-        qinstance pb(input_name, blockfile, kframe, seed);
+    qinstance pb(input_name, blockfile, kframe, seed);
 	maxit = MAXITER;
 	tol = TOL_GLOB;
 	timelim = TIMELIMIT;
