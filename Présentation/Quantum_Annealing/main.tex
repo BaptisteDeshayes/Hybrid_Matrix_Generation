@@ -1,0 +1,281 @@
+\documentclass[xcolor=dvipsnames,table]{beamer}
+
+% ---------------------------------------
+% === Encodage & langues ===
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ---------------------------------------
+% === Maths ===
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{braket}      % notations quantiques
+\usepackage{stmaryrd}    % crochets spéciaux
+
+% ---------------------------------------
+% === Graphiques ===
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tikz}
+
+% ---------------------------------------
+% === Tableaux & texte ===
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{microtype}
+
+% ---------------------------------------
+% === Thème Beamer ===
+\mode<presentation>{
+  \definecolor{colortexto}{RGB}{0,0,0}
+  \setbeamertemplate{background canvas}[vertical shading][bottom=white!10,top=white!10]
+  \setbeamercolor{normal text}{fg=colortexto}
+  \usetheme{Madrid}
+}
+
+% ---------------------------------------
+% === Informations du document ===
+\title{Quantum Annealing}
+\author[Deshayes Baptiste]{\textbf{Deshayes Baptiste}}
+\institute[]{Université Sorbonne Paris Nord}
+\date{\textbf{15/10/2025}}
+\logo{\includegraphics[width=2cm]{image/LogoUSPN.png}}
+
+% ---------------------------------------
+\begin{document}
+
+% === PAGE DE TITRE ===
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% === TABLE DES MATIÈRES ===
+\begin{frame}{Summary}
+    \setbeamerfont{subsection in toc}{size=\small}
+    \tableofcontents
+\end{frame}
+
+% ------------------------------------------
+\section{Introduction}
+
+\begin{frame}{QUBO \& Hamiltonian}
+\begin{columns}
+
+\column{.45\textwidth}
+\begin{block}{Quadratic Unconstrained Binary Problem (QUBO)}
+    \[
+    f(x) = x^{t}Qx = \sum_i Q_{ii}x_i + \sum_{i>j} Q_{ij}x_i x_j
+    \]
+\end{block}
+
+\begin{block}{Hamiltonian (Ising Model)}
+    \[
+    H = \sum_i h_i\sigma_i + \sum_{i>j} J_{ij}\sigma_i\sigma_j
+    \]
+\end{block}
+
+\begin{block}{Change of variable}
+    \begin{enumerate}
+        \item $x_i = \frac{s_i+1}{2}$
+        \item $s_i = 1 - 2x_i$
+    \end{enumerate}
+\end{block}
+
+\column{.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=5cm]{image/ObjFunc.PNG}
+\caption{Objective function visualization}
+\end{figure}
+
+\end{columns}
+\end{frame}
+
+% ------------------------------------------
+\section{Quantum Annealing}
+
+\subsection{Tunnel Effect}
+\begin{frame}{Tunnel Effect}
+\begin{figure}
+\centering
+\includegraphics[height=7cm]{image/tunnelEffect.PNG}
+\caption{State of departure}
+\end{figure}
+\end{frame}
+
+% ------------------------------------------
+\subsection{Annealing Process}
+
+\begin{frame}{Annealing Process}
+\begin{figure}
+\centering
+\includegraphics[width=0.3\textwidth]{image/annealing1.PNG}\hfill
+\includegraphics[width=0.3\textwidth]{image/annealing2.PNG}\hfill
+\includegraphics[width=0.3\textwidth]{image/annealing3.PNG}
+\caption{Annealing process steps}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Annealing Process}
+\begin{columns}[c]
+  \begin{column}{0.4\textwidth}
+    \begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{image/annealing_energy.png}
+    \caption{Energy evolution during annealing}
+    \end{figure}
+  \end{column}
+  
+  \begin{column}{0.6\textwidth}
+    \begin{block}{Mathematical description}
+    \[
+    H = -A(s) H_I + B(s) H_F,
+    \]
+    where
+    \[
+    H_I = \sum_i \sigma_i, \quad
+    H_F = \sum_i h_i \sigma_i + \sum_{i>j} J_{ij}\sigma_i\sigma_j
+    \]
+    with
+    \[
+    A(s): 1 \to 0, \quad
+    B(s): 0 \to 1, \quad 0 \le s \le 1
+    \]
+    \end{block}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Annealing Process}
+\begin{figure}
+\centering
+\includegraphics[width=0.3\textwidth]{image/annealing1.PNG}\hfill
+\includegraphics[width=0.3\textwidth]{image/annealing2.PNG}\hfill
+\includegraphics[width=0.3\textwidth]{image/annealing3.PNG}
+\caption{Annealing process visualization}
+\end{figure}
+
+
+\begin{block}{Physical interpretation}
+\textbf{Initial Hamiltonian} ($H_I$) — The lowest-energy state of $H_I$ occurs when all qubits are in a superposition of $\ket{0}$ and $\ket{1}$.  
+
+
+\vspace{0.6em}
+
+\textbf{Final Hamiltonian} ($H_F$) — The lowest-energy state of $H_F$ corresponds to the solution of the problem being solved.  
+It represents a classical state including qubit biases and couplings between qubits.  
+\end{block}
+\end{frame}
+
+\begin{frame}{Annealing Process}
+\begin{figure}
+\centering
+\includegraphics[width=0.3\textwidth]{image/4states.png}
+\caption{Energy diagram of four states}
+\end{figure}
+
+\begin{block}{How is it done?}
+\begin{enumerate}
+    \item \textbf{Adjust the coefficients:} Tune the coupling strength between two qubits using control currents that modify their mutual interaction during the annealing process.
+     
+    \item \textbf{Add the quadratic terms:} Gradually entangle the qubits by increasing the couplings while reducing the transverse field, making their states progressively dependent on each other.
+\end{enumerate}
+
+\href{https://docs.dwavequantum.com/en/latest/quantum_research/annealing.html#qpu-annealing}{\textcolor{blue}{D-Wave documentation}}
+\end{block}
+\end{frame}
+
+% ------------------------------------------
+\subsection{Limits}
+\begin{frame}{Limits}
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{image/RealQUBO.png}
+\caption{Example of a complex QUBO landscape}
+\end{figure}
+
+\begin{block}{Numerous local minima}
+When the QUBO landscape contains many local minima, quantum annealing tends to perform poorly. The system may get trapped in a local minimum.
+\end{block}
+\end{frame}
+
+% ------------------------------------------
+\section{Advanced techniques}
+
+\subsection{Reverse Annealing}
+\begin{frame}{Reverse Annealing}
+\begin{figure}
+\centering
+\includegraphics[width=0.3\textwidth]{image/reverse-annealing-pwl.png}
+\caption{Reverse annealing profile}
+\end{figure}
+
+\begin{block}{What is it?}
+\[
+H = -A(s)H_I + B(s)H_F
+\]
+\vspace{2mm}
+\[
+A(s): 0 \to A(s') \to 0, \quad
+B(s): 1 \to B(s') \to 1, \quad 0 \le s' \le 1
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Forward-annealing-assisted reverse-annealing algorithm}
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth]{image/Annealing_reverse_assisted.png}
+\caption{Forward-assisted reverse annealing}
+\end{figure}
+
+\href{https://arxiv.org/pdf/2408.13603}{\textcolor{blue}{Reverse quantum annealing assisted by forward annealing (2024)}}
+\end{frame}
+
+\subsection{Pause}
+\begin{frame}{Pause}
+\begin{figure}
+\centering
+\includegraphics[width=0.6\textwidth]{image/16q-pause.png}
+\caption{Pause example on 16-qubit instance}
+\end{figure}
+
+\href{https://www.nature.com/articles/ncomms2920}{\textcolor{blue}{16-Qubits Instances}}
+
+\begin{block}{Why ?}
+Sometimes, taking a pause can increase the likelihood of finding a better solution. However, the optimal parameters for such a pause are not trivial to determine and vary for each problem.
+\end{block}
+\end{frame}
+
+% ------------------------------------------
+\section{Sources}
+\begin{frame}{Sources}
+\begin{thebibliography}{9}
+\bibitem{cours-annealing}
+Daniele Ottaviani.  
+\emph{Introduction to quantum annealing: Formulating and solving QUBO Problems}.  
+\href{https://www.quantumcomputinglab.cineca.it/wp-content/uploads/2021/10/introduction-to-quantum-annealing-1.pdf}{Available here}
+
+\bibitem{reverse-annealing}
+Manpreet Singh Jattana.  
+\emph{Reverse quantum annealing assisted by forward annealing}. 2024.  
+\href{https://arxiv.org/pdf/2408.13603}{Available here}
+
+\bibitem{Dwave}
+D-Wave.  
+\emph{Quantum annealing in D-Wave QPU}. 2025.  
+\href{https://docs.dwavequantum.com/en/latest/quantum_research/quantum_annealing_intro.html}{Available here}
+
+\bibitem{Chen2020}
+Huo Chen \& Daniel A. Lidar.  
+\emph{Why and When Pausing is Beneficial in Quantum Annealing}.  
+\textit{Physical Review Applied}, 14(1), 2020.  
+\href{http://dx.doi.org/10.1103/PhysRevApplied.14.014100}{Available here}
+\end{thebibliography}
+\end{frame}
+
+\end{document}

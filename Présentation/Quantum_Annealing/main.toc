@@ -1,0 +1,10 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
+\beamer@sectionintoc {2}{Quantum Annealing}{4}{0}{2}
+\beamer@subsectionintoc {2}{1}{Tunnel Effect}{4}{0}{2}
+\beamer@subsectionintoc {2}{2}{Annealing Process}{5}{0}{2}
+\beamer@subsectionintoc {2}{3}{Limits}{9}{0}{2}
+\beamer@sectionintoc {3}{Advanced techniques}{10}{0}{3}
+\beamer@subsectionintoc {3}{1}{Reverse Annealing}{10}{0}{3}
+\beamer@subsectionintoc {3}{2}{Pause}{12}{0}{3}
+\beamer@sectionintoc {4}{Sources}{13}{0}{4}
