@@ -65,7 +65,7 @@
 \begin{frame}{QUBO \& Hamiltonian}
 \begin{columns}
 
-\column{.45\textwidth}
+\column{.5\textwidth}
 \begin{block}{Quadratic Unconstrained Binary Problem (QUBO)}
     \[
     f(x) = x^{t}Qx = \sum_i Q_{ii}x_i + \sum_{i>j} Q_{ij}x_i x_j
@@ -88,8 +88,8 @@
 \column{.45\textwidth}
 \begin{figure}
 \centering
-\includegraphics[width=5cm]{image/ObjFunc.PNG}
-\caption{Objective function visualization}
+\includegraphics[width=4cm]{image/ObjFunc.PNG}
+\caption{Objective function}
 \end{figure}
 
 \end{columns}
@@ -126,7 +126,7 @@
     \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{image/annealing_energy.png}
-    \caption{Energy evolution during annealing}
+    \caption{Energy evolution}
     \end{figure}
   \end{column}
   
@@ -180,9 +180,11 @@ It represents a classical state including qubit biases and couplings between qub
 
 \begin{block}{How is it done?}
 \begin{enumerate}
+
+    \item \textbf{Add the quadratic terms:} Gradually entangle the qubits by increasing the couplings while reducing the transverse field, making their states progressively dependent on each other.
+
     \item \textbf{Adjust the coefficients:} Tune the coupling strength between two qubits using control currents that modify their mutual interaction during the annealing process.
      
-    \item \textbf{Add the quadratic terms:} Gradually entangle the qubits by increasing the couplings while reducing the transverse field, making their states progressively dependent on each other.
 \end{enumerate}
 
 \href{https://docs.dwavequantum.com/en/latest/quantum_research/annealing.html#qpu-annealing}{\textcolor{blue}{D-Wave documentation}}
