@@ -2,7 +2,7 @@
 
 INSTANCES=../../../instances/sonet/slimsonet/*
 BLOCKS=../../../instances/blocks/separatesonets/*
-out_path=../../../instance/output/
+out_path=../../../instances/output/
 path_arrowinst=../../../instances/sonet/arrow_fat_mu/
 
 pp='1'

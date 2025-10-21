@@ -153,6 +153,7 @@ qinstance::qinstance(char* sourcename, char* blockdataname, int _kframe, int see
         sizes.resize(nblocks);
 	for (l=0;l<nblocks;l++){
 		readblock >> sizes[l];
+		//cout << "size of block " << l << " = " << sizes[l] << endl;
 		for(i=0;i<sizes[l];i++){
 			readblock >> compo;
                         index_per_block[l][i]=compo;
@@ -189,7 +190,7 @@ qinstance::qinstance(char* sourcename, char* blockdataname, int _kframe, int see
         cout << "sizes of the blocks:" << endl;
         density =0;
         for (int ii=0;ii<nblocks;ii++){
-            cout << " block " << ii << " has size " << sizes[ii] << endl;
+            //cout << " block " << ii << " has size " << sizes[ii] << endl;
             density+=sizes[ii]*(sizes[ii]+1)/2;
         }
         density/=(n*(n+1)/2);

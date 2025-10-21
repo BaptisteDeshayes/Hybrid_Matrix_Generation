@@ -110,7 +110,7 @@ pricing::~pricing(){
 void pricing::openblock(int l){
 	int i, j;
 	int status;
-	dimblock= pb->sizes[l];
+	dimblock= pb->sizes[l] ;
 	blockindices=new int[dimblock];
 	char *lu =new char[dimblock];
 	double *bd= new double[dimblock];
@@ -125,16 +125,25 @@ void pricing::openblock(int l){
 	//
 	int count=0;
 	for(i=0;i<n;i++){
+		//cout << "pb->blocktable[" << l << "][" << i << "] = " << pb->blocktable[l][i] << endl;
 		if(pb->blocktable[l][i]>-1){
+			
 			blockindices[count]=i;
 			count++;
+			
+			
 		}//endif
 	}//end i
 
+	//cout << "dimblock " << l <<" = " << dimblock << endl;
 //change ub to 1
 	for(i=0;i<dimblock;i++){
-		lu[i]='U';
-		bd[i]=1.;
+		if(i != 0 || l == 0){
+			lu[i]='U';
+			bd[i]=1.;
+		
+			//cout << "blockindices[" << i << "] = " << blockindices[i] << endl;
+		}
 	}
 	status= CPXchgbds (env, lp, dimblock, blockindices, lu, bd);
 //set obj function to 0

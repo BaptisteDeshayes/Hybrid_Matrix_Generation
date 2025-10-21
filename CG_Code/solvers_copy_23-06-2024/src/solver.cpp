@@ -135,6 +135,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
         //debug:
         if (j % 100 == 0) cout << "-----------  It. " << j << "  ---------------" << endl;
         //cout << "risolvo master " << endl;
+        cout << "sol = " << sol << endl;
 
         master_go = clock();
         ms->solve();
@@ -243,6 +244,8 @@ void solveCPR(qinstance* pb, int par_pricing) {
             //let's see if enough is enough or more needs to be done
             sub_gosolver = clock();
             sub->solve_cplex(l);
+            sub->write("pricing.lp");
+            
             //sub->solve_quantum();
             sub_stop = clock();
             time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
@@ -250,13 +253,16 @@ void solveCPR(qinstance* pb, int par_pricing) {
             if (!populate) {
                 //get red cost
                 red_cost = sub->getredcost(l);
-                cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
+                //cout << "redcost " << l <<" : " << red_cost << endl;
+                //if (red_cost < -tol){system("cat pricing.lp");}
+                //cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
 				//Useful verification if we use the qauntum software to do the pricing
                 if (red_cost >= 0) {
-                    cout << "Verification du coup réduit avec Cplex" << endl;
+                    //cout << "Verification du coup réduit avec Cplex" << endl;
                     sub->solve_cplex(l);
 					red_cost = sub->getredcost(l);
-                    cout << "     Coup réduit après verification : " << red_cost << endl;
+                    
+                    //cout << "     Coup réduit après verification : " << red_cost << endl;
                 }
             }
             //cout << "red cost block: " << red_cost << endl;
@@ -268,7 +274,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
                 numsolns = CPXgetsolnpoolnumsolns(env, sub->lp);
                 //debug
                 //cout << "block number : " << l << " numsolpool: " << numsolns << endl;
-                if (numsolns) columncounter++;
+                if (numsolns) columncounter++; 
                 //get all the column
                 for (i = 0; i < numsolns; i++) {
                     status = CPXgetsolnpoolx(env, sub->lp, i, xpool, 0, n - 1);
@@ -290,9 +296,9 @@ void solveCPR(qinstance* pb, int par_pricing) {
                 if (status) cerr << "failed to delete solution pool" << endl;
             } else { // else = not populate
                 //if red cost < 0 add col
+                
                 if (red_cost < -tol && (sub->getterminate() == 0)) {
                     //so that if terminate==1, I do not add columns
-                    //cout << "redcost: " << red_cost << endl;
                     //cout << "la mette" << endl;
                     columncounter++;
                     sub_go = clock();
@@ -310,7 +316,8 @@ void solveCPR(qinstance* pb, int par_pricing) {
                             delete[] xpnew;
                         }
                     }
-                    //ms->write("master.lp");
+                    ms->write("master.lp");
+                    system("cat master.lp");        
                     //cin.get();
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
@@ -329,6 +336,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
         //ms->write("masterpoi.lp");
         //cin.get();
 
+        cout << "Columnconter: " << columncounter << endl;
         if (columncounter == 0) { // optimality condition
             break;
         } // endifcolumncounter
