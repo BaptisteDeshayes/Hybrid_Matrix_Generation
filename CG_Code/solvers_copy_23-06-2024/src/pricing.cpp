@@ -138,13 +138,12 @@ void pricing::openblock(int l){
 	//cout << "dimblock " << l <<" = " << dimblock << endl;
 //change ub to 1
 	for(i=0;i<dimblock;i++){
-		if(i != 0 || l == 0){
-			lu[i]='U';
-			bd[i]=1.;
+		
+		lu[i]='U';
+		bd[i]=1.;
 		
 			//cout << "blockindices[" << i << "] = " << blockindices[i] << endl;
 		}
-	}
 	status= CPXchgbds (env, lp, dimblock, blockindices, lu, bd);
 //set obj function to 0
 	for (i=0;i<dimblock;i++){
@@ -288,7 +287,7 @@ void pricing::solve_cplex(int l) {
 // --- Résolution via Python / Quantum Solver ---
 void pricing::solve_quantum() {
     terminate = 0;
-	cout << "Quantum solve for pricing" << endl ;
+	//cout << "Quantum solve for pricing" << endl ;
     // Export du LP
     status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
     if (status) {

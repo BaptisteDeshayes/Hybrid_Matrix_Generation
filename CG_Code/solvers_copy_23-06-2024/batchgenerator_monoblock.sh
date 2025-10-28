@@ -3,15 +3,15 @@
 INSTANCES=../../../instances/sonet/slimsonet/*
 BLOCKS=../../../instances/blocks/monoblocksonets/*
 out_path=../output/monoblock/result_
-path_arrowinst=../sonet/output/
+path_arrowinst=../../../instances/sonet/arrow_fat_mu/
 
 pp='1'
 bigm='1'
-es='1'
+es='0'
 popu='0'
 addallcols='0'
-msdel='2'
-onecol='0'
+msdel='0'
+onecol='1'
 swap='0'
 seed='0'
 

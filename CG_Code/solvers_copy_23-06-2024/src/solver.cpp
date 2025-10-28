@@ -54,6 +54,10 @@ void solveCPR(qinstance* pb, int par_pricing) {
     int columncounter = 0;
     int enough = 0;        // when we have enough columns from the blocks, we pass to the master.
 
+    int blocks_processed = 0;         // <<< ADDED: nombre de blocs traités
+    
+
+
     //debug
     //char* nome= new char[50];
     //double* masterx = new double[10000];
@@ -243,10 +247,12 @@ void solveCPR(qinstance* pb, int par_pricing) {
 
             //let's see if enough is enough or more needs to be done
             sub_gosolver = clock();
-            sub->solve_cplex(l);
-            sub->write("pricing.lp");
             
-            //sub->solve_quantum();
+            //sub->solve_cplex(l);           
+            sub->solve_quantum();
+            blocks_processed++;          // <<< ADDED: on compte un bloc traité
+
+            //sub->write("pricing.lp");
             sub_stop = clock();
             time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
 
@@ -261,6 +267,10 @@ void solveCPR(qinstance* pb, int par_pricing) {
                     //cout << "Verification du coup réduit avec Cplex" << endl;
                     sub->solve_cplex(l);
 					red_cost = sub->getredcost(l);
+                    cplex_solve_calls++;    // <<< ADDED: on compte un appel à CPLEX pour résoudre le pricing problem
+                    if (red_cost < -tol) {
+                       cplex_upgrade++; 
+                    }
                     
                     //cout << "     Coup réduit après verification : " << red_cost << endl;
                 }
@@ -316,8 +326,8 @@ void solveCPR(qinstance* pb, int par_pricing) {
                             delete[] xpnew;
                         }
                     }
-                    ms->write("master.lp");
-                    system("cat master.lp");        
+                    //ms->write("master.lp");
+                    //system("cat master.lp");        
                     //cin.get();
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
@@ -365,7 +375,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
     duration = (1.0 * (clock_stop - clock_go)) / CLOCKS_PER_SEC;
 
     xopt = ms->getx();
-    k += j; // number of iterations
+    k += blocks_processed; // number of iterations
     cputime = duration;
     dimlast = ms->getdim();
 

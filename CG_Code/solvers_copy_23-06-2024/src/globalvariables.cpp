@@ -38,6 +38,8 @@ double timelim;
 int timelim_reached=0;
 int par_right_cols;
 int par_gradientcuts;
+int cplex_solve_calls=0;
+int cplex_upgrade=0;
 
 char* out_path;
 int par_write=0;
