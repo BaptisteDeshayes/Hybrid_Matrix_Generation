@@ -56,6 +56,9 @@ void solveCPR(qinstance* pb, int par_pricing) {
 
     int blocks_processed = 0;         // <<< ADDED: nombre de blocs traités
     
+    std::vector<bool> stop(nblocks, false); // stop[l] = true si on ne traite plus le bloc l
+    std::vector<std::vector<char>> solver_sequence(nblocks); // ex : ['Q', 'Q', 'C', 'Q']
+
 
 
     //debug
@@ -187,6 +190,14 @@ void solveCPR(qinstance* pb, int par_pricing) {
             l = orderblocks[l_ind];
             //cout << "l= " << l << endl;
             dimblock = pb->sizes[l];
+
+
+                // Vérification : si le bloc est marqué comme "arrêté", on le saute
+            if (stop[l]) {
+               //cout << "Bloc " << l << " déjà traité (stop=true), on passe au suivant." << endl;
+                continue;
+            }
+
             //case addallcolumns:
             if (dimblock <= addallcols) {
                 if (j == 0) {
@@ -250,6 +261,7 @@ void solveCPR(qinstance* pb, int par_pricing) {
             
             //sub->solve_cplex(l);           
             sub->solve_quantum();
+            solver_sequence[l].push_back('Q');
             blocks_processed++;          // <<< ADDED: on compte un bloc traité
 
             //sub->write("pricing.lp");
@@ -266,11 +278,17 @@ void solveCPR(qinstance* pb, int par_pricing) {
                 if (red_cost >= 0) {
                     //cout << "Verification du coup réduit avec Cplex" << endl;
                     sub->solve_cplex(l);
+                    solver_sequence[l].push_back('C');
 					red_cost = sub->getredcost(l);
                     cplex_solve_calls++;    // <<< ADDED: on compte un appel à CPLEX pour résoudre le pricing problem
                     if (red_cost < -tol) {
                        cplex_upgrade++; 
+                    }else // Si le coût réduit (Cplex) est positif ou nul, on arrête de traiter ce bloc
+                    { // petite tolérance numérique
+                        stop[l] = true;
+                        continue; // on saute le reste du traitement pour ce bloc
                     }
+
                     
                     //cout << "     Coup réduit après verification : " << red_cost << endl;
                 }
@@ -378,6 +396,16 @@ void solveCPR(qinstance* pb, int par_pricing) {
     k += blocks_processed; // number of iterations
     cputime = duration;
     dimlast = ms->getdim();
+
+    cout << "\n==================== HISTORIQUE DES SOLVEURS ====================\n";
+    for (int l = 0; l < nblocks; ++l) {
+        cout << "Bloc " << l << " : ";
+        cout  << "Sequence = ";
+        for (char s : solver_sequence[l]) cout << s << " ";
+        cout << endl;
+    }
+    cout << "================================================================\n";
+
 
 TERMINATE:
 

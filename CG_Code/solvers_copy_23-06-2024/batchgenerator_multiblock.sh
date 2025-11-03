@@ -25,10 +25,10 @@ for inst in $INSTANCES; do
 		NEW_BLOCK=${NEW_BLOCK%.*}
 		#echo $NEW_BLOCK
 		if [[ $NEW_INST == "${NEW_BLOCK}"* ]]; then
-			for s in 1 2 3 4 5 6 7 8 9 10; do
-				string="./cpsolver $inst $block $out_path $pp $bigm $es $popu $addallcols $msdel $onecol $swap 0 $s $path_arrowinst${NEW_INST}_arrow_0.lp"
+			#for s in 1 2 3 4 5 6 7 8 9 10; do
+				string="./cpsolver $inst $block $out_path $pp $bigm $es $popu $addallcols $msdel $onecol $swap 0 $seed $path_arrowinst${NEW_INST}_arrow_0.lp"
 				echo $string
-			done
+			#done
 		fi	
 	done
 done
