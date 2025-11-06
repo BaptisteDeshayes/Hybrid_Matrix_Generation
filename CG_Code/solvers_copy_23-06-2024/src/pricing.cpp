@@ -297,7 +297,7 @@ void pricing::solve_quantum() {
     }
 
     // Appel du script Python
-    system("~/qantumenv/bin/python3.12 src/quantum_Dwaves.py ");
+    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py ");
 
     double energy = 0.0;
     auto sol = read_quantum_solution("quantum_solution.txt", energy);
