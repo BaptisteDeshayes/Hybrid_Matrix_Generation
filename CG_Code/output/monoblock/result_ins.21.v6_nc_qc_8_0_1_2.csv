@@ -1,2 +1,0 @@
-output_name;par_pricing;BIGM_perc;earlystop;populate;addallcols;masterdel;onecol;swap_param;kframe;seed;pb_density;sol;k;dimlast;cputime;time_master;time_total_master;time_pricing;time_total_pricing
-../output/monoblock/result_ins.21.v6_nc_qc_8_0_1_2.csv;1;1;1;0;0;2;0;0;8;0;0.0563144;20279.1;9391;69;576.506;367.031;369.816;142.072;206.544

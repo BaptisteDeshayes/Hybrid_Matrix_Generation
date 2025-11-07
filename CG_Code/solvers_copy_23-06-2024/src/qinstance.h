@@ -3,6 +3,8 @@ using namespace std;
 #define QINSTANCE_H
 #include <vector>
 #include <string.h>
+#include "solverstats.h"
+
 class qinstance{
 
 public:
@@ -15,7 +17,7 @@ public:
 //methods:
 	//void solve(int par_alg, int par_master, int par_pricing, int =0);
 	//void solveCplex(int,int, int =0);
-	void solve(int =1);
+	SolverStats solve(int =1);
 	void rewrite_qconstrs(const char*, char='A');
 	//void set_cont_relax();//makes the problem continuous
 	//void increase_diag(double eps);
@@ -101,6 +103,9 @@ public:
 	double* initial_point;
 
 
+
+
+
 //bounds
 	double* lb;
 	double* ub;
@@ -117,6 +122,10 @@ public:
 	//int surplus_Q;//surplus for the quadratic part in the o.f.
 	//int surplus_C;//surplus for the constraints
 
+
+
+
+	
 private:
 
 

@@ -18,8 +18,11 @@ void shuffle_array(int*, int n); // randomly permutes indices of array of size n
 double* swapentries(double* array, int dim, double p);
 
 
+
+
+
 //void solveqpSD(qinstance* pb, int par_master, int par_pricing, CPXENVptr env, mastersolver * master, subsolver * sub){
-void solveCPR(qinstance* pb, int par_pricing) {
+SolverStats solveCPR(qinstance* pb, int par_pricing) {
     /*
      
     */
@@ -58,8 +61,15 @@ void solveCPR(qinstance* pb, int par_pricing) {
     
     std::vector<bool> stop(nblocks, false); // stop[l] = true si on ne traite plus le bloc l
     std::vector<std::vector<char>> solver_sequence(nblocks); // ex : ['Q', 'Q', 'C', 'Q']
+    std::vector<bool> stop_quantum(nblocks, false); // stop_quantum[l] = true si on arrête d'utiliser le solveur quantique pour le bloc l
 
-
+    //Stat sur la résolution quantique
+    SolverStats stats;
+    stats.solver_sequence.resize(nblocks);
+    stats.count_Q.assign(nblocks, 0);
+    stats.count_C.assign(nblocks, 0);
+    stats.first_C_index.assign(nblocks, -1);
+    stats.last_Q_index.assign(nblocks, -1);
 
     //debug
     //char* nome= new char[50];
@@ -256,43 +266,93 @@ void solveCPR(qinstance* pb, int par_pricing) {
                 }
             }
 
-            //let's see if enough is enough or more needs to be done
-            sub_gosolver = clock();
-            
-            //sub->solve_cplex(l);           
-            sub->solve_quantum();
-            solver_sequence[l].push_back('Q');
-            blocks_processed++;          // <<< ADDED: on compte un bloc traité
 
-            //sub->write("pricing.lp");
-            sub_stop = clock();
-            time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
 
-            if (!populate) {
-                //get red cost
-                red_cost = sub->getredcost(l);
-                //cout << "redcost " << l <<" : " << red_cost << endl;
-                //if (red_cost < -tol){system("cat pricing.lp");}
-                //cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
-				//Useful verification if we use the qauntum software to do the pricing
-                if (red_cost >= 0) {
-                    //cout << "Verification du coup réduit avec Cplex" << endl;
-                    sub->solve_cplex(l);
-                    solver_sequence[l].push_back('C');
-					red_cost = sub->getredcost(l);
-                    cplex_solve_calls++;    // <<< ADDED: on compte un appel à CPLEX pour résoudre le pricing problem
-                    if (red_cost < -tol) {
-                       cplex_upgrade++; 
-                    }else // Si le coût réduit (Cplex) est positif ou nul, on arrête de traiter ce bloc
-                    { // petite tolérance numérique
-                        stop[l] = true;
-                        continue; // on saute le reste du traitement pour ce bloc
-                    }
-
-                    
-                    //cout << "     Coup réduit après verification : " << red_cost << endl;
+            //regarde la sequence cqcqc pour arrêter le quantique sur le bloc l
+            auto& seq = solver_sequence[l];
+            bool pattern_found = false;
+            if (seq.size() >= 5) {
+                int n = seq.size();
+                if (seq[n-5] == 'C' && seq[n-4] == 'Q' && seq[n-3] == 'C' && seq[n-2] == 'Q' && seq[n-1] == 'C') {
+                    stop_quantum[l] = true;
                 }
             }
+
+
+
+
+            if(stop_quantum[l]) {
+                // If we have decided to stop using the quantum solver for this block, we directly call CPLEX
+                sub_gosolver = clock();
+                
+                sub->solve_cplex(l);           
+                solver_sequence[l].push_back('C');
+                stats.count_C[l]++;
+                if (stats.first_C_index[l] == -1){
+                    stats.first_C_index[l] = solver_sequence[l].size() - 1;
+                }
+                cplex_solve_calls++;    // <<< ADDED: on compte un appel à CPLEX pour résoudre le pricing problem
+                blocks_processed++;          // <<< ADDED: on compte un bloc traité
+
+                
+
+                //sub->write("pricing.lp");
+                sub_stop = clock();
+                time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
+
+                //get red cost
+                red_cost = sub->getredcost(l);
+            } else {
+
+                //let's see if enough is enough or more needs to be done
+                sub_gosolver = clock();
+            
+                           
+                sub->solve_quantum();
+                solver_sequence[l].push_back('Q');
+                stats.count_Q[l]++;
+                stats.last_Q_index[l] = solver_sequence[l].size() - 1;
+                blocks_processed++;          // <<< ADDED: on compte un bloc traité
+
+            
+
+                //sub->write("pricing.lp");
+                sub_stop = clock();
+                time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
+
+                if (!populate) {
+                    //get red cost
+                    red_cost = sub->getredcost(l);
+                    //cout << "redcost " << l <<" : " << red_cost << endl;
+                    //if (red_cost < -tol){system("cat pricing.lp");}
+                    //cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
+				    //Useful verification if we use the qauntum software to do the pricing
+                    if (red_cost >= 0) {
+                        //cout << "Verification du coup réduit avec Cplex" << endl;
+                        sub->solve_cplex(l);
+                        solver_sequence[l].push_back('C');
+					    red_cost = sub->getredcost(l);
+                        cplex_solve_calls++;    // <<< ADDED: on compte un appel à CPLEX pour résoudre le pricing problem
+                        stats.count_C[l]++;
+                        if (stats.first_C_index[l] == -1){
+                            stats.first_C_index[l] = solver_sequence[l].size() - 1;
+                        }
+                        if (red_cost < -tol) {
+                            cplex_upgrade++; 
+                        }else // Si le coût réduit (Cplex) est positif ou nul, on arrête de traiter ce bloc
+                        { // petite tolérance numérique
+                            stop[l] = true;
+                            continue; // on saute le reste du traitement pour ce bloc
+                        }
+
+                    
+                        //cout << "     Coup réduit après verification : " << red_cost << endl;
+                    }
+                }
+                
+            }
+
+            
             //cout << "red cost block: " << red_cost << endl;
             sub_stop = clock();
             time_total_pricing += (1.0 * (sub_stop - sub_go)) / CLOCKS_PER_SEC;
@@ -359,7 +419,8 @@ void solveCPR(qinstance* pb, int par_pricing) {
             if (onecol) {
                 if (columncounter >= 1) enough = 1; // i.e. exit now and add only the first column
             }
-        } // endfor for each block
+        } 
+        // endfor for each block
         /////////////    CYCLE ON BLOCKS       END     //////////////////////
         //ms->write("masterpoi.lp");
         //cin.get();
@@ -400,11 +461,19 @@ void solveCPR(qinstance* pb, int par_pricing) {
     cout << "\n==================== HISTORIQUE DES SOLVEURS ====================\n";
     for (int l = 0; l < nblocks; ++l) {
         cout << "Bloc " << l << " : ";
-        cout  << "Sequence = ";
+        cout << "Sequence = ";
         for (char s : solver_sequence[l]) cout << s << " ";
         cout << endl;
-    }
+
+        /*cout << "  Nb_Q = " << stats.count_Q[l]
+             << ", Nb_C = " << stats.count_C[l]
+            << ", Premier_C = " << (stats.first_C_index[l] == -1 ? -1 : stats.first_C_index[l])
+            << ", Dernier_Q = " << (stats.last_Q_index[l] == -1 ? -1 : stats.last_Q_index[l])
+             << endl;
+        */
+   }
     cout << "================================================================\n";
+
 
 
 TERMINATE:
@@ -427,6 +496,8 @@ TERMINATE:
         }
     }
     //////
+
+    return stats ;
 
     //////////////////////////////////////////////////////////////////////////////////
 } //end solveqpSD

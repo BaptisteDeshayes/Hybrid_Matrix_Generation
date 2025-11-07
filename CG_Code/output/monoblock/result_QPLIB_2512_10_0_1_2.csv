@@ -1,2 +1,0 @@
-output_name;par_pricing;BIGM_perc;earlystop;populate;addallcols;masterdel;onecol;swap_param;kframe;seed;pb_density;sol;k;dimlast;cputime;time_master;time_total_master;time_pricing;time_total_pricing
-../output/monoblock/result_QPLIB_2512_10_0_1_2.csv;1;1;1;0;0;0;0;0;10;0;0.766337;-3.59568e-08;165;165;4.5824;1.21243;1.2193;3.08129;3.35338

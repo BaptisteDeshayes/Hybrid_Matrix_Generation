@@ -12,6 +12,10 @@ using std::endl;
 #include "globalvariables.h"
 //#include "BB.h"
 
+
+
+
+
 //Constructors
 qinstance::qinstance(char* sourcename, char* blockdataname, int _kframe, int seed):
         name(sourcename), vartype(NULL), integersol(1), kframe(_kframe),
@@ -874,7 +878,7 @@ void qinstance::solve(int par_alg, int par_master, int par_pricing, int CR){
 */
 
 
-void qinstance::solve(int par_pricing){
+SolverStats qinstance::solve(int par_pricing){
 //initialization
 	//xopt.resize(n);
 	sol=0.;
@@ -882,7 +886,7 @@ void qinstance::solve(int par_pricing){
 	dimlast =0;
 
 //solve
-	solveCPR(this, par_pricing);
+	return solveCPR(this, par_pricing);
 	//
 	// if (probtype == 5){
 	// 	int temp = pricingint;

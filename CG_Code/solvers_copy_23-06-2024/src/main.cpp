@@ -1,9 +1,3 @@
-/*
-ok bigm come frazione della somma di tutti i coefficienti, frazione letta in ingressso
-manca riscrittura del problema coi vincoli quadratici (devono esser già presenti nel file originale e non scrive nessun file)
-manca gestione bigm negativo in modo migliore, scrivere newrows e poi aggiungere addcols solo quando ci sono le y.
-*/
-
 #include <iostream>
 #include <cmath>
 #include <string>
@@ -13,34 +7,19 @@ manca gestione bigm negativo in modo migliore, scrivere newrows e poi aggiungere
 #include <cstdlib>
 #include <algorithm>
 #include <ctime>
-#include <iomanip> // pour gérer la précision et les moyennes
+#include <iomanip>
 
 using namespace std;
 
+#include "solverstats.h"
 #include "master.h"
 #include "pricing.h"
 #include "parameters.h"
 #include "qinstance.h"
-#include "globalvariables.h" // variables globales : sol, k, cplex_solve_calls, cplex_upgrade, etc.
+#include "globalvariables.h"
 
 int main(int argc, char** argv) {
-    //ARGV list:
-    //0: executable
-    //1: source filename
-    //2: block_file name
-    //3: output filename
-    //4: parameter for integer pricing (1= integer 0 = continuous)
-    //5: percentage_BIGM: fraction of the bigm to be used
-    //6: parameter for earlystopping the pricing (1= early stop, 0 = no early stop)
-    //7: populate pricing (1 = yes, 0 = no)
-    //8: max dim to generate all the possible columns (default = 0)
-    //9: strategy to delete columns master: 0 = no deletion, 1 = 5its, 2 = 10its
-    //10: adding all columns or only one (0 = all, 1 = only one)
-    //11: swap_param
-    //12: kframe
-    //13: seed
-    //14: optional output path
-
+    // --- Lecture des paramètres ---
     char* input_name;
     char* blockfile;
     char* output_name;
@@ -74,10 +53,11 @@ int main(int argc, char** argv) {
 
     string output_filename = output_name;
 
-    // Lire le CSV existant
+    // --- Lecture du CSV existant ---
     vector<string> lines;
     string header;
     bool file_exists = false;
+
     ifstream infile(output_filename);
     if (infile.good()) {
         file_exists = true;
@@ -89,8 +69,7 @@ int main(int argc, char** argv) {
                 first = false;
                 continue;
             }
-            if (!line.empty())
-                lines.push_back(line);
+            if (!line.empty()) lines.push_back(line);
         }
     }
     infile.close();
@@ -100,19 +79,35 @@ int main(int argc, char** argv) {
     maxit = MAXITER;
     tol = TOL_GLOB;
     timelim = TIMELIMIT;
-    pb.solve(par_pricing);
 
-    // --- Résultats de cette exécution ---
+    SolverStats stats = pb.solve(par_pricing);
+    int nb_blocks = stats.count_Q.size();
+
+    // --- Résultats globaux ---
     double new_k = k;
     double new_cplex_calls = cplex_solve_calls;
     double new_cplex_upgrade = cplex_upgrade;
     double new_dimlast = dimlast;
 
+    // --- Construction du header dynamique ---
+    ostringstream header_ss;
+    header_ss << "input_name;pb_density;sol;k;cplex;cplex_find;dimlast;"
+              << "cputime;time_master;time_total_master;time_pricing;time_total_pricing;nb_exec";
+
+    for (int b = 0; b < nb_blocks; ++b) {
+        header_ss << ";block_" << b+1 << "_countQ";
+        header_ss << ";block_" << b+1 << "_countC";
+        header_ss << ";block_" << b+1 << "_firstC";
+        header_ss << ";block_" << b+1 << "_lastQ";
+    }
+    header_ss << endl;
+    string dynamic_header = header_ss.str();
+
+    // --- Construction du nouveau contenu CSV ---
     bool updated = false;
     ostringstream new_csv;
     new_csv << fixed << setprecision(6);
 
-    // Si le fichier existe déjà, vérifier si l'instance y est
     if (file_exists) {
         for (string& line : lines) {
             stringstream ss(line);
@@ -121,35 +116,63 @@ int main(int argc, char** argv) {
 
             if (instance_name == input_name) {
                 updated = true;
-                string token;
                 vector<string> tokens;
+                string token;
                 while (getline(ss, token, ';'))
                     tokens.push_back(token);
 
-                // Structure : input_name;pb_density;sol;k;cplex;cplex_find;dimlast;...;nb_exec
-                double pb_density = stod(tokens[0]);
-                double old_sol = stod(tokens[1]);
-                double old_k = stod(tokens[2]);
-                double old_cplex = stod(tokens[3]);
-                double old_cplex_find = stod(tokens[4]);
-                double old_dimlast = stod(tokens[5]);
-                int nb_exec = (tokens.size() > 11) ? stoi(tokens[11]) : 1;
-                
-                int new_nb_exec = nb_exec + 1;
+                double pb_density   = stod(tokens[0]);
+                double old_sol      = stod(tokens[1]);
+                double old_k        = stod(tokens[2]);
+                double old_cplex    = stod(tokens[3]);
+                double old_upgrade  = stod(tokens[4]);
+                double old_dimlast  = stod(tokens[5]);
+                int nb_exec         = stoi(tokens[11]);
+                int new_nb_exec     = nb_exec + 1;
+
                 cout << "nb_exec: " << nb_exec << " -> " << new_nb_exec << endl;
-                cout << "pb_density: " << pb_density << ", old_sol: " << old_sol << ", old_k: " << old_k << ", old_cplex: " << old_cplex<< endl;
+                cout << "pb_density: " << pb_density << ", old_sol: " << old_sol << ", old iterations block: " << old_k << ", old_cplex: " << old_cplex<< endl;
 
-                // Moyennes actualisées
-                double avg_k = (old_k * nb_exec + new_k) / new_nb_exec;
-                double avg_cplex = (old_cplex * nb_exec + new_cplex_calls) / new_nb_exec;
-                double avg_upgrade = (old_cplex_find * nb_exec + new_cplex_upgrade) / new_nb_exec;
-                double avg_dimlast = (old_dimlast * nb_exec + new_dimlast) / new_nb_exec;
 
-                new_csv << input_name << ";" << pb.density << ";"
-                        << sol << ";" << avg_k << ";" << avg_cplex << ";" << avg_upgrade
-                        << ";" << avg_dimlast << ";" << cputime << ";" << time_master << ";"
+                // Moyennes globales
+                double avg_k        = (old_k * nb_exec + new_k) / new_nb_exec;
+                double avg_cplex    = (old_cplex * nb_exec + new_cplex_calls) / new_nb_exec;
+                double avg_upgrade  = (old_upgrade * nb_exec + new_cplex_upgrade) / new_nb_exec;
+                double avg_dimlast  = (old_dimlast * nb_exec + new_dimlast) / new_nb_exec;
+
+                new_csv << input_name << ";" << pb.density << ";" << sol << ";"
+                        << avg_k << ";" << avg_cplex << ";" << avg_upgrade << ";"
+                        << avg_dimlast << ";" << cputime << ";" << time_master << ";"
                         << time_total_master << ";" << time_pricing << ";" << time_total_pricing
-                        << ";" << new_nb_exec << endl;
+                        << ";" << new_nb_exec;
+
+                // Moyennes par bloc
+                int first_block_idx = 12; // colonnes fixes avant les blocs
+                int old_nb_blocks = (tokens.size() - first_block_idx) / 4;
+
+                if (old_nb_blocks == nb_blocks) {
+                    for (int b = 0; b < nb_blocks; ++b) {
+                        double old_Q      = stod(tokens[first_block_idx + 4*b]);
+                        double old_C      = stod(tokens[first_block_idx + 4*b + 1]);
+                        double old_firstC = stod(tokens[first_block_idx + 4*b + 2]);
+                        double old_lastQ  = stod(tokens[first_block_idx + 4*b + 3]);
+
+                        double avg_Q      = (old_Q * nb_exec + stats.count_Q[b]) / new_nb_exec;
+                        double avg_C      = (old_C * nb_exec + stats.count_C[b]) / new_nb_exec;
+                        double avg_firstC = (old_firstC * nb_exec + stats.first_C_index[b]) / new_nb_exec;
+                        double avg_lastQ  = (old_lastQ * nb_exec + stats.last_Q_index[b]) / new_nb_exec;
+
+                        new_csv << ";" << avg_Q << ";" << avg_C << ";" << avg_firstC << ";" << avg_lastQ;
+                    }
+                } else {
+                    cout << "⚠️ Différence de nombre de blocs détectée : anciennes données ignorées." << endl;
+                    for (int b = 0; b < nb_blocks; ++b) {
+                        new_csv << ";" << stats.count_Q[b] << ";" << stats.count_C[b]
+                                << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b];
+                    }
+                }
+
+                new_csv << endl;
             } else {
                 new_csv << line << endl;
             }
@@ -157,18 +180,24 @@ int main(int argc, char** argv) {
     }
 
     if (!updated) {
-        // Si l’instance n’existe pas encore, on ajoute une nouvelle ligne
+        // Nouvelle instance → ajout d'une ligne complète
         if (!file_exists)
-            new_csv << "input_name;pb_density;sol;k;cplex;cplex_find;dimlast;cputime;time_master;time_total_master;time_pricing;time_total_pricing;nb_exec" << endl;
+            new_csv << dynamic_header;
 
         new_csv << input_name << ";" << pb.density << ";"
                 << sol << ";" << new_k << ";" << new_cplex_calls << ";" << new_cplex_upgrade
                 << ";" << new_dimlast << ";" << cputime << ";" << time_master << ";"
                 << time_total_master << ";" << time_pricing << ";" << time_total_pricing
-                << ";1" << endl;
+                << ";1";
+
+        for (int b = 0; b < nb_blocks; ++b) {
+            new_csv << ";" << stats.count_Q[b] << ";" << stats.count_C[b]
+                    << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b];
+        }
+        new_csv << endl;
     }
 
-    // Réécriture du fichier complet
+    // --- Écriture du fichier complet ---
     ofstream writer(output_filename, ios::out);
     if (!writer.is_open()) {
         cerr << "Erreur : impossible d'ouvrir le fichier " << output_filename << endl;
@@ -176,20 +205,31 @@ int main(int argc, char** argv) {
     }
 
     if (!file_exists)
-        writer << "input_name;pb_density;sol;k;cplex;cplex_find;dimlast;cputime;time_master;time_total_master;time_pricing;time_total_pricing;nb_exec" << endl;
+        writer << dynamic_header;
     else
         writer << header << endl;
 
     writer << new_csv.str();
     writer.close();
 
-    cout << "✅ Données mises à jour dans le fichier " << output_filename << endl;
+    // --- Affichage console ---
+    cout << "\n=== Résumé SolverStats ===" << endl;
+    for (int b = 0; b < nb_blocks; ++b) {
+        cout << "Bloc " << b+1 << " : "
+             << "Q=" << stats.count_Q[b]
+             << ", C=" << stats.count_C[b]
+             << ", firstC=" << stats.first_C_index[b]
+             << ", lastQ=" << stats.last_Q_index[b]
+             << endl;
+    }
+
+    cout << "\n✅ Données mises à jour dans " << output_filename << endl;
     cout << "   → instance : " << input_name << endl;
     cout << "   → itérations block : " << k << endl;
     cout << "   → appels CPLEX : " << cplex_solve_calls << endl;
     cout << "   → Cplex améliore : " << cplex_upgrade << endl;
     cout << "   → dimension finale master : " << dimlast << endl;
     cout << "   → solution finale : " << sol << endl;
-    cout << endl;
+
     return 0;
 }

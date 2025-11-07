@@ -2,7 +2,7 @@
 
 INSTANCES=../../../instances/sonet/slimsonet/*
 BLOCKS=../../../instances/blocks/separatesonets/*
-out_path=../../../instances/output/multiblock_quantique_2.csv
+out_path=../output/multiblock_quantique_2.csv
 path_arrowinst=../../../instances/sonet/arrow_fat_mu/
 
 pp='1'
