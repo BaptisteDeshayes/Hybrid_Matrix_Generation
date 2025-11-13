@@ -85,7 +85,7 @@ bqm = lp_to_bqm("pricing_problem.lp")
 sampler = SimulatedAnnealingSampler()
 
 # Résolution
-sampleset = sampler.sample(bqm, num_reads=1)
+sampleset = sampler.sample(bqm, num_reads=10)
 
 #print("Résultats :")
 #print(sampleset) #Pour afficher tout les resultats des differentes simulation faites
