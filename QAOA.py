@@ -40,7 +40,7 @@ ham, const = qubo_to_hamiltonian(Q)
 n_qubits = Q.shape[0]
 
 # ---------- 3) QAOA circuit ----------
-p = 50  # nombre de couches QAOA (p petits pour exemple)
+p = 5 # nombre de couches QAOA (p petits pour exemple)
 dev = qml.device("default.qubit", wires=n_qubits)
 
 @qml.qnode(dev)
