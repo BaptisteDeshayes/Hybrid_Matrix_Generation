@@ -3964,822 +3964,1563 @@ Subject To
  int_b14_134_134:   x(134,134)#9179 - Y_b14_1,1#10130  = 0
  int_b15_15_15:     x(15,15)#135 - Y_b15_0,0#10131  = 0
  int_b16_135_135:   x(135,135)#9315 - Y_b16_0,0#10132  = 0
- convcomb_b0_0_0:   Y_b0_0,0#9332  = 0
- convcomb_b0_1_0:   Y_b0_1,0#9333  = 0
- convcomb_b0_1_1:   Y_b0_1,1#9334  = 0
- convcomb_b0_2_0:   Y_b0_2,0#9335  = 0
- convcomb_b0_2_1:   Y_b0_2,1#9336  = 0
- convcomb_b0_2_2:   Y_b0_2,2#9337  = 0
- convcomb_b0_3_0:   Y_b0_3,0#9338  = 0
- convcomb_b0_3_1:   Y_b0_3,1#9339  = 0
- convcomb_b0_3_2:   Y_b0_3,2#9340  = 0
- convcomb_b0_3_3:   Y_b0_3,3#9341  = 0
- convcomb_b0_4_0:   Y_b0_4,0#9342  = 0
- convcomb_b0_4_1:   Y_b0_4,1#9343  = 0
- convcomb_b0_4_2:   Y_b0_4,2#9344  = 0
- convcomb_b0_4_3:   Y_b0_4,3#9345  = 0
- convcomb_b0_4_4:   Y_b0_4,4#9346  = 0
- convcomb_b0_5_0:   Y_b0_5,0#9347  = 0
- convcomb_b0_5_1:   Y_b0_5,1#9348  = 0
- convcomb_b0_5_2:   Y_b0_5,2#9349  = 0
- convcomb_b0_5_3:   Y_b0_5,3#9350  = 0
- convcomb_b0_5_4:   Y_b0_5,4#9351  = 0
- convcomb_b0_5_5:   Y_b0_5,5#9352  = 0
- convcomb_b0_6_0:   Y_b0_6,0#9353  = 0
- convcomb_b0_6_1:   Y_b0_6,1#9354  = 0
- convcomb_b0_6_2:   Y_b0_6,2#9355  = 0
- convcomb_b0_6_3:   Y_b0_6,3#9356  = 0
- convcomb_b0_6_4:   Y_b0_6,4#9357  = 0
- convcomb_b0_6_5:   Y_b0_6,5#9358  = 0
- convcomb_b0_6_6:   Y_b0_6,6#9359  = 0
- convcomb_b0_7_0:   Y_b0_7,0#9360  = 0
- convcomb_b0_7_1:   Y_b0_7,1#9361  = 0
- convcomb_b0_7_2:   Y_b0_7,2#9362  = 0
- convcomb_b0_7_3:   Y_b0_7,3#9363  = 0
- convcomb_b0_7_4:   Y_b0_7,4#9364  = 0
- convcomb_b0_7_5:   Y_b0_7,5#9365  = 0
- convcomb_b0_7_6:   Y_b0_7,6#9366  = 0
- convcomb_b0_7_7:   Y_b0_7,7#9367  = 0
- convcomb_b0_8_0:   Y_b0_8,0#9368  = 0
- convcomb_b0_8_1:   Y_b0_8,1#9369  = 0
- convcomb_b0_8_2:   Y_b0_8,2#9370  = 0
- convcomb_b0_8_3:   Y_b0_8,3#9371  = 0
- convcomb_b0_8_4:   Y_b0_8,4#9372  = 0
- convcomb_b0_8_5:   Y_b0_8,5#9373  = 0
- convcomb_b0_8_6:   Y_b0_8,6#9374  = 0
- convcomb_b0_8_7:   Y_b0_8,7#9375  = 0
- convcomb_b0_8_8:   Y_b0_8,8#9376  = 0
- convcomb_b0_9_0:   Y_b0_9,0#9377  = 0
- convcomb_b0_9_1:   Y_b0_9,1#9378  = 0
- convcomb_b0_9_2:   Y_b0_9,2#9379  = 0
- convcomb_b0_9_3:   Y_b0_9,3#9380  = 0
- convcomb_b0_9_4:   Y_b0_9,4#9381  = 0
- convcomb_b0_9_5:   Y_b0_9,5#9382  = 0
- convcomb_b0_9_6:   Y_b0_9,6#9383  = 0
- convcomb_b0_9_7:   Y_b0_9,7#9384  = 0
- convcomb_b0_9_8:   Y_b0_9,8#9385  = 0
- convcomb_b0_9_9:   Y_b0_9,9#9386  = 0
- convcomb_b0_10_0:  Y_b0_10,0#9387  = 0
- convcomb_b0_10_1:  Y_b0_10,1#9388  = 0
- convcomb_b0_10_2:  Y_b0_10,2#9389  = 0
- convcomb_b0_10_3:  Y_b0_10,3#9390  = 0
- convcomb_b0_10_4:  Y_b0_10,4#9391  = 0
- convcomb_b0_10_5:  Y_b0_10,5#9392  = 0
- convcomb_b0_10_6:  Y_b0_10,6#9393  = 0
- convcomb_b0_10_7:  Y_b0_10,7#9394  = 0
- convcomb_b0_10_8:  Y_b0_10,8#9395  = 0
- convcomb_b0_10_9:  Y_b0_10,9#9396  = 0
- convcomb_b0_10_10: Y_b0_10,10#9397  = 0
- convcomb_b0_11_0:  Y_b0_11,0#9398  = 0
- convcomb_b0_11_1:  Y_b0_11,1#9399  = 0
- convcomb_b0_11_2:  Y_b0_11,2#9400  = 0
- convcomb_b0_11_3:  Y_b0_11,3#9401  = 0
- convcomb_b0_11_4:  Y_b0_11,4#9402  = 0
- convcomb_b0_11_5:  Y_b0_11,5#9403  = 0
- convcomb_b0_11_6:  Y_b0_11,6#9404  = 0
- convcomb_b0_11_7:  Y_b0_11,7#9405  = 0
- convcomb_b0_11_8:  Y_b0_11,8#9406  = 0
- convcomb_b0_11_9:  Y_b0_11,9#9407  = 0
- convcomb_b0_11_10: Y_b0_11,10#9408  = 0
- convcomb_b0_11_11: Y_b0_11,11#9409  = 0
- convcomb_b0_12_0:  Y_b0_12,0#9410  = 0
- convcomb_b0_12_1:  Y_b0_12,1#9411  = 0
- convcomb_b0_12_2:  Y_b0_12,2#9412  = 0
- convcomb_b0_12_3:  Y_b0_12,3#9413  = 0
- convcomb_b0_12_4:  Y_b0_12,4#9414  = 0
- convcomb_b0_12_5:  Y_b0_12,5#9415  = 0
- convcomb_b0_12_6:  Y_b0_12,6#9416  = 0
- convcomb_b0_12_7:  Y_b0_12,7#9417  = 0
- convcomb_b0_12_8:  Y_b0_12,8#9418  = 0
- convcomb_b0_12_9:  Y_b0_12,9#9419  = 0
- convcomb_b0_12_10: Y_b0_12,10#9420  = 0
- convcomb_b0_12_11: Y_b0_12,11#9421  = 0
- convcomb_b0_12_12: Y_b0_12,12#9422  = 0
- convcomb_b0_13_0:  Y_b0_13,0#9423  = 0
- convcomb_b0_13_1:  Y_b0_13,1#9424  = 0
- convcomb_b0_13_2:  Y_b0_13,2#9425  = 0
- convcomb_b0_13_3:  Y_b0_13,3#9426  = 0
- convcomb_b0_13_4:  Y_b0_13,4#9427  = 0
- convcomb_b0_13_5:  Y_b0_13,5#9428  = 0
- convcomb_b0_13_6:  Y_b0_13,6#9429  = 0
- convcomb_b0_13_7:  Y_b0_13,7#9430  = 0
- convcomb_b0_13_8:  Y_b0_13,8#9431  = 0
- convcomb_b0_13_9:  Y_b0_13,9#9432  = 0
- convcomb_b0_13_10: Y_b0_13,10#9433  = 0
- convcomb_b0_13_11: Y_b0_13,11#9434  = 0
- convcomb_b0_13_12: Y_b0_13,12#9435  = 0
- convcomb_b0_13_13: Y_b0_13,13#9436  = 0
- convcomb_b0_14_0:  Y_b0_14,0#9437  = 0
- convcomb_b0_14_1:  Y_b0_14,1#9438  = 0
- convcomb_b0_14_2:  Y_b0_14,2#9439  = 0
- convcomb_b0_14_3:  Y_b0_14,3#9440  = 0
- convcomb_b0_14_4:  Y_b0_14,4#9441  = 0
- convcomb_b0_14_5:  Y_b0_14,5#9442  = 0
- convcomb_b0_14_6:  Y_b0_14,6#9443  = 0
- convcomb_b0_14_7:  Y_b0_14,7#9444  = 0
- convcomb_b0_14_8:  Y_b0_14,8#9445  = 0
- convcomb_b0_14_9:  Y_b0_14,9#9446  = 0
- convcomb_b0_14_10: Y_b0_14,10#9447  = 0
- convcomb_b0_14_11: Y_b0_14,11#9448  = 0
- convcomb_b0_14_12: Y_b0_14,12#9449  = 0
- convcomb_b0_14_13: Y_b0_14,13#9450  = 0
- convcomb_b0_14_14: Y_b0_14,14#9451  = 0
- convcomb_b1_0_0:   Y_b1_0,0#9452  = 0
- convcomb_b1_1_0:   Y_b1_1,0#9453  = 0
- convcomb_b1_1_1:   Y_b1_1,1#9454  = 0
- convcomb_b1_2_0:   Y_b1_2,0#9455  = 0
- convcomb_b1_2_1:   Y_b1_2,1#9456  = 0
- convcomb_b1_2_2:   Y_b1_2,2#9457  = 0
- convcomb_b1_3_0:   Y_b1_3,0#9458  = 0
- convcomb_b1_3_1:   Y_b1_3,1#9459  = 0
- convcomb_b1_3_2:   Y_b1_3,2#9460  = 0
- convcomb_b1_3_3:   Y_b1_3,3#9461  = 0
- convcomb_b1_4_0:   Y_b1_4,0#9462  = 0
- convcomb_b1_4_1:   Y_b1_4,1#9463  = 0
- convcomb_b1_4_2:   Y_b1_4,2#9464  = 0
- convcomb_b1_4_3:   Y_b1_4,3#9465  = 0
- convcomb_b1_4_4:   Y_b1_4,4#9466  = 0
- convcomb_b1_5_0:   Y_b1_5,0#9467  = 0
- convcomb_b1_5_1:   Y_b1_5,1#9468  = 0
- convcomb_b1_5_2:   Y_b1_5,2#9469  = 0
- convcomb_b1_5_3:   Y_b1_5,3#9470  = 0
- convcomb_b1_5_4:   Y_b1_5,4#9471  = 0
- convcomb_b1_5_5:   Y_b1_5,5#9472  = 0
- convcomb_b1_6_0:   Y_b1_6,0#9473  = 0
- convcomb_b1_6_1:   Y_b1_6,1#9474  = 0
- convcomb_b1_6_2:   Y_b1_6,2#9475  = 0
- convcomb_b1_6_3:   Y_b1_6,3#9476  = 0
- convcomb_b1_6_4:   Y_b1_6,4#9477  = 0
- convcomb_b1_6_5:   Y_b1_6,5#9478  = 0
- convcomb_b1_6_6:   Y_b1_6,6#9479  = 0
- convcomb_b1_7_0:   Y_b1_7,0#9480  = 0
- convcomb_b1_7_1:   Y_b1_7,1#9481  = 0
- convcomb_b1_7_2:   Y_b1_7,2#9482  = 0
- convcomb_b1_7_3:   Y_b1_7,3#9483  = 0
- convcomb_b1_7_4:   Y_b1_7,4#9484  = 0
- convcomb_b1_7_5:   Y_b1_7,5#9485  = 0
- convcomb_b1_7_6:   Y_b1_7,6#9486  = 0
- convcomb_b1_7_7:   Y_b1_7,7#9487  = 0
- convcomb_b1_8_0:   Y_b1_8,0#9488  = 0
- convcomb_b1_8_1:   Y_b1_8,1#9489  = 0
- convcomb_b1_8_2:   Y_b1_8,2#9490  = 0
- convcomb_b1_8_3:   Y_b1_8,3#9491  = 0
- convcomb_b1_8_4:   Y_b1_8,4#9492  = 0
- convcomb_b1_8_5:   Y_b1_8,5#9493  = 0
- convcomb_b1_8_6:   Y_b1_8,6#9494  = 0
- convcomb_b1_8_7:   Y_b1_8,7#9495  = 0
- convcomb_b1_8_8:   Y_b1_8,8#9496  = 0
- convcomb_b1_9_0:   Y_b1_9,0#9497  = 0
- convcomb_b1_9_1:   Y_b1_9,1#9498  = 0
- convcomb_b1_9_2:   Y_b1_9,2#9499  = 0
- convcomb_b1_9_3:   Y_b1_9,3#9500  = 0
- convcomb_b1_9_4:   Y_b1_9,4#9501  = 0
- convcomb_b1_9_5:   Y_b1_9,5#9502  = 0
- convcomb_b1_9_6:   Y_b1_9,6#9503  = 0
- convcomb_b1_9_7:   Y_b1_9,7#9504  = 0
- convcomb_b1_9_8:   Y_b1_9,8#9505  = 0
- convcomb_b1_9_9:   Y_b1_9,9#9506  = 0
- convcomb_b1_10_0:  Y_b1_10,0#9507  = 0
- convcomb_b1_10_1:  Y_b1_10,1#9508  = 0
- convcomb_b1_10_2:  Y_b1_10,2#9509  = 0
- convcomb_b1_10_3:  Y_b1_10,3#9510  = 0
- convcomb_b1_10_4:  Y_b1_10,4#9511  = 0
- convcomb_b1_10_5:  Y_b1_10,5#9512  = 0
- convcomb_b1_10_6:  Y_b1_10,6#9513  = 0
- convcomb_b1_10_7:  Y_b1_10,7#9514  = 0
- convcomb_b1_10_8:  Y_b1_10,8#9515  = 0
- convcomb_b1_10_9:  Y_b1_10,9#9516  = 0
- convcomb_b1_10_10: Y_b1_10,10#9517  = 0
- convcomb_b1_11_0:  Y_b1_11,0#9518  = 0
- convcomb_b1_11_1:  Y_b1_11,1#9519  = 0
- convcomb_b1_11_2:  Y_b1_11,2#9520  = 0
- convcomb_b1_11_3:  Y_b1_11,3#9521  = 0
- convcomb_b1_11_4:  Y_b1_11,4#9522  = 0
- convcomb_b1_11_5:  Y_b1_11,5#9523  = 0
- convcomb_b1_11_6:  Y_b1_11,6#9524  = 0
- convcomb_b1_11_7:  Y_b1_11,7#9525  = 0
- convcomb_b1_11_8:  Y_b1_11,8#9526  = 0
- convcomb_b1_11_9:  Y_b1_11,9#9527  = 0
- convcomb_b1_11_10: Y_b1_11,10#9528  = 0
- convcomb_b1_11_11: Y_b1_11,11#9529  = 0
- convcomb_b1_12_0:  Y_b1_12,0#9530  = 0
- convcomb_b1_12_1:  Y_b1_12,1#9531  = 0
- convcomb_b1_12_2:  Y_b1_12,2#9532  = 0
- convcomb_b1_12_3:  Y_b1_12,3#9533  = 0
- convcomb_b1_12_4:  Y_b1_12,4#9534  = 0
- convcomb_b1_12_5:  Y_b1_12,5#9535  = 0
- convcomb_b1_12_6:  Y_b1_12,6#9536  = 0
- convcomb_b1_12_7:  Y_b1_12,7#9537  = 0
- convcomb_b1_12_8:  Y_b1_12,8#9538  = 0
- convcomb_b1_12_9:  Y_b1_12,9#9539  = 0
- convcomb_b1_12_10: Y_b1_12,10#9540  = 0
- convcomb_b1_12_11: Y_b1_12,11#9541  = 0
- convcomb_b1_12_12: Y_b1_12,12#9542  = 0
- convcomb_b1_13_0:  Y_b1_13,0#9543  = 0
- convcomb_b1_13_1:  Y_b1_13,1#9544  = 0
- convcomb_b1_13_2:  Y_b1_13,2#9545  = 0
- convcomb_b1_13_3:  Y_b1_13,3#9546  = 0
- convcomb_b1_13_4:  Y_b1_13,4#9547  = 0
- convcomb_b1_13_5:  Y_b1_13,5#9548  = 0
- convcomb_b1_13_6:  Y_b1_13,6#9549  = 0
- convcomb_b1_13_7:  Y_b1_13,7#9550  = 0
- convcomb_b1_13_8:  Y_b1_13,8#9551  = 0
- convcomb_b1_13_9:  Y_b1_13,9#9552  = 0
- convcomb_b1_13_10: Y_b1_13,10#9553  = 0
- convcomb_b1_13_11: Y_b1_13,11#9554  = 0
- convcomb_b1_13_12: Y_b1_13,12#9555  = 0
- convcomb_b1_13_13: Y_b1_13,13#9556  = 0
- convcomb_b1_14_0:  Y_b1_14,0#9557  = 0
- convcomb_b1_14_1:  Y_b1_14,1#9558  = 0
- convcomb_b1_14_2:  Y_b1_14,2#9559  = 0
- convcomb_b1_14_3:  Y_b1_14,3#9560  = 0
- convcomb_b1_14_4:  Y_b1_14,4#9561  = 0
- convcomb_b1_14_5:  Y_b1_14,5#9562  = 0
- convcomb_b1_14_6:  Y_b1_14,6#9563  = 0
- convcomb_b1_14_7:  Y_b1_14,7#9564  = 0
- convcomb_b1_14_8:  Y_b1_14,8#9565  = 0
- convcomb_b1_14_9:  Y_b1_14,9#9566  = 0
- convcomb_b1_14_10: Y_b1_14,10#9567  = 0
- convcomb_b1_14_11: Y_b1_14,11#9568  = 0
- convcomb_b1_14_12: Y_b1_14,12#9569  = 0
- convcomb_b1_14_13: Y_b1_14,13#9570  = 0
- convcomb_b1_14_14: Y_b1_14,14#9571  = 0
- convcomb_b2_0_0:   Y_b2_0,0#9572  = 0
- convcomb_b2_1_0:   Y_b2_1,0#9573  = 0
- convcomb_b2_1_1:   Y_b2_1,1#9574  = 0
- convcomb_b2_2_0:   Y_b2_2,0#9575  = 0
- convcomb_b2_2_1:   Y_b2_2,1#9576  = 0
- convcomb_b2_2_2:   Y_b2_2,2#9577  = 0
- convcomb_b2_3_0:   Y_b2_3,0#9578  = 0
- convcomb_b2_3_1:   Y_b2_3,1#9579  = 0
- convcomb_b2_3_2:   Y_b2_3,2#9580  = 0
- convcomb_b2_3_3:   Y_b2_3,3#9581  = 0
- convcomb_b2_4_0:   Y_b2_4,0#9582  = 0
- convcomb_b2_4_1:   Y_b2_4,1#9583  = 0
- convcomb_b2_4_2:   Y_b2_4,2#9584  = 0
- convcomb_b2_4_3:   Y_b2_4,3#9585  = 0
- convcomb_b2_4_4:   Y_b2_4,4#9586  = 0
- convcomb_b2_5_0:   Y_b2_5,0#9587  = 0
- convcomb_b2_5_1:   Y_b2_5,1#9588  = 0
- convcomb_b2_5_2:   Y_b2_5,2#9589  = 0
- convcomb_b2_5_3:   Y_b2_5,3#9590  = 0
- convcomb_b2_5_4:   Y_b2_5,4#9591  = 0
- convcomb_b2_5_5:   Y_b2_5,5#9592  = 0
- convcomb_b2_6_0:   Y_b2_6,0#9593  = 0
- convcomb_b2_6_1:   Y_b2_6,1#9594  = 0
- convcomb_b2_6_2:   Y_b2_6,2#9595  = 0
- convcomb_b2_6_3:   Y_b2_6,3#9596  = 0
- convcomb_b2_6_4:   Y_b2_6,4#9597  = 0
- convcomb_b2_6_5:   Y_b2_6,5#9598  = 0
- convcomb_b2_6_6:   Y_b2_6,6#9599  = 0
- convcomb_b2_7_0:   Y_b2_7,0#9600  = 0
- convcomb_b2_7_1:   Y_b2_7,1#9601  = 0
- convcomb_b2_7_2:   Y_b2_7,2#9602  = 0
- convcomb_b2_7_3:   Y_b2_7,3#9603  = 0
- convcomb_b2_7_4:   Y_b2_7,4#9604  = 0
- convcomb_b2_7_5:   Y_b2_7,5#9605  = 0
- convcomb_b2_7_6:   Y_b2_7,6#9606  = 0
- convcomb_b2_7_7:   Y_b2_7,7#9607  = 0
- convcomb_b2_8_0:   Y_b2_8,0#9608  = 0
- convcomb_b2_8_1:   Y_b2_8,1#9609  = 0
- convcomb_b2_8_2:   Y_b2_8,2#9610  = 0
- convcomb_b2_8_3:   Y_b2_8,3#9611  = 0
- convcomb_b2_8_4:   Y_b2_8,4#9612  = 0
- convcomb_b2_8_5:   Y_b2_8,5#9613  = 0
- convcomb_b2_8_6:   Y_b2_8,6#9614  = 0
- convcomb_b2_8_7:   Y_b2_8,7#9615  = 0
- convcomb_b2_8_8:   Y_b2_8,8#9616  = 0
- convcomb_b2_9_0:   Y_b2_9,0#9617  = 0
- convcomb_b2_9_1:   Y_b2_9,1#9618  = 0
- convcomb_b2_9_2:   Y_b2_9,2#9619  = 0
- convcomb_b2_9_3:   Y_b2_9,3#9620  = 0
- convcomb_b2_9_4:   Y_b2_9,4#9621  = 0
- convcomb_b2_9_5:   Y_b2_9,5#9622  = 0
- convcomb_b2_9_6:   Y_b2_9,6#9623  = 0
- convcomb_b2_9_7:   Y_b2_9,7#9624  = 0
- convcomb_b2_9_8:   Y_b2_9,8#9625  = 0
- convcomb_b2_9_9:   Y_b2_9,9#9626  = 0
- convcomb_b2_10_0:  Y_b2_10,0#9627  = 0
- convcomb_b2_10_1:  Y_b2_10,1#9628  = 0
- convcomb_b2_10_2:  Y_b2_10,2#9629  = 0
- convcomb_b2_10_3:  Y_b2_10,3#9630  = 0
- convcomb_b2_10_4:  Y_b2_10,4#9631  = 0
- convcomb_b2_10_5:  Y_b2_10,5#9632  = 0
- convcomb_b2_10_6:  Y_b2_10,6#9633  = 0
- convcomb_b2_10_7:  Y_b2_10,7#9634  = 0
- convcomb_b2_10_8:  Y_b2_10,8#9635  = 0
- convcomb_b2_10_9:  Y_b2_10,9#9636  = 0
- convcomb_b2_10_10: Y_b2_10,10#9637  = 0
- convcomb_b2_11_0:  Y_b2_11,0#9638  = 0
- convcomb_b2_11_1:  Y_b2_11,1#9639  = 0
- convcomb_b2_11_2:  Y_b2_11,2#9640  = 0
- convcomb_b2_11_3:  Y_b2_11,3#9641  = 0
- convcomb_b2_11_4:  Y_b2_11,4#9642  = 0
- convcomb_b2_11_5:  Y_b2_11,5#9643  = 0
- convcomb_b2_11_6:  Y_b2_11,6#9644  = 0
- convcomb_b2_11_7:  Y_b2_11,7#9645  = 0
- convcomb_b2_11_8:  Y_b2_11,8#9646  = 0
- convcomb_b2_11_9:  Y_b2_11,9#9647  = 0
- convcomb_b2_11_10: Y_b2_11,10#9648  = 0
- convcomb_b2_11_11: Y_b2_11,11#9649  = 0
- convcomb_b2_12_0:  Y_b2_12,0#9650  = 0
- convcomb_b2_12_1:  Y_b2_12,1#9651  = 0
- convcomb_b2_12_2:  Y_b2_12,2#9652  = 0
- convcomb_b2_12_3:  Y_b2_12,3#9653  = 0
- convcomb_b2_12_4:  Y_b2_12,4#9654  = 0
- convcomb_b2_12_5:  Y_b2_12,5#9655  = 0
- convcomb_b2_12_6:  Y_b2_12,6#9656  = 0
- convcomb_b2_12_7:  Y_b2_12,7#9657  = 0
- convcomb_b2_12_8:  Y_b2_12,8#9658  = 0
- convcomb_b2_12_9:  Y_b2_12,9#9659  = 0
- convcomb_b2_12_10: Y_b2_12,10#9660  = 0
- convcomb_b2_12_11: Y_b2_12,11#9661  = 0
- convcomb_b2_12_12: Y_b2_12,12#9662  = 0
- convcomb_b2_13_0:  Y_b2_13,0#9663  = 0
- convcomb_b2_13_1:  Y_b2_13,1#9664  = 0
- convcomb_b2_13_2:  Y_b2_13,2#9665  = 0
- convcomb_b2_13_3:  Y_b2_13,3#9666  = 0
- convcomb_b2_13_4:  Y_b2_13,4#9667  = 0
- convcomb_b2_13_5:  Y_b2_13,5#9668  = 0
- convcomb_b2_13_6:  Y_b2_13,6#9669  = 0
- convcomb_b2_13_7:  Y_b2_13,7#9670  = 0
- convcomb_b2_13_8:  Y_b2_13,8#9671  = 0
- convcomb_b2_13_9:  Y_b2_13,9#9672  = 0
- convcomb_b2_13_10: Y_b2_13,10#9673  = 0
- convcomb_b2_13_11: Y_b2_13,11#9674  = 0
- convcomb_b2_13_12: Y_b2_13,12#9675  = 0
- convcomb_b2_13_13: Y_b2_13,13#9676  = 0
- convcomb_b3_0_0:   Y_b3_0,0#9677  = 0
- convcomb_b3_1_0:   Y_b3_1,0#9678  = 0
- convcomb_b3_1_1:   Y_b3_1,1#9679  = 0
- convcomb_b3_2_0:   Y_b3_2,0#9680  = 0
- convcomb_b3_2_1:   Y_b3_2,1#9681  = 0
- convcomb_b3_2_2:   Y_b3_2,2#9682  = 0
- convcomb_b3_3_0:   Y_b3_3,0#9683  = 0
- convcomb_b3_3_1:   Y_b3_3,1#9684  = 0
- convcomb_b3_3_2:   Y_b3_3,2#9685  = 0
- convcomb_b3_3_3:   Y_b3_3,3#9686  = 0
- convcomb_b3_4_0:   Y_b3_4,0#9687  = 0
- convcomb_b3_4_1:   Y_b3_4,1#9688  = 0
- convcomb_b3_4_2:   Y_b3_4,2#9689  = 0
- convcomb_b3_4_3:   Y_b3_4,3#9690  = 0
- convcomb_b3_4_4:   Y_b3_4,4#9691  = 0
- convcomb_b3_5_0:   Y_b3_5,0#9692  = 0
- convcomb_b3_5_1:   Y_b3_5,1#9693  = 0
- convcomb_b3_5_2:   Y_b3_5,2#9694  = 0
- convcomb_b3_5_3:   Y_b3_5,3#9695  = 0
- convcomb_b3_5_4:   Y_b3_5,4#9696  = 0
- convcomb_b3_5_5:   Y_b3_5,5#9697  = 0
- convcomb_b3_6_0:   Y_b3_6,0#9698  = 0
- convcomb_b3_6_1:   Y_b3_6,1#9699  = 0
- convcomb_b3_6_2:   Y_b3_6,2#9700  = 0
- convcomb_b3_6_3:   Y_b3_6,3#9701  = 0
- convcomb_b3_6_4:   Y_b3_6,4#9702  = 0
- convcomb_b3_6_5:   Y_b3_6,5#9703  = 0
- convcomb_b3_6_6:   Y_b3_6,6#9704  = 0
- convcomb_b3_7_0:   Y_b3_7,0#9705  = 0
- convcomb_b3_7_1:   Y_b3_7,1#9706  = 0
- convcomb_b3_7_2:   Y_b3_7,2#9707  = 0
- convcomb_b3_7_3:   Y_b3_7,3#9708  = 0
- convcomb_b3_7_4:   Y_b3_7,4#9709  = 0
- convcomb_b3_7_5:   Y_b3_7,5#9710  = 0
- convcomb_b3_7_6:   Y_b3_7,6#9711  = 0
- convcomb_b3_7_7:   Y_b3_7,7#9712  = 0
- convcomb_b3_8_0:   Y_b3_8,0#9713  = 0
- convcomb_b3_8_1:   Y_b3_8,1#9714  = 0
- convcomb_b3_8_2:   Y_b3_8,2#9715  = 0
- convcomb_b3_8_3:   Y_b3_8,3#9716  = 0
- convcomb_b3_8_4:   Y_b3_8,4#9717  = 0
- convcomb_b3_8_5:   Y_b3_8,5#9718  = 0
- convcomb_b3_8_6:   Y_b3_8,6#9719  = 0
- convcomb_b3_8_7:   Y_b3_8,7#9720  = 0
- convcomb_b3_8_8:   Y_b3_8,8#9721  = 0
- convcomb_b3_9_0:   Y_b3_9,0#9722  = 0
- convcomb_b3_9_1:   Y_b3_9,1#9723  = 0
- convcomb_b3_9_2:   Y_b3_9,2#9724  = 0
- convcomb_b3_9_3:   Y_b3_9,3#9725  = 0
- convcomb_b3_9_4:   Y_b3_9,4#9726  = 0
- convcomb_b3_9_5:   Y_b3_9,5#9727  = 0
- convcomb_b3_9_6:   Y_b3_9,6#9728  = 0
- convcomb_b3_9_7:   Y_b3_9,7#9729  = 0
- convcomb_b3_9_8:   Y_b3_9,8#9730  = 0
- convcomb_b3_9_9:   Y_b3_9,9#9731  = 0
- convcomb_b3_10_0:  Y_b3_10,0#9732  = 0
- convcomb_b3_10_1:  Y_b3_10,1#9733  = 0
- convcomb_b3_10_2:  Y_b3_10,2#9734  = 0
- convcomb_b3_10_3:  Y_b3_10,3#9735  = 0
- convcomb_b3_10_4:  Y_b3_10,4#9736  = 0
- convcomb_b3_10_5:  Y_b3_10,5#9737  = 0
- convcomb_b3_10_6:  Y_b3_10,6#9738  = 0
- convcomb_b3_10_7:  Y_b3_10,7#9739  = 0
- convcomb_b3_10_8:  Y_b3_10,8#9740  = 0
- convcomb_b3_10_9:  Y_b3_10,9#9741  = 0
- convcomb_b3_10_10: Y_b3_10,10#9742  = 0
- convcomb_b3_11_0:  Y_b3_11,0#9743  = 0
- convcomb_b3_11_1:  Y_b3_11,1#9744  = 0
- convcomb_b3_11_2:  Y_b3_11,2#9745  = 0
- convcomb_b3_11_3:  Y_b3_11,3#9746  = 0
- convcomb_b3_11_4:  Y_b3_11,4#9747  = 0
- convcomb_b3_11_5:  Y_b3_11,5#9748  = 0
- convcomb_b3_11_6:  Y_b3_11,6#9749  = 0
- convcomb_b3_11_7:  Y_b3_11,7#9750  = 0
- convcomb_b3_11_8:  Y_b3_11,8#9751  = 0
- convcomb_b3_11_9:  Y_b3_11,9#9752  = 0
- convcomb_b3_11_10: Y_b3_11,10#9753  = 0
- convcomb_b3_11_11: Y_b3_11,11#9754  = 0
- convcomb_b3_12_0:  Y_b3_12,0#9755  = 0
- convcomb_b3_12_1:  Y_b3_12,1#9756  = 0
- convcomb_b3_12_2:  Y_b3_12,2#9757  = 0
- convcomb_b3_12_3:  Y_b3_12,3#9758  = 0
- convcomb_b3_12_4:  Y_b3_12,4#9759  = 0
- convcomb_b3_12_5:  Y_b3_12,5#9760  = 0
- convcomb_b3_12_6:  Y_b3_12,6#9761  = 0
- convcomb_b3_12_7:  Y_b3_12,7#9762  = 0
- convcomb_b3_12_8:  Y_b3_12,8#9763  = 0
- convcomb_b3_12_9:  Y_b3_12,9#9764  = 0
- convcomb_b3_12_10: Y_b3_12,10#9765  = 0
- convcomb_b3_12_11: Y_b3_12,11#9766  = 0
- convcomb_b3_12_12: Y_b3_12,12#9767  = 0
- convcomb_b4_0_0:   Y_b4_0,0#9768  = 0
- convcomb_b4_1_0:   Y_b4_1,0#9769  = 0
- convcomb_b4_1_1:   Y_b4_1,1#9770  = 0
- convcomb_b4_2_0:   Y_b4_2,0#9771  = 0
- convcomb_b4_2_1:   Y_b4_2,1#9772  = 0
- convcomb_b4_2_2:   Y_b4_2,2#9773  = 0
- convcomb_b4_3_0:   Y_b4_3,0#9774  = 0
- convcomb_b4_3_1:   Y_b4_3,1#9775  = 0
- convcomb_b4_3_2:   Y_b4_3,2#9776  = 0
- convcomb_b4_3_3:   Y_b4_3,3#9777  = 0
- convcomb_b4_4_0:   Y_b4_4,0#9778  = 0
- convcomb_b4_4_1:   Y_b4_4,1#9779  = 0
- convcomb_b4_4_2:   Y_b4_4,2#9780  = 0
- convcomb_b4_4_3:   Y_b4_4,3#9781  = 0
- convcomb_b4_4_4:   Y_b4_4,4#9782  = 0
- convcomb_b4_5_0:   Y_b4_5,0#9783  = 0
- convcomb_b4_5_1:   Y_b4_5,1#9784  = 0
- convcomb_b4_5_2:   Y_b4_5,2#9785  = 0
- convcomb_b4_5_3:   Y_b4_5,3#9786  = 0
- convcomb_b4_5_4:   Y_b4_5,4#9787  = 0
- convcomb_b4_5_5:   Y_b4_5,5#9788  = 0
- convcomb_b4_6_0:   Y_b4_6,0#9789  = 0
- convcomb_b4_6_1:   Y_b4_6,1#9790  = 0
- convcomb_b4_6_2:   Y_b4_6,2#9791  = 0
- convcomb_b4_6_3:   Y_b4_6,3#9792  = 0
- convcomb_b4_6_4:   Y_b4_6,4#9793  = 0
- convcomb_b4_6_5:   Y_b4_6,5#9794  = 0
- convcomb_b4_6_6:   Y_b4_6,6#9795  = 0
- convcomb_b4_7_0:   Y_b4_7,0#9796  = 0
- convcomb_b4_7_1:   Y_b4_7,1#9797  = 0
- convcomb_b4_7_2:   Y_b4_7,2#9798  = 0
- convcomb_b4_7_3:   Y_b4_7,3#9799  = 0
- convcomb_b4_7_4:   Y_b4_7,4#9800  = 0
- convcomb_b4_7_5:   Y_b4_7,5#9801  = 0
- convcomb_b4_7_6:   Y_b4_7,6#9802  = 0
- convcomb_b4_7_7:   Y_b4_7,7#9803  = 0
- convcomb_b4_8_0:   Y_b4_8,0#9804  = 0
- convcomb_b4_8_1:   Y_b4_8,1#9805  = 0
- convcomb_b4_8_2:   Y_b4_8,2#9806  = 0
- convcomb_b4_8_3:   Y_b4_8,3#9807  = 0
- convcomb_b4_8_4:   Y_b4_8,4#9808  = 0
- convcomb_b4_8_5:   Y_b4_8,5#9809  = 0
- convcomb_b4_8_6:   Y_b4_8,6#9810  = 0
- convcomb_b4_8_7:   Y_b4_8,7#9811  = 0
- convcomb_b4_8_8:   Y_b4_8,8#9812  = 0
- convcomb_b4_9_0:   Y_b4_9,0#9813  = 0
- convcomb_b4_9_1:   Y_b4_9,1#9814  = 0
- convcomb_b4_9_2:   Y_b4_9,2#9815  = 0
- convcomb_b4_9_3:   Y_b4_9,3#9816  = 0
- convcomb_b4_9_4:   Y_b4_9,4#9817  = 0
- convcomb_b4_9_5:   Y_b4_9,5#9818  = 0
- convcomb_b4_9_6:   Y_b4_9,6#9819  = 0
- convcomb_b4_9_7:   Y_b4_9,7#9820  = 0
- convcomb_b4_9_8:   Y_b4_9,8#9821  = 0
- convcomb_b4_9_9:   Y_b4_9,9#9822  = 0
- convcomb_b4_10_0:  Y_b4_10,0#9823  = 0
- convcomb_b4_10_1:  Y_b4_10,1#9824  = 0
- convcomb_b4_10_2:  Y_b4_10,2#9825  = 0
- convcomb_b4_10_3:  Y_b4_10,3#9826  = 0
- convcomb_b4_10_4:  Y_b4_10,4#9827  = 0
- convcomb_b4_10_5:  Y_b4_10,5#9828  = 0
- convcomb_b4_10_6:  Y_b4_10,6#9829  = 0
- convcomb_b4_10_7:  Y_b4_10,7#9830  = 0
- convcomb_b4_10_8:  Y_b4_10,8#9831  = 0
- convcomb_b4_10_9:  Y_b4_10,9#9832  = 0
- convcomb_b4_10_10: Y_b4_10,10#9833  = 0
- convcomb_b4_11_0:  Y_b4_11,0#9834  = 0
- convcomb_b4_11_1:  Y_b4_11,1#9835  = 0
- convcomb_b4_11_2:  Y_b4_11,2#9836  = 0
- convcomb_b4_11_3:  Y_b4_11,3#9837  = 0
- convcomb_b4_11_4:  Y_b4_11,4#9838  = 0
- convcomb_b4_11_5:  Y_b4_11,5#9839  = 0
- convcomb_b4_11_6:  Y_b4_11,6#9840  = 0
- convcomb_b4_11_7:  Y_b4_11,7#9841  = 0
- convcomb_b4_11_8:  Y_b4_11,8#9842  = 0
- convcomb_b4_11_9:  Y_b4_11,9#9843  = 0
- convcomb_b4_11_10: Y_b4_11,10#9844  = 0
- convcomb_b4_11_11: Y_b4_11,11#9845  = 0
- convcomb_b5_0_0:   Y_b5_0,0#9846  = 0
- convcomb_b5_1_0:   Y_b5_1,0#9847  = 0
- convcomb_b5_1_1:   Y_b5_1,1#9848  = 0
- convcomb_b5_2_0:   Y_b5_2,0#9849  = 0
- convcomb_b5_2_1:   Y_b5_2,1#9850  = 0
- convcomb_b5_2_2:   Y_b5_2,2#9851  = 0
- convcomb_b5_3_0:   Y_b5_3,0#9852  = 0
- convcomb_b5_3_1:   Y_b5_3,1#9853  = 0
- convcomb_b5_3_2:   Y_b5_3,2#9854  = 0
- convcomb_b5_3_3:   Y_b5_3,3#9855  = 0
- convcomb_b5_4_0:   Y_b5_4,0#9856  = 0
- convcomb_b5_4_1:   Y_b5_4,1#9857  = 0
- convcomb_b5_4_2:   Y_b5_4,2#9858  = 0
- convcomb_b5_4_3:   Y_b5_4,3#9859  = 0
- convcomb_b5_4_4:   Y_b5_4,4#9860  = 0
- convcomb_b5_5_0:   Y_b5_5,0#9861  = 0
- convcomb_b5_5_1:   Y_b5_5,1#9862  = 0
- convcomb_b5_5_2:   Y_b5_5,2#9863  = 0
- convcomb_b5_5_3:   Y_b5_5,3#9864  = 0
- convcomb_b5_5_4:   Y_b5_5,4#9865  = 0
- convcomb_b5_5_5:   Y_b5_5,5#9866  = 0
- convcomb_b5_6_0:   Y_b5_6,0#9867  = 0
- convcomb_b5_6_1:   Y_b5_6,1#9868  = 0
- convcomb_b5_6_2:   Y_b5_6,2#9869  = 0
- convcomb_b5_6_3:   Y_b5_6,3#9870  = 0
- convcomb_b5_6_4:   Y_b5_6,4#9871  = 0
- convcomb_b5_6_5:   Y_b5_6,5#9872  = 0
- convcomb_b5_6_6:   Y_b5_6,6#9873  = 0
- convcomb_b5_7_0:   Y_b5_7,0#9874  = 0
- convcomb_b5_7_1:   Y_b5_7,1#9875  = 0
- convcomb_b5_7_2:   Y_b5_7,2#9876  = 0
- convcomb_b5_7_3:   Y_b5_7,3#9877  = 0
- convcomb_b5_7_4:   Y_b5_7,4#9878  = 0
- convcomb_b5_7_5:   Y_b5_7,5#9879  = 0
- convcomb_b5_7_6:   Y_b5_7,6#9880  = 0
- convcomb_b5_7_7:   Y_b5_7,7#9881  = 0
- convcomb_b5_8_0:   Y_b5_8,0#9882  = 0
- convcomb_b5_8_1:   Y_b5_8,1#9883  = 0
- convcomb_b5_8_2:   Y_b5_8,2#9884  = 0
- convcomb_b5_8_3:   Y_b5_8,3#9885  = 0
- convcomb_b5_8_4:   Y_b5_8,4#9886  = 0
- convcomb_b5_8_5:   Y_b5_8,5#9887  = 0
- convcomb_b5_8_6:   Y_b5_8,6#9888  = 0
- convcomb_b5_8_7:   Y_b5_8,7#9889  = 0
- convcomb_b5_8_8:   Y_b5_8,8#9890  = 0
- convcomb_b5_9_0:   Y_b5_9,0#9891  = 0
- convcomb_b5_9_1:   Y_b5_9,1#9892  = 0
- convcomb_b5_9_2:   Y_b5_9,2#9893  = 0
- convcomb_b5_9_3:   Y_b5_9,3#9894  = 0
- convcomb_b5_9_4:   Y_b5_9,4#9895  = 0
- convcomb_b5_9_5:   Y_b5_9,5#9896  = 0
- convcomb_b5_9_6:   Y_b5_9,6#9897  = 0
- convcomb_b5_9_7:   Y_b5_9,7#9898  = 0
- convcomb_b5_9_8:   Y_b5_9,8#9899  = 0
- convcomb_b5_9_9:   Y_b5_9,9#9900  = 0
- convcomb_b5_10_0:  Y_b5_10,0#9901  = 0
- convcomb_b5_10_1:  Y_b5_10,1#9902  = 0
- convcomb_b5_10_2:  Y_b5_10,2#9903  = 0
- convcomb_b5_10_3:  Y_b5_10,3#9904  = 0
- convcomb_b5_10_4:  Y_b5_10,4#9905  = 0
- convcomb_b5_10_5:  Y_b5_10,5#9906  = 0
- convcomb_b5_10_6:  Y_b5_10,6#9907  = 0
- convcomb_b5_10_7:  Y_b5_10,7#9908  = 0
- convcomb_b5_10_8:  Y_b5_10,8#9909  = 0
- convcomb_b5_10_9:  Y_b5_10,9#9910  = 0
- convcomb_b5_10_10: Y_b5_10,10#9911  = 0
- convcomb_b6_0_0:   Y_b6_0,0#9912  = 0
- convcomb_b6_1_0:   Y_b6_1,0#9913  = 0
- convcomb_b6_1_1:   Y_b6_1,1#9914  = 0
- convcomb_b6_2_0:   Y_b6_2,0#9915  = 0
- convcomb_b6_2_1:   Y_b6_2,1#9916  = 0
- convcomb_b6_2_2:   Y_b6_2,2#9917  = 0
- convcomb_b6_3_0:   Y_b6_3,0#9918  = 0
- convcomb_b6_3_1:   Y_b6_3,1#9919  = 0
- convcomb_b6_3_2:   Y_b6_3,2#9920  = 0
- convcomb_b6_3_3:   Y_b6_3,3#9921  = 0
- convcomb_b6_4_0:   Y_b6_4,0#9922  = 0
- convcomb_b6_4_1:   Y_b6_4,1#9923  = 0
- convcomb_b6_4_2:   Y_b6_4,2#9924  = 0
- convcomb_b6_4_3:   Y_b6_4,3#9925  = 0
- convcomb_b6_4_4:   Y_b6_4,4#9926  = 0
- convcomb_b6_5_0:   Y_b6_5,0#9927  = 0
- convcomb_b6_5_1:   Y_b6_5,1#9928  = 0
- convcomb_b6_5_2:   Y_b6_5,2#9929  = 0
- convcomb_b6_5_3:   Y_b6_5,3#9930  = 0
- convcomb_b6_5_4:   Y_b6_5,4#9931  = 0
- convcomb_b6_5_5:   Y_b6_5,5#9932  = 0
- convcomb_b6_6_0:   Y_b6_6,0#9933  = 0
- convcomb_b6_6_1:   Y_b6_6,1#9934  = 0
- convcomb_b6_6_2:   Y_b6_6,2#9935  = 0
- convcomb_b6_6_3:   Y_b6_6,3#9936  = 0
- convcomb_b6_6_4:   Y_b6_6,4#9937  = 0
- convcomb_b6_6_5:   Y_b6_6,5#9938  = 0
- convcomb_b6_6_6:   Y_b6_6,6#9939  = 0
- convcomb_b6_7_0:   Y_b6_7,0#9940  = 0
- convcomb_b6_7_1:   Y_b6_7,1#9941  = 0
- convcomb_b6_7_2:   Y_b6_7,2#9942  = 0
- convcomb_b6_7_3:   Y_b6_7,3#9943  = 0
- convcomb_b6_7_4:   Y_b6_7,4#9944  = 0
- convcomb_b6_7_5:   Y_b6_7,5#9945  = 0
- convcomb_b6_7_6:   Y_b6_7,6#9946  = 0
- convcomb_b6_7_7:   Y_b6_7,7#9947  = 0
- convcomb_b6_8_0:   Y_b6_8,0#9948  = 0
- convcomb_b6_8_1:   Y_b6_8,1#9949  = 0
- convcomb_b6_8_2:   Y_b6_8,2#9950  = 0
- convcomb_b6_8_3:   Y_b6_8,3#9951  = 0
- convcomb_b6_8_4:   Y_b6_8,4#9952  = 0
- convcomb_b6_8_5:   Y_b6_8,5#9953  = 0
- convcomb_b6_8_6:   Y_b6_8,6#9954  = 0
- convcomb_b6_8_7:   Y_b6_8,7#9955  = 0
- convcomb_b6_8_8:   Y_b6_8,8#9956  = 0
- convcomb_b6_9_0:   Y_b6_9,0#9957  = 0
- convcomb_b6_9_1:   Y_b6_9,1#9958  = 0
- convcomb_b6_9_2:   Y_b6_9,2#9959  = 0
- convcomb_b6_9_3:   Y_b6_9,3#9960  = 0
- convcomb_b6_9_4:   Y_b6_9,4#9961  = 0
- convcomb_b6_9_5:   Y_b6_9,5#9962  = 0
- convcomb_b6_9_6:   Y_b6_9,6#9963  = 0
- convcomb_b6_9_7:   Y_b6_9,7#9964  = 0
- convcomb_b6_9_8:   Y_b6_9,8#9965  = 0
- convcomb_b6_9_9:   Y_b6_9,9#9966  = 0
- convcomb_b7_0_0:   Y_b7_0,0#9967  = 0
- convcomb_b7_1_0:   Y_b7_1,0#9968  = 0
- convcomb_b7_1_1:   Y_b7_1,1#9969  = 0
- convcomb_b7_2_0:   Y_b7_2,0#9970  = 0
- convcomb_b7_2_1:   Y_b7_2,1#9971  = 0
- convcomb_b7_2_2:   Y_b7_2,2#9972  = 0
- convcomb_b7_3_0:   Y_b7_3,0#9973  = 0
- convcomb_b7_3_1:   Y_b7_3,1#9974  = 0
- convcomb_b7_3_2:   Y_b7_3,2#9975  = 0
- convcomb_b7_3_3:   Y_b7_3,3#9976  = 0
- convcomb_b7_4_0:   Y_b7_4,0#9977  = 0
- convcomb_b7_4_1:   Y_b7_4,1#9978  = 0
- convcomb_b7_4_2:   Y_b7_4,2#9979  = 0
- convcomb_b7_4_3:   Y_b7_4,3#9980  = 0
- convcomb_b7_4_4:   Y_b7_4,4#9981  = 0
- convcomb_b7_5_0:   Y_b7_5,0#9982  = 0
- convcomb_b7_5_1:   Y_b7_5,1#9983  = 0
- convcomb_b7_5_2:   Y_b7_5,2#9984  = 0
- convcomb_b7_5_3:   Y_b7_5,3#9985  = 0
- convcomb_b7_5_4:   Y_b7_5,4#9986  = 0
- convcomb_b7_5_5:   Y_b7_5,5#9987  = 0
- convcomb_b7_6_0:   Y_b7_6,0#9988  = 0
- convcomb_b7_6_1:   Y_b7_6,1#9989  = 0
- convcomb_b7_6_2:   Y_b7_6,2#9990  = 0
- convcomb_b7_6_3:   Y_b7_6,3#9991  = 0
- convcomb_b7_6_4:   Y_b7_6,4#9992  = 0
- convcomb_b7_6_5:   Y_b7_6,5#9993  = 0
- convcomb_b7_6_6:   Y_b7_6,6#9994  = 0
- convcomb_b7_7_0:   Y_b7_7,0#9995  = 0
- convcomb_b7_7_1:   Y_b7_7,1#9996  = 0
- convcomb_b7_7_2:   Y_b7_7,2#9997  = 0
- convcomb_b7_7_3:   Y_b7_7,3#9998  = 0
- convcomb_b7_7_4:   Y_b7_7,4#9999  = 0
- convcomb_b7_7_5:   Y_b7_7,5#10000  = 0
- convcomb_b7_7_6:   Y_b7_7,6#10001  = 0
- convcomb_b7_7_7:   Y_b7_7,7#10002  = 0
- convcomb_b7_8_0:   Y_b7_8,0#10003  = 0
- convcomb_b7_8_1:   Y_b7_8,1#10004  = 0
- convcomb_b7_8_2:   Y_b7_8,2#10005  = 0
- convcomb_b7_8_3:   Y_b7_8,3#10006  = 0
- convcomb_b7_8_4:   Y_b7_8,4#10007  = 0
- convcomb_b7_8_5:   Y_b7_8,5#10008  = 0
- convcomb_b7_8_6:   Y_b7_8,6#10009  = 0
- convcomb_b7_8_7:   Y_b7_8,7#10010  = 0
- convcomb_b7_8_8:   Y_b7_8,8#10011  = 0
- convcomb_b8_0_0:   Y_b8_0,0#10012  = 0
- convcomb_b8_1_0:   Y_b8_1,0#10013  = 0
- convcomb_b8_1_1:   Y_b8_1,1#10014  = 0
- convcomb_b8_2_0:   Y_b8_2,0#10015  = 0
- convcomb_b8_2_1:   Y_b8_2,1#10016  = 0
- convcomb_b8_2_2:   Y_b8_2,2#10017  = 0
- convcomb_b8_3_0:   Y_b8_3,0#10018  = 0
- convcomb_b8_3_1:   Y_b8_3,1#10019  = 0
- convcomb_b8_3_2:   Y_b8_3,2#10020  = 0
- convcomb_b8_3_3:   Y_b8_3,3#10021  = 0
- convcomb_b8_4_0:   Y_b8_4,0#10022  = 0
- convcomb_b8_4_1:   Y_b8_4,1#10023  = 0
- convcomb_b8_4_2:   Y_b8_4,2#10024  = 0
- convcomb_b8_4_3:   Y_b8_4,3#10025  = 0
- convcomb_b8_4_4:   Y_b8_4,4#10026  = 0
- convcomb_b8_5_0:   Y_b8_5,0#10027  = 0
- convcomb_b8_5_1:   Y_b8_5,1#10028  = 0
- convcomb_b8_5_2:   Y_b8_5,2#10029  = 0
- convcomb_b8_5_3:   Y_b8_5,3#10030  = 0
- convcomb_b8_5_4:   Y_b8_5,4#10031  = 0
- convcomb_b8_5_5:   Y_b8_5,5#10032  = 0
- convcomb_b8_6_0:   Y_b8_6,0#10033  = 0
- convcomb_b8_6_1:   Y_b8_6,1#10034  = 0
- convcomb_b8_6_2:   Y_b8_6,2#10035  = 0
- convcomb_b8_6_3:   Y_b8_6,3#10036  = 0
- convcomb_b8_6_4:   Y_b8_6,4#10037  = 0
- convcomb_b8_6_5:   Y_b8_6,5#10038  = 0
- convcomb_b8_6_6:   Y_b8_6,6#10039  = 0
- convcomb_b8_7_0:   Y_b8_7,0#10040  = 0
- convcomb_b8_7_1:   Y_b8_7,1#10041  = 0
- convcomb_b8_7_2:   Y_b8_7,2#10042  = 0
- convcomb_b8_7_3:   Y_b8_7,3#10043  = 0
- convcomb_b8_7_4:   Y_b8_7,4#10044  = 0
- convcomb_b8_7_5:   Y_b8_7,5#10045  = 0
- convcomb_b8_7_6:   Y_b8_7,6#10046  = 0
- convcomb_b8_7_7:   Y_b8_7,7#10047  = 0
- convcomb_b9_0_0:   Y_b9_0,0#10048  = 0
- convcomb_b9_1_0:   Y_b9_1,0#10049  = 0
- convcomb_b9_1_1:   Y_b9_1,1#10050  = 0
- convcomb_b9_2_0:   Y_b9_2,0#10051  = 0
- convcomb_b9_2_1:   Y_b9_2,1#10052  = 0
- convcomb_b9_2_2:   Y_b9_2,2#10053  = 0
- convcomb_b9_3_0:   Y_b9_3,0#10054  = 0
- convcomb_b9_3_1:   Y_b9_3,1#10055  = 0
- convcomb_b9_3_2:   Y_b9_3,2#10056  = 0
- convcomb_b9_3_3:   Y_b9_3,3#10057  = 0
- convcomb_b9_4_0:   Y_b9_4,0#10058  = 0
- convcomb_b9_4_1:   Y_b9_4,1#10059  = 0
- convcomb_b9_4_2:   Y_b9_4,2#10060  = 0
- convcomb_b9_4_3:   Y_b9_4,3#10061  = 0
- convcomb_b9_4_4:   Y_b9_4,4#10062  = 0
- convcomb_b9_5_0:   Y_b9_5,0#10063  = 0
- convcomb_b9_5_1:   Y_b9_5,1#10064  = 0
- convcomb_b9_5_2:   Y_b9_5,2#10065  = 0
- convcomb_b9_5_3:   Y_b9_5,3#10066  = 0
- convcomb_b9_5_4:   Y_b9_5,4#10067  = 0
- convcomb_b9_5_5:   Y_b9_5,5#10068  = 0
- convcomb_b9_6_0:   Y_b9_6,0#10069  = 0
- convcomb_b9_6_1:   Y_b9_6,1#10070  = 0
- convcomb_b9_6_2:   Y_b9_6,2#10071  = 0
- convcomb_b9_6_3:   Y_b9_6,3#10072  = 0
- convcomb_b9_6_4:   Y_b9_6,4#10073  = 0
- convcomb_b9_6_5:   Y_b9_6,5#10074  = 0
- convcomb_b9_6_6:   Y_b9_6,6#10075  = 0
- convcomb_b10_0_0:  Y_b10_0,0#10076  = 0
- convcomb_b10_1_0:  Y_b10_1,0#10077  = 0
- convcomb_b10_1_1:  Y_b10_1,1#10078  = 0
- convcomb_b10_2_0:  Y_b10_2,0#10079  = 0
- convcomb_b10_2_1:  Y_b10_2,1#10080  = 0
- convcomb_b10_2_2:  Y_b10_2,2#10081  = 0
- convcomb_b10_3_0:  Y_b10_3,0#10082  = 0
- convcomb_b10_3_1:  Y_b10_3,1#10083  = 0
- convcomb_b10_3_2:  Y_b10_3,2#10084  = 0
- convcomb_b10_3_3:  Y_b10_3,3#10085  = 0
- convcomb_b10_4_0:  Y_b10_4,0#10086  = 0
- convcomb_b10_4_1:  Y_b10_4,1#10087  = 0
- convcomb_b10_4_2:  Y_b10_4,2#10088  = 0
- convcomb_b10_4_3:  Y_b10_4,3#10089  = 0
- convcomb_b10_4_4:  Y_b10_4,4#10090  = 0
- convcomb_b10_5_0:  Y_b10_5,0#10091  = 0
- convcomb_b10_5_1:  Y_b10_5,1#10092  = 0
- convcomb_b10_5_2:  Y_b10_5,2#10093  = 0
- convcomb_b10_5_3:  Y_b10_5,3#10094  = 0
- convcomb_b10_5_4:  Y_b10_5,4#10095  = 0
- convcomb_b10_5_5:  Y_b10_5,5#10096  = 0
- convcomb_b11_0_0:  Y_b11_0,0#10097  = 0
- convcomb_b11_1_0:  Y_b11_1,0#10098  = 0
- convcomb_b11_1_1:  Y_b11_1,1#10099  = 0
- convcomb_b11_2_0:  Y_b11_2,0#10100  = 0
- convcomb_b11_2_1:  Y_b11_2,1#10101  = 0
- convcomb_b11_2_2:  Y_b11_2,2#10102  = 0
- convcomb_b11_3_0:  Y_b11_3,0#10103  = 0
- convcomb_b11_3_1:  Y_b11_3,1#10104  = 0
- convcomb_b11_3_2:  Y_b11_3,2#10105  = 0
- convcomb_b11_3_3:  Y_b11_3,3#10106  = 0
- convcomb_b11_4_0:  Y_b11_4,0#10107  = 0
- convcomb_b11_4_1:  Y_b11_4,1#10108  = 0
- convcomb_b11_4_2:  Y_b11_4,2#10109  = 0
- convcomb_b11_4_3:  Y_b11_4,3#10110  = 0
- convcomb_b11_4_4:  Y_b11_4,4#10111  = 0
- convcomb_b12_0_0:  Y_b12_0,0#10112  = 0
- convcomb_b12_1_0:  Y_b12_1,0#10113  = 0
- convcomb_b12_1_1:  Y_b12_1,1#10114  = 0
- convcomb_b12_2_0:  Y_b12_2,0#10115  = 0
- convcomb_b12_2_1:  Y_b12_2,1#10116  = 0
- convcomb_b12_2_2:  Y_b12_2,2#10117  = 0
- convcomb_b12_3_0:  Y_b12_3,0#10118  = 0
- convcomb_b12_3_1:  Y_b12_3,1#10119  = 0
- convcomb_b12_3_2:  Y_b12_3,2#10120  = 0
- convcomb_b12_3_3:  Y_b12_3,3#10121  = 0
- convcomb_b13_0_0:  Y_b13_0,0#10122  = 0
- convcomb_b13_1_0:  Y_b13_1,0#10123  = 0
- convcomb_b13_1_1:  Y_b13_1,1#10124  = 0
- convcomb_b13_2_0:  Y_b13_2,0#10125  = 0
- convcomb_b13_2_1:  Y_b13_2,1#10126  = 0
- convcomb_b13_2_2:  Y_b13_2,2#10127  = 0
- convcomb_b14_0_0:  Y_b14_0,0#10128  = 0
- convcomb_b14_1_0:  Y_b14_1,0#10129  = 0
- convcomb_b14_1_1:  Y_b14_1,1#10130  = 0
- convcomb_b15_0_0:  Y_b15_0,0#10131  = 0
- convcomb_b16_0_0:  Y_b16_0,0#10132  = 0
- s_0:               <= 1
- s_1:               <= 1
- s_2:               <= 1
- s_3:               <= 1
- s_4:               <= 1
- s_5:               <= 1
- s_6:               <= 1
- s_7:               <= 1
- s_8:               <= 1
- s_9:               <= 1
- s_10:              <= 1
- s_11:              <= 1
- s_12:              <= 1
- s_13:              <= 1
- s_14:              <= 1
- s_15:              <= 1
- s_16:              <= 1
+ convcomb_b0_0_0:   Y_b0_0,0#9332 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_5#10194 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_1_0:   Y_b0_1,0#9333 - mu_b0_1#10143  = 0
+ convcomb_b0_1_1:   Y_b0_1,1#9334 - mu_b0_1#10143 - mu_b0_2#10151
+                    - mu_b0_4#10185 - mu_b0_6#10206  = 0
+ convcomb_b0_2_0:   Y_b0_2,0#9335 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_5#10194 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_2_1:   Y_b0_2,1#9336 - mu_b0_1#10143 - mu_b0_2#10151
+                    - mu_b0_4#10185  = 0
+ convcomb_b0_2_2:   Y_b0_2,2#9337 - mu_b0_1#10143 - mu_b0_2#10151
+                    - mu_b0_3#10165 - mu_b0_4#10185 - mu_b0_5#10194
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_3_0:   Y_b0_3,0#9338 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_5#10194 - mu_b0_9#10224 - mu_b0_11#10234
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_3_1:   Y_b0_3,1#9339 - mu_b0_1#10143 - mu_b0_4#10185
+                    - mu_b0_6#10206  = 0
+ convcomb_b0_3_2:   Y_b0_3,2#9340 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_5#10194 - mu_b0_9#10224
+                    - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_3_3:   Y_b0_3,3#9341 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_5#10194 - mu_b0_6#10206
+                    - mu_b0_7#10212 - mu_b0_9#10224 - mu_b0_11#10234
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_4_0:   Y_b0_4,0#9342 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_5#10194 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_4_1:   Y_b0_4,1#9343 - mu_b0_1#10143 - mu_b0_4#10185  = 0
+ convcomb_b0_4_2:   Y_b0_4,2#9344 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_5#10194 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_4_3:   Y_b0_4,3#9345 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_5#10194 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_4_4:   Y_b0_4,4#9346 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_5#10194 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_5_0:   Y_b0_5,0#9347 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_5_1:   Y_b0_5,1#9348 - mu_b0_1#10143 - mu_b0_4#10185  = 0
+ convcomb_b0_5_2:   Y_b0_5,2#9349 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_5_3:   Y_b0_5,3#9350 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_7#10212 - mu_b0_11#10234  = 0
+ convcomb_b0_5_4:   Y_b0_5,4#9351 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_7#10212 - mu_b0_10#10230
+                    - mu_b0_11#10234  = 0
+ convcomb_b0_5_5:   Y_b0_5,5#9352 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_4#10185 - mu_b0_7#10212 - mu_b0_10#10230
+                    - mu_b0_11#10234  = 0
+ convcomb_b0_6_0:   Y_b0_6,0#9353 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_6_1:   Y_b0_6,1#9354 - mu_b0_1#10143 - mu_b0_2#10151  = 0
+ convcomb_b0_6_2:   Y_b0_6,2#9355 - mu_b0_1#10143 - mu_b0_2#10151
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_6_3:   Y_b0_6,3#9356 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_6_4:   Y_b0_6,4#9357 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_6_5:   Y_b0_6,5#9358 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_6_6:   Y_b0_6,6#9359 - mu_b0_1#10143 - mu_b0_2#10151
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_7_0:   Y_b0_7,0#9360 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_7_1:   Y_b0_7,1#9361 - mu_b0_1#10143  = 0
+ convcomb_b0_7_2:   Y_b0_7,2#9362 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_7_3:   Y_b0_7,3#9363 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_9#10224 - mu_b0_11#10234
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_7_4:   Y_b0_7,4#9364 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_7_5:   Y_b0_7,5#9365 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_7_6:   Y_b0_7,6#9366 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_7_7:   Y_b0_7,7#9367 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_8_0:   Y_b0_8,0#9368 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_8_1:   Y_b0_8,1#9369 - mu_b0_1#10143  = 0
+ convcomb_b0_8_2:   Y_b0_8,2#9370 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_8_3:   Y_b0_8,3#9371 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_9#10224 - mu_b0_11#10234
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_8_4:   Y_b0_8,4#9372 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_8_5:   Y_b0_8,5#9373 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_8_6:   Y_b0_8,6#9374 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_8_7:   Y_b0_8,7#9375 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_8_8:   Y_b0_8,8#9376 - mu_b0_1#10143 - mu_b0_3#10165
+                    - mu_b0_7#10212 - mu_b0_8#10215 - mu_b0_9#10224
+                    - mu_b0_10#10230 - mu_b0_11#10234 - mu_b0_12#10237
+                    - mu_b0_13#10239  = 0
+ convcomb_b0_9_0:   Y_b0_9,0#9377 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_1:   Y_b0_9,1#9378 - mu_b0_1#10143  = 0
+ convcomb_b0_9_2:   Y_b0_9,2#9379 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_3:   Y_b0_9,3#9380 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_9_4:   Y_b0_9,4#9381 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_5:   Y_b0_9,5#9382 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_9_6:   Y_b0_9,6#9383 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_7:   Y_b0_9,7#9384 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_8:   Y_b0_9,8#9385 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_9_9:   Y_b0_9,9#9386 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_10_0:  Y_b0_10,0#9387 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_1:  Y_b0_10,1#9388 - mu_b0_1#10143  = 0
+ convcomb_b0_10_2:  Y_b0_10,2#9389 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_3:  Y_b0_10,3#9390 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_4:  Y_b0_10,4#9391 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_5:  Y_b0_10,5#9392 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_11#10234  = 0
+ convcomb_b0_10_6:  Y_b0_10,6#9393 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_7:  Y_b0_10,7#9394 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_8:  Y_b0_10,8#9395 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_9:  Y_b0_10,9#9396 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_10_10: Y_b0_10,10#9397 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_11_0:  Y_b0_11,0#9398 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_1:  Y_b0_11,1#9399 - mu_b0_1#10143  = 0
+ convcomb_b0_11_2:  Y_b0_11,2#9400 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_3:  Y_b0_11,3#9401 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_11_4:  Y_b0_11,4#9402 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_5:  Y_b0_11,5#9403 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_11_6:  Y_b0_11,6#9404 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_7:  Y_b0_11,7#9405 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_8:  Y_b0_11,8#9406 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_9:  Y_b0_11,9#9407 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_11_10: Y_b0_11,10#9408 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_11_11: Y_b0_11,11#9409 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_0:  Y_b0_12,0#9410 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_1:  Y_b0_12,1#9411 - mu_b0_1#10143  = 0
+ convcomb_b0_12_2:  Y_b0_12,2#9412 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_3:  Y_b0_12,3#9413 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_12_4:  Y_b0_12,4#9414 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_5:  Y_b0_12,5#9415 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_12_6:  Y_b0_12,6#9416 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_7:  Y_b0_12,7#9417 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_8:  Y_b0_12,8#9418 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_9:  Y_b0_12,9#9419 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_10: Y_b0_12,10#9420 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_12_11: Y_b0_12,11#9421 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_12_12: Y_b0_12,12#9422 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_0:  Y_b0_13,0#9423 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_1:  Y_b0_13,1#9424 - mu_b0_1#10143  = 0
+ convcomb_b0_13_2:  Y_b0_13,2#9425 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_3:  Y_b0_13,3#9426 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_13_4:  Y_b0_13,4#9427 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_5:  Y_b0_13,5#9428 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_13_6:  Y_b0_13,6#9429 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_7:  Y_b0_13,7#9430 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_8:  Y_b0_13,8#9431 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_9:  Y_b0_13,9#9432 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_10: Y_b0_13,10#9433 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_13_11: Y_b0_13,11#9434 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_12: Y_b0_13,12#9435 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_13_13: Y_b0_13,13#9436 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_0:  Y_b0_14,0#9437 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_1:  Y_b0_14,1#9438 - mu_b0_1#10143  = 0
+ convcomb_b0_14_2:  Y_b0_14,2#9439 - mu_b0_1#10143 - mu_b0_8#10215
+                    - mu_b0_9#10224 - mu_b0_10#10230 - mu_b0_11#10234
+                    - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_3:  Y_b0_14,3#9440 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_9#10224 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_14_4:  Y_b0_14,4#9441 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_5:  Y_b0_14,5#9442 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_10#10230 - mu_b0_11#10234  = 0
+ convcomb_b0_14_6:  Y_b0_14,6#9443 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_7:  Y_b0_14,7#9444 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_8:  Y_b0_14,8#9445 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_9:  Y_b0_14,9#9446 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_10: Y_b0_14,10#9447 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_11#10234 - mu_b0_13#10239  = 0
+ convcomb_b0_14_11: Y_b0_14,11#9448 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_12: Y_b0_14,12#9449 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_13: Y_b0_14,13#9450 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b0_14_14: Y_b0_14,14#9451 - mu_b0_1#10143 - mu_b0_7#10212
+                    - mu_b0_8#10215 - mu_b0_9#10224 - mu_b0_10#10230
+                    - mu_b0_11#10234 - mu_b0_12#10237 - mu_b0_13#10239  = 0
+ convcomb_b1_0_0:   Y_b1_0,0#9452 - mu_b1_1#10145 - mu_b1_2#10155
+                    - mu_b1_3#10166 - mu_b1_4#10181 - mu_b1_5#10197
+                    - mu_b1_6#10205 - mu_b1_7#10213 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_11#10232
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_1_0:   Y_b1_1,0#9453 - mu_b1_1#10145 - mu_b1_2#10155
+                    - mu_b1_4#10181  = 0
+ convcomb_b1_1_1:   Y_b1_1,1#9454 - mu_b1_1#10145 - mu_b1_2#10155
+                    - mu_b1_4#10181  = 0
+ convcomb_b1_2_0:   Y_b1_2,0#9455 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_4#10181 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_12#10236 - mu_b1_13#10241
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_2_1:   Y_b1_2,1#9456 - mu_b1_1#10145 - mu_b1_4#10181  = 0
+ convcomb_b1_2_2:   Y_b1_2,2#9457 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_4#10181 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_12#10236 - mu_b1_13#10241
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_3_0:   Y_b1_3,0#9458 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_7#10213 - mu_b1_9#10220 - mu_b1_13#10241
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_3_1:   Y_b1_3,1#9459 - mu_b1_1#10145 - mu_b1_4#10181  = 0
+ convcomb_b1_3_2:   Y_b1_3,2#9460 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_3_3:   Y_b1_3,3#9461 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_7#10213 - mu_b1_9#10220 - mu_b1_13#10241
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_4_0:   Y_b1_4,0#9462 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_5#10197 - mu_b1_7#10213 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_4_1:   Y_b1_4,1#9463 - mu_b1_1#10145 - mu_b1_4#10181  = 0
+ convcomb_b1_4_2:   Y_b1_4,2#9464 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_4_3:   Y_b1_4,3#9465 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_7#10213 - mu_b1_9#10220 - mu_b1_13#10241
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_4_4:   Y_b1_4,4#9466 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_5#10197 - mu_b1_7#10213 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_5_0:   Y_b1_5,0#9467 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_4#10181 - mu_b1_7#10213 - mu_b1_10#10229
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_5_1:   Y_b1_5,1#9468 - mu_b1_1#10145 - mu_b1_4#10181  = 0
+ convcomb_b1_5_2:   Y_b1_5,2#9469 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_4#10181 - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_5_3:   Y_b1_5,3#9470 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_7#10213 - mu_b1_15#10244  = 0
+ convcomb_b1_5_4:   Y_b1_5,4#9471 - mu_b1_1#10145 - mu_b1_4#10181
+                    - mu_b1_7#10213 - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_5_5:   Y_b1_5,5#9472 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_4#10181 - mu_b1_7#10213 - mu_b1_10#10229
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_6_0:   Y_b1_6,0#9473 - mu_b1_1#10145 - mu_b1_2#10155
+                    - mu_b1_7#10213 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_12#10236 - mu_b1_13#10241
+                    - mu_b1_14#10242 - mu_b1_15#10244  = 0
+ convcomb_b1_6_1:   Y_b1_6,1#9474 - mu_b1_1#10145 - mu_b1_2#10155  = 0
+ convcomb_b1_6_2:   Y_b1_6,2#9475 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_6_3:   Y_b1_6,3#9476 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_6_4:   Y_b1_6,4#9477 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_6_5:   Y_b1_6,5#9478 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_6_6:   Y_b1_6,6#9479 - mu_b1_1#10145 - mu_b1_2#10155
+                    - mu_b1_7#10213 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_12#10236 - mu_b1_13#10241
+                    - mu_b1_14#10242 - mu_b1_15#10244  = 0
+ convcomb_b1_7_0:   Y_b1_7,0#9480 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_7#10213 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_11#10232 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_14#10242 - mu_b1_15#10244  = 0
+ convcomb_b1_7_1:   Y_b1_7,1#9481 - mu_b1_1#10145  = 0
+ convcomb_b1_7_2:   Y_b1_7,2#9482 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_7_3:   Y_b1_7,3#9483 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_7_4:   Y_b1_7,4#9484 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_7_5:   Y_b1_7,5#9485 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_7#10213 - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_7_6:   Y_b1_7,6#9486 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_7_7:   Y_b1_7,7#9487 - mu_b1_1#10145 - mu_b1_3#10166
+                    - mu_b1_7#10213 - mu_b1_8#10219 - mu_b1_9#10220
+                    - mu_b1_10#10229 - mu_b1_11#10232 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_14#10242 - mu_b1_15#10244  = 0
+ convcomb_b1_8_0:   Y_b1_8,0#9488 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_1:   Y_b1_8,1#9489 - mu_b1_1#10145  = 0
+ convcomb_b1_8_2:   Y_b1_8,2#9490 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_3:   Y_b1_8,3#9491 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_4:   Y_b1_8,4#9492 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_5:   Y_b1_8,5#9493 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_8_6:   Y_b1_8,6#9494 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_7:   Y_b1_8,7#9495 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_8_8:   Y_b1_8,8#9496 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_0:   Y_b1_9,0#9497 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_1:   Y_b1_9,1#9498 - mu_b1_1#10145  = 0
+ convcomb_b1_9_2:   Y_b1_9,2#9499 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_3:   Y_b1_9,3#9500 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_4:   Y_b1_9,4#9501 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_5:   Y_b1_9,5#9502 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_9_6:   Y_b1_9,6#9503 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_7:   Y_b1_9,7#9504 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_8:   Y_b1_9,8#9505 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_9_9:   Y_b1_9,9#9506 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_0:  Y_b1_10,0#9507 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_1:  Y_b1_10,1#9508 - mu_b1_1#10145  = 0
+ convcomb_b1_10_2:  Y_b1_10,2#9509 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_3:  Y_b1_10,3#9510 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_4:  Y_b1_10,4#9511 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_5:  Y_b1_10,5#9512 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_10_6:  Y_b1_10,6#9513 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_7:  Y_b1_10,7#9514 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_8:  Y_b1_10,8#9515 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_9:  Y_b1_10,9#9516 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_10_10: Y_b1_10,10#9517 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_0:  Y_b1_11,0#9518 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_11_1:  Y_b1_11,1#9519 - mu_b1_1#10145  = 0
+ convcomb_b1_11_2:  Y_b1_11,2#9520 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_3:  Y_b1_11,3#9521 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_4:  Y_b1_11,4#9522 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_5:  Y_b1_11,5#9523 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_11_6:  Y_b1_11,6#9524 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_11_7:  Y_b1_11,7#9525 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_11_8:  Y_b1_11,8#9526 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_9:  Y_b1_11,9#9527 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_10: Y_b1_11,10#9528 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_11_11: Y_b1_11,11#9529 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_12_0:  Y_b1_12,0#9530 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_12_1:  Y_b1_12,1#9531 - mu_b1_1#10145  = 0
+ convcomb_b1_12_2:  Y_b1_12,2#9532 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_3:  Y_b1_12,3#9533 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_4:  Y_b1_12,4#9534 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_5:  Y_b1_12,5#9535 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_12_6:  Y_b1_12,6#9536 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_12_7:  Y_b1_12,7#9537 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_12_8:  Y_b1_12,8#9538 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_9:  Y_b1_12,9#9539 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_10: Y_b1_12,10#9540 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_12_11: Y_b1_12,11#9541 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_12_12: Y_b1_12,12#9542 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_14#10242
+                    - mu_b1_15#10244  = 0
+ convcomb_b1_13_0:  Y_b1_13,0#9543 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_1:  Y_b1_13,1#9544 - mu_b1_1#10145  = 0
+ convcomb_b1_13_2:  Y_b1_13,2#9545 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_3:  Y_b1_13,3#9546 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_4:  Y_b1_13,4#9547 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_5:  Y_b1_13,5#9548 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_13_6:  Y_b1_13,6#9549 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_7:  Y_b1_13,7#9550 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_8:  Y_b1_13,8#9551 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_9:  Y_b1_13,9#9552 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_10: Y_b1_13,10#9553 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_11: Y_b1_13,11#9554 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_12: Y_b1_13,12#9555 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_13_13: Y_b1_13,13#9556 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_0:  Y_b1_14,0#9557 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_1:  Y_b1_14,1#9558 - mu_b1_1#10145  = 0
+ convcomb_b1_14_2:  Y_b1_14,2#9559 - mu_b1_1#10145 - mu_b1_8#10219
+                    - mu_b1_9#10220 - mu_b1_10#10229 - mu_b1_12#10236
+                    - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_3:  Y_b1_14,3#9560 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_9#10220 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_4:  Y_b1_14,4#9561 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_5:  Y_b1_14,5#9562 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_10#10229 - mu_b1_15#10244  = 0
+ convcomb_b1_14_6:  Y_b1_14,6#9563 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_7:  Y_b1_14,7#9564 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_8:  Y_b1_14,8#9565 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_9:  Y_b1_14,9#9566 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_10: Y_b1_14,10#9567 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_11: Y_b1_14,11#9568 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_12: Y_b1_14,12#9569 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_13: Y_b1_14,13#9570 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b1_14_14: Y_b1_14,14#9571 - mu_b1_1#10145 - mu_b1_7#10213
+                    - mu_b1_8#10219 - mu_b1_9#10220 - mu_b1_10#10229
+                    - mu_b1_12#10236 - mu_b1_13#10241 - mu_b1_15#10244  = 0
+ convcomb_b2_0_0:   Y_b2_0,0#9572 - mu_b2_1#10142 - mu_b2_2#10162
+                    - mu_b2_3#10175 - mu_b2_4#10188 - mu_b2_5#10199
+                    - mu_b2_6#10204 - mu_b2_7#10211 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240 - mu_b2_13#10243  = 0
+ convcomb_b2_1_0:   Y_b2_1,0#9573 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_4#10188 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_1_1:   Y_b2_1,1#9574 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_4#10188 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_2_0:   Y_b2_2,0#9575 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_7#10211 - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_2_1:   Y_b2_2,1#9576 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_2_2:   Y_b2_2,2#9577 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_7#10211 - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_3_0:   Y_b2_3,0#9578 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_5#10199 - mu_b2_7#10211 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_3_1:   Y_b2_3,1#9579 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_3_2:   Y_b2_3,2#9580 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_7#10211 - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_3_3:   Y_b2_3,3#9581 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_5#10199 - mu_b2_7#10211 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_4_0:   Y_b2_4,0#9582 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_4#10188 - mu_b2_7#10211 - mu_b2_10#10227  = 0
+ convcomb_b2_4_1:   Y_b2_4,1#9583 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_4#10188 - mu_b2_10#10227  = 0
+ convcomb_b2_4_2:   Y_b2_4,2#9584 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_7#10211  = 0
+ convcomb_b2_4_3:   Y_b2_4,3#9585 - mu_b2_1#10142 - mu_b2_4#10188
+                    - mu_b2_7#10211 - mu_b2_10#10227  = 0
+ convcomb_b2_4_4:   Y_b2_4,4#9586 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_4#10188 - mu_b2_7#10211 - mu_b2_10#10227  = 0
+ convcomb_b2_5_0:   Y_b2_5,0#9587 - mu_b2_1#10142 - mu_b2_2#10162
+                    - mu_b2_7#10211 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_11#10235 - mu_b2_12#10240
+                    - mu_b2_13#10243  = 0
+ convcomb_b2_5_1:   Y_b2_5,1#9588 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_5_2:   Y_b2_5,2#9589 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_5_3:   Y_b2_5,3#9590 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_5_4:   Y_b2_5,4#9591 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_5_5:   Y_b2_5,5#9592 - mu_b2_1#10142 - mu_b2_2#10162
+                    - mu_b2_7#10211 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_11#10235 - mu_b2_12#10240
+                    - mu_b2_13#10243  = 0
+ convcomb_b2_6_0:   Y_b2_6,0#9593 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_7#10211 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_12#10240  = 0
+ convcomb_b2_6_1:   Y_b2_6,1#9594 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_6_2:   Y_b2_6,2#9595 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_6_3:   Y_b2_6,3#9596 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_6_4:   Y_b2_6,4#9597 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_7#10211 - mu_b2_10#10227  = 0
+ convcomb_b2_6_5:   Y_b2_6,5#9598 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_6_6:   Y_b2_6,6#9599 - mu_b2_1#10142 - mu_b2_3#10175
+                    - mu_b2_7#10211 - mu_b2_8#10217 - mu_b2_9#10221
+                    - mu_b2_10#10227 - mu_b2_12#10240  = 0
+ convcomb_b2_7_0:   Y_b2_7,0#9600 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_7_1:   Y_b2_7,1#9601 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_7_2:   Y_b2_7,2#9602 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_7_3:   Y_b2_7,3#9603 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_7_4:   Y_b2_7,4#9604 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_7_5:   Y_b2_7,5#9605 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_7_6:   Y_b2_7,6#9606 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_7_7:   Y_b2_7,7#9607 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_8_0:   Y_b2_8,0#9608 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_8_1:   Y_b2_8,1#9609 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_8_2:   Y_b2_8,2#9610 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_8_3:   Y_b2_8,3#9611 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_8_4:   Y_b2_8,4#9612 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_8_5:   Y_b2_8,5#9613 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_8_6:   Y_b2_8,6#9614 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_8_7:   Y_b2_8,7#9615 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_8_8:   Y_b2_8,8#9616 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_9_0:   Y_b2_9,0#9617 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_1:   Y_b2_9,1#9618 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_9_2:   Y_b2_9,2#9619 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_9_3:   Y_b2_9,3#9620 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_4:   Y_b2_9,4#9621 - mu_b2_1#10142 - mu_b2_7#10211  = 0
+ convcomb_b2_9_5:   Y_b2_9,5#9622 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_6:   Y_b2_9,6#9623 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_7:   Y_b2_9,7#9624 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_8:   Y_b2_9,8#9625 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_9_9:   Y_b2_9,9#9626 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_10_0:  Y_b2_10,0#9627 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240 - mu_b2_13#10243  = 0
+ convcomb_b2_10_1:  Y_b2_10,1#9628 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_10_2:  Y_b2_10,2#9629 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_10_3:  Y_b2_10,3#9630 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_10_4:  Y_b2_10,4#9631 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_10_5:  Y_b2_10,5#9632 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240 - mu_b2_13#10243  = 0
+ convcomb_b2_10_6:  Y_b2_10,6#9633 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_10_7:  Y_b2_10,7#9634 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_10_8:  Y_b2_10,8#9635 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_10_9:  Y_b2_10,9#9636 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_10_10: Y_b2_10,10#9637 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240 - mu_b2_13#10243  = 0
+ convcomb_b2_11_0:  Y_b2_11,0#9638 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_1:  Y_b2_11,1#9639 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_12#10240  = 0
+ convcomb_b2_11_2:  Y_b2_11,2#9640 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_11_3:  Y_b2_11,3#9641 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_4:  Y_b2_11,4#9642 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_11_5:  Y_b2_11,5#9643 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_6:  Y_b2_11,6#9644 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_7:  Y_b2_11,7#9645 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_8:  Y_b2_11,8#9646 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_9:  Y_b2_11,9#9647 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_11_10: Y_b2_11,10#9648 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_11_11: Y_b2_11,11#9649 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_12_0:  Y_b2_12,0#9650 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_1:  Y_b2_12,1#9651 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_12_2:  Y_b2_12,2#9652 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_12_3:  Y_b2_12,3#9653 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_4:  Y_b2_12,4#9654 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_12_5:  Y_b2_12,5#9655 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_6:  Y_b2_12,6#9656 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_12_7:  Y_b2_12,7#9657 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_8:  Y_b2_12,8#9658 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_9:  Y_b2_12,9#9659 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_12_10: Y_b2_12,10#9660 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_12_11: Y_b2_12,11#9661 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_12_12: Y_b2_12,12#9662 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_0:  Y_b2_13,0#9663 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_1:  Y_b2_13,1#9664 - mu_b2_1#10142 - mu_b2_8#10217
+                    - mu_b2_9#10221 - mu_b2_10#10227 - mu_b2_11#10235
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_13_2:  Y_b2_13,2#9665 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_9#10221 - mu_b2_12#10240  = 0
+ convcomb_b2_13_3:  Y_b2_13,3#9666 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_4:  Y_b2_13,4#9667 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_10#10227  = 0
+ convcomb_b2_13_5:  Y_b2_13,5#9668 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_6:  Y_b2_13,6#9669 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_13_7:  Y_b2_13,7#9670 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_8:  Y_b2_13,8#9671 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_9:  Y_b2_13,9#9672 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_12#10240  = 0
+ convcomb_b2_13_10: Y_b2_13,10#9673 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_11: Y_b2_13,11#9674 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_12#10240  = 0
+ convcomb_b2_13_12: Y_b2_13,12#9675 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b2_13_13: Y_b2_13,13#9676 - mu_b2_1#10142 - mu_b2_7#10211
+                    - mu_b2_8#10217 - mu_b2_9#10221 - mu_b2_10#10227
+                    - mu_b2_11#10235 - mu_b2_12#10240  = 0
+ convcomb_b3_0_0:   Y_b3_0,0#9677 - mu_b3_1#10136 - mu_b3_2#10153
+                    - mu_b3_3#10164 - mu_b3_4#10183 - mu_b3_5#10192
+                    - mu_b3_6#10200  = 0
+ convcomb_b3_1_0:   Y_b3_1,0#9678 - mu_b3_1#10136 - mu_b3_3#10164
+                    - mu_b3_4#10183  = 0
+ convcomb_b3_1_1:   Y_b3_1,1#9679 - mu_b3_1#10136 - mu_b3_3#10164
+                    - mu_b3_4#10183  = 0
+ convcomb_b3_2_0:   Y_b3_2,0#9680 - mu_b3_1#10136 - mu_b3_4#10183
+                    - mu_b3_5#10192  = 0
+ convcomb_b3_2_1:   Y_b3_2,1#9681 - mu_b3_1#10136 - mu_b3_4#10183  = 0
+ convcomb_b3_2_2:   Y_b3_2,2#9682 - mu_b3_1#10136 - mu_b3_4#10183
+                    - mu_b3_5#10192  = 0
+ convcomb_b3_3_0:   Y_b3_3,0#9683 - mu_b3_1#10136 - mu_b3_3#10164
+                    - mu_b3_4#10183  = 0
+ convcomb_b3_3_1:   Y_b3_3,1#9684 - mu_b3_1#10136 - mu_b3_3#10164
+                    - mu_b3_4#10183  = 0
+ convcomb_b3_3_2:   Y_b3_3,2#9685 - mu_b3_1#10136 - mu_b3_4#10183  = 0
+ convcomb_b3_3_3:   Y_b3_3,3#9686 - mu_b3_1#10136 - mu_b3_3#10164
+                    - mu_b3_4#10183  = 0
+ convcomb_b3_4_0:   Y_b3_4,0#9687 - mu_b3_1#10136 - mu_b3_2#10153  = 0
+ convcomb_b3_4_1:   Y_b3_4,1#9688 - mu_b3_1#10136  = 0
+ convcomb_b3_4_2:   Y_b3_4,2#9689 - mu_b3_1#10136  = 0
+ convcomb_b3_4_3:   Y_b3_4,3#9690 - mu_b3_1#10136  = 0
+ convcomb_b3_4_4:   Y_b3_4,4#9691 - mu_b3_1#10136 - mu_b3_2#10153  = 0
+ convcomb_b3_5_0:   Y_b3_5,0#9692 - mu_b3_1#10136 - mu_b3_3#10164  = 0
+ convcomb_b3_5_1:   Y_b3_5,1#9693 - mu_b3_1#10136 - mu_b3_3#10164  = 0
+ convcomb_b3_5_2:   Y_b3_5,2#9694 - mu_b3_1#10136  = 0
+ convcomb_b3_5_3:   Y_b3_5,3#9695 - mu_b3_1#10136 - mu_b3_3#10164  = 0
+ convcomb_b3_5_4:   Y_b3_5,4#9696 - mu_b3_1#10136  = 0
+ convcomb_b3_5_5:   Y_b3_5,5#9697 - mu_b3_1#10136 - mu_b3_3#10164  = 0
+ convcomb_b3_6_0:   Y_b3_6,0#9698 - mu_b3_1#10136  = 0
+ convcomb_b3_6_1:   Y_b3_6,1#9699 - mu_b3_1#10136  = 0
+ convcomb_b3_6_2:   Y_b3_6,2#9700 - mu_b3_1#10136  = 0
+ convcomb_b3_6_3:   Y_b3_6,3#9701 - mu_b3_1#10136  = 0
+ convcomb_b3_6_4:   Y_b3_6,4#9702 - mu_b3_1#10136  = 0
+ convcomb_b3_6_5:   Y_b3_6,5#9703 - mu_b3_1#10136  = 0
+ convcomb_b3_6_6:   Y_b3_6,6#9704 - mu_b3_1#10136  = 0
+ convcomb_b3_7_0:   Y_b3_7,0#9705 - mu_b3_1#10136  = 0
+ convcomb_b3_7_1:   Y_b3_7,1#9706 - mu_b3_1#10136  = 0
+ convcomb_b3_7_2:   Y_b3_7,2#9707 - mu_b3_1#10136  = 0
+ convcomb_b3_7_3:   Y_b3_7,3#9708 - mu_b3_1#10136  = 0
+ convcomb_b3_7_4:   Y_b3_7,4#9709 - mu_b3_1#10136  = 0
+ convcomb_b3_7_5:   Y_b3_7,5#9710 - mu_b3_1#10136  = 0
+ convcomb_b3_7_6:   Y_b3_7,6#9711 - mu_b3_1#10136  = 0
+ convcomb_b3_7_7:   Y_b3_7,7#9712 - mu_b3_1#10136  = 0
+ convcomb_b3_8_0:   Y_b3_8,0#9713 - mu_b3_1#10136  = 0
+ convcomb_b3_8_1:   Y_b3_8,1#9714 - mu_b3_1#10136  = 0
+ convcomb_b3_8_2:   Y_b3_8,2#9715 - mu_b3_1#10136  = 0
+ convcomb_b3_8_3:   Y_b3_8,3#9716 - mu_b3_1#10136  = 0
+ convcomb_b3_8_4:   Y_b3_8,4#9717 - mu_b3_1#10136  = 0
+ convcomb_b3_8_5:   Y_b3_8,5#9718 - mu_b3_1#10136  = 0
+ convcomb_b3_8_6:   Y_b3_8,6#9719 - mu_b3_1#10136  = 0
+ convcomb_b3_8_7:   Y_b3_8,7#9720 - mu_b3_1#10136  = 0
+ convcomb_b3_8_8:   Y_b3_8,8#9721 - mu_b3_1#10136  = 0
+ convcomb_b3_9_0:   Y_b3_9,0#9722 - mu_b3_1#10136  = 0
+ convcomb_b3_9_1:   Y_b3_9,1#9723 - mu_b3_1#10136  = 0
+ convcomb_b3_9_2:   Y_b3_9,2#9724 - mu_b3_1#10136  = 0
+ convcomb_b3_9_3:   Y_b3_9,3#9725 - mu_b3_1#10136  = 0
+ convcomb_b3_9_4:   Y_b3_9,4#9726 - mu_b3_1#10136  = 0
+ convcomb_b3_9_5:   Y_b3_9,5#9727 - mu_b3_1#10136  = 0
+ convcomb_b3_9_6:   Y_b3_9,6#9728 - mu_b3_1#10136  = 0
+ convcomb_b3_9_7:   Y_b3_9,7#9729 - mu_b3_1#10136  = 0
+ convcomb_b3_9_8:   Y_b3_9,8#9730 - mu_b3_1#10136  = 0
+ convcomb_b3_9_9:   Y_b3_9,9#9731 - mu_b3_1#10136  = 0
+ convcomb_b3_10_0:  Y_b3_10,0#9732 - mu_b3_1#10136  = 0
+ convcomb_b3_10_1:  Y_b3_10,1#9733 - mu_b3_1#10136  = 0
+ convcomb_b3_10_2:  Y_b3_10,2#9734 - mu_b3_1#10136  = 0
+ convcomb_b3_10_3:  Y_b3_10,3#9735 - mu_b3_1#10136  = 0
+ convcomb_b3_10_4:  Y_b3_10,4#9736 - mu_b3_1#10136  = 0
+ convcomb_b3_10_5:  Y_b3_10,5#9737 - mu_b3_1#10136  = 0
+ convcomb_b3_10_6:  Y_b3_10,6#9738 - mu_b3_1#10136  = 0
+ convcomb_b3_10_7:  Y_b3_10,7#9739 - mu_b3_1#10136  = 0
+ convcomb_b3_10_8:  Y_b3_10,8#9740 - mu_b3_1#10136  = 0
+ convcomb_b3_10_9:  Y_b3_10,9#9741 - mu_b3_1#10136  = 0
+ convcomb_b3_10_10: Y_b3_10,10#9742 - mu_b3_1#10136  = 0
+ convcomb_b3_11_0:  Y_b3_11,0#9743 - mu_b3_1#10136  = 0
+ convcomb_b3_11_1:  Y_b3_11,1#9744 - mu_b3_1#10136  = 0
+ convcomb_b3_11_2:  Y_b3_11,2#9745 - mu_b3_1#10136  = 0
+ convcomb_b3_11_3:  Y_b3_11,3#9746 - mu_b3_1#10136  = 0
+ convcomb_b3_11_4:  Y_b3_11,4#9747 - mu_b3_1#10136  = 0
+ convcomb_b3_11_5:  Y_b3_11,5#9748 - mu_b3_1#10136  = 0
+ convcomb_b3_11_6:  Y_b3_11,6#9749 - mu_b3_1#10136  = 0
+ convcomb_b3_11_7:  Y_b3_11,7#9750 - mu_b3_1#10136  = 0
+ convcomb_b3_11_8:  Y_b3_11,8#9751 - mu_b3_1#10136  = 0
+ convcomb_b3_11_9:  Y_b3_11,9#9752 - mu_b3_1#10136  = 0
+ convcomb_b3_11_10: Y_b3_11,10#9753 - mu_b3_1#10136  = 0
+ convcomb_b3_11_11: Y_b3_11,11#9754 - mu_b3_1#10136  = 0
+ convcomb_b3_12_0:  Y_b3_12,0#9755 - mu_b3_1#10136  = 0
+ convcomb_b3_12_1:  Y_b3_12,1#9756 - mu_b3_1#10136  = 0
+ convcomb_b3_12_2:  Y_b3_12,2#9757 - mu_b3_1#10136  = 0
+ convcomb_b3_12_3:  Y_b3_12,3#9758 - mu_b3_1#10136  = 0
+ convcomb_b3_12_4:  Y_b3_12,4#9759 - mu_b3_1#10136  = 0
+ convcomb_b3_12_5:  Y_b3_12,5#9760 - mu_b3_1#10136  = 0
+ convcomb_b3_12_6:  Y_b3_12,6#9761 - mu_b3_1#10136  = 0
+ convcomb_b3_12_7:  Y_b3_12,7#9762 - mu_b3_1#10136  = 0
+ convcomb_b3_12_8:  Y_b3_12,8#9763 - mu_b3_1#10136  = 0
+ convcomb_b3_12_9:  Y_b3_12,9#9764 - mu_b3_1#10136  = 0
+ convcomb_b3_12_10: Y_b3_12,10#9765 - mu_b3_1#10136  = 0
+ convcomb_b3_12_11: Y_b3_12,11#9766 - mu_b3_1#10136  = 0
+ convcomb_b3_12_12: Y_b3_12,12#9767 - mu_b3_1#10136  = 0
+ convcomb_b4_0_0:   Y_b4_0,0#9768 - mu_b4_1#10134 - mu_b4_2#10152
+                    - mu_b4_3#10173 - mu_b4_4#10177 - mu_b4_5#10190
+                    - mu_b4_6#10201 - mu_b4_7#10208  = 0
+ convcomb_b4_1_0:   Y_b4_1,0#9769 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_4#10177 - mu_b4_5#10190 - mu_b4_7#10208  = 0
+ convcomb_b4_1_1:   Y_b4_1,1#9770 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_4#10177 - mu_b4_5#10190 - mu_b4_7#10208  = 0
+ convcomb_b4_2_0:   Y_b4_2,0#9771 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_4#10177 - mu_b4_7#10208  = 0
+ convcomb_b4_2_1:   Y_b4_2,1#9772 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_4#10177 - mu_b4_7#10208  = 0
+ convcomb_b4_2_2:   Y_b4_2,2#9773 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_4#10177 - mu_b4_7#10208  = 0
+ convcomb_b4_3_0:   Y_b4_3,0#9774 - mu_b4_1#10134 - mu_b4_2#10152
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_3_1:   Y_b4_3,1#9775 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_3_2:   Y_b4_3,2#9776 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_3_3:   Y_b4_3,3#9777 - mu_b4_1#10134 - mu_b4_2#10152
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_4_0:   Y_b4_4,0#9778 - mu_b4_1#10134 - mu_b4_3#10173  = 0
+ convcomb_b4_4_1:   Y_b4_4,1#9779 - mu_b4_1#10134 - mu_b4_3#10173  = 0
+ convcomb_b4_4_2:   Y_b4_4,2#9780 - mu_b4_1#10134 - mu_b4_3#10173  = 0
+ convcomb_b4_4_3:   Y_b4_4,3#9781 - mu_b4_1#10134  = 0
+ convcomb_b4_4_4:   Y_b4_4,4#9782 - mu_b4_1#10134 - mu_b4_3#10173  = 0
+ convcomb_b4_5_0:   Y_b4_5,0#9783 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_5_1:   Y_b4_5,1#9784 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_5_2:   Y_b4_5,2#9785 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_5_3:   Y_b4_5,3#9786 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_5_4:   Y_b4_5,4#9787 - mu_b4_1#10134 - mu_b4_3#10173  = 0
+ convcomb_b4_5_5:   Y_b4_5,5#9788 - mu_b4_1#10134 - mu_b4_3#10173
+                    - mu_b4_7#10208  = 0
+ convcomb_b4_6_0:   Y_b4_6,0#9789 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_6_1:   Y_b4_6,1#9790 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_6_2:   Y_b4_6,2#9791 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_6_3:   Y_b4_6,3#9792 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_6_4:   Y_b4_6,4#9793 - mu_b4_1#10134  = 0
+ convcomb_b4_6_5:   Y_b4_6,5#9794 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_6_6:   Y_b4_6,6#9795 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_0:   Y_b4_7,0#9796 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_1:   Y_b4_7,1#9797 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_2:   Y_b4_7,2#9798 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_3:   Y_b4_7,3#9799 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_4:   Y_b4_7,4#9800 - mu_b4_1#10134  = 0
+ convcomb_b4_7_5:   Y_b4_7,5#9801 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_6:   Y_b4_7,6#9802 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_7_7:   Y_b4_7,7#9803 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_0:   Y_b4_8,0#9804 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_1:   Y_b4_8,1#9805 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_2:   Y_b4_8,2#9806 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_3:   Y_b4_8,3#9807 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_4:   Y_b4_8,4#9808 - mu_b4_1#10134  = 0
+ convcomb_b4_8_5:   Y_b4_8,5#9809 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_6:   Y_b4_8,6#9810 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_7:   Y_b4_8,7#9811 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_8_8:   Y_b4_8,8#9812 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_0:   Y_b4_9,0#9813 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_1:   Y_b4_9,1#9814 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_2:   Y_b4_9,2#9815 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_3:   Y_b4_9,3#9816 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_4:   Y_b4_9,4#9817 - mu_b4_1#10134  = 0
+ convcomb_b4_9_5:   Y_b4_9,5#9818 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_6:   Y_b4_9,6#9819 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_7:   Y_b4_9,7#9820 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_8:   Y_b4_9,8#9821 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_9_9:   Y_b4_9,9#9822 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_0:  Y_b4_10,0#9823 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_1:  Y_b4_10,1#9824 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_2:  Y_b4_10,2#9825 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_3:  Y_b4_10,3#9826 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_4:  Y_b4_10,4#9827 - mu_b4_1#10134  = 0
+ convcomb_b4_10_5:  Y_b4_10,5#9828 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_6:  Y_b4_10,6#9829 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_7:  Y_b4_10,7#9830 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_8:  Y_b4_10,8#9831 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_9:  Y_b4_10,9#9832 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_10_10: Y_b4_10,10#9833 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_0:  Y_b4_11,0#9834 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_1:  Y_b4_11,1#9835 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_2:  Y_b4_11,2#9836 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_3:  Y_b4_11,3#9837 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_4:  Y_b4_11,4#9838 - mu_b4_1#10134  = 0
+ convcomb_b4_11_5:  Y_b4_11,5#9839 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_6:  Y_b4_11,6#9840 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_7:  Y_b4_11,7#9841 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_8:  Y_b4_11,8#9842 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_9:  Y_b4_11,9#9843 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_10: Y_b4_11,10#9844 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b4_11_11: Y_b4_11,11#9845 - mu_b4_1#10134 - mu_b4_7#10208  = 0
+ convcomb_b5_0_0:   Y_b5_0,0#9846 - mu_b5_1#10146 - mu_b5_2#10159
+                    - mu_b5_3#10170 - mu_b5_4#10182 - mu_b5_5#10195
+                    - mu_b5_6#10203 - mu_b5_7#10210 - mu_b5_8#10218
+                    - mu_b5_9#10222 - mu_b5_10#10225  = 0
+ convcomb_b5_1_0:   Y_b5_1,0#9847 - mu_b5_1#10146 - mu_b5_3#10170
+                    - mu_b5_4#10182 - mu_b5_6#10203  = 0
+ convcomb_b5_1_1:   Y_b5_1,1#9848 - mu_b5_1#10146 - mu_b5_3#10170
+                    - mu_b5_4#10182 - mu_b5_6#10203  = 0
+ convcomb_b5_2_0:   Y_b5_2,0#9849 - mu_b5_1#10146 - mu_b5_2#10159  = 0
+ convcomb_b5_2_1:   Y_b5_2,1#9850 - mu_b5_1#10146  = 0
+ convcomb_b5_2_2:   Y_b5_2,2#9851 - mu_b5_1#10146 - mu_b5_2#10159  = 0
+ convcomb_b5_3_0:   Y_b5_3,0#9852 - mu_b5_1#10146 - mu_b5_3#10170  = 0
+ convcomb_b5_3_1:   Y_b5_3,1#9853 - mu_b5_1#10146 - mu_b5_3#10170  = 0
+ convcomb_b5_3_2:   Y_b5_3,2#9854 - mu_b5_1#10146  = 0
+ convcomb_b5_3_3:   Y_b5_3,3#9855 - mu_b5_1#10146 - mu_b5_3#10170  = 0
+ convcomb_b5_4_0:   Y_b5_4,0#9856 - mu_b5_1#10146 - mu_b5_3#10170
+                    - mu_b5_6#10203 - mu_b5_7#10210 - mu_b5_10#10225  = 0
+ convcomb_b5_4_1:   Y_b5_4,1#9857 - mu_b5_1#10146 - mu_b5_3#10170
+                    - mu_b5_6#10203  = 0
+ convcomb_b5_4_2:   Y_b5_4,2#9858 - mu_b5_1#10146  = 0
+ convcomb_b5_4_3:   Y_b5_4,3#9859 - mu_b5_1#10146 - mu_b5_3#10170  = 0
+ convcomb_b5_4_4:   Y_b5_4,4#9860 - mu_b5_1#10146 - mu_b5_3#10170
+                    - mu_b5_6#10203 - mu_b5_7#10210 - mu_b5_10#10225  = 0
+ convcomb_b5_5_0:   Y_b5_5,0#9861 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_5_1:   Y_b5_5,1#9862 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_5_2:   Y_b5_5,2#9863 - mu_b5_1#10146  = 0
+ convcomb_b5_5_3:   Y_b5_5,3#9864 - mu_b5_1#10146  = 0
+ convcomb_b5_5_4:   Y_b5_5,4#9865 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_5_5:   Y_b5_5,5#9866 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_6_0:   Y_b5_6,0#9867 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_6_1:   Y_b5_6,1#9868 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_6_2:   Y_b5_6,2#9869 - mu_b5_1#10146  = 0
+ convcomb_b5_6_3:   Y_b5_6,3#9870 - mu_b5_1#10146  = 0
+ convcomb_b5_6_4:   Y_b5_6,4#9871 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_6_5:   Y_b5_6,5#9872 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_6_6:   Y_b5_6,6#9873 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_7_0:   Y_b5_7,0#9874 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_8#10218  = 0
+ convcomb_b5_7_1:   Y_b5_7,1#9875 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_7_2:   Y_b5_7,2#9876 - mu_b5_1#10146  = 0
+ convcomb_b5_7_3:   Y_b5_7,3#9877 - mu_b5_1#10146  = 0
+ convcomb_b5_7_4:   Y_b5_7,4#9878 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210  = 0
+ convcomb_b5_7_5:   Y_b5_7,5#9879 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_7_6:   Y_b5_7,6#9880 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_7_7:   Y_b5_7,7#9881 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_8#10218  = 0
+ convcomb_b5_8_0:   Y_b5_8,0#9882 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_1:   Y_b5_8,1#9883 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_2:   Y_b5_8,2#9884 - mu_b5_1#10146  = 0
+ convcomb_b5_8_3:   Y_b5_8,3#9885 - mu_b5_1#10146  = 0
+ convcomb_b5_8_4:   Y_b5_8,4#9886 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_5:   Y_b5_8,5#9887 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_6:   Y_b5_8,6#9888 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_7:   Y_b5_8,7#9889 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_8_8:   Y_b5_8,8#9890 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_0:   Y_b5_9,0#9891 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_1:   Y_b5_9,1#9892 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_2:   Y_b5_9,2#9893 - mu_b5_1#10146  = 0
+ convcomb_b5_9_3:   Y_b5_9,3#9894 - mu_b5_1#10146  = 0
+ convcomb_b5_9_4:   Y_b5_9,4#9895 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_5:   Y_b5_9,5#9896 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_6:   Y_b5_9,6#9897 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_7:   Y_b5_9,7#9898 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_8:   Y_b5_9,8#9899 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_9_9:   Y_b5_9,9#9900 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_0:  Y_b5_10,0#9901 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_8#10218 - mu_b5_9#10222
+                    - mu_b5_10#10225  = 0
+ convcomb_b5_10_1:  Y_b5_10,1#9902 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_2:  Y_b5_10,2#9903 - mu_b5_1#10146  = 0
+ convcomb_b5_10_3:  Y_b5_10,3#9904 - mu_b5_1#10146  = 0
+ convcomb_b5_10_4:  Y_b5_10,4#9905 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_10#10225  = 0
+ convcomb_b5_10_5:  Y_b5_10,5#9906 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_6:  Y_b5_10,6#9907 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_7:  Y_b5_10,7#9908 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_8#10218  = 0
+ convcomb_b5_10_8:  Y_b5_10,8#9909 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_9:  Y_b5_10,9#9910 - mu_b5_1#10146 - mu_b5_6#10203  = 0
+ convcomb_b5_10_10: Y_b5_10,10#9911 - mu_b5_1#10146 - mu_b5_6#10203
+                    - mu_b5_7#10210 - mu_b5_8#10218 - mu_b5_9#10222
+                    - mu_b5_10#10225  = 0
+ convcomb_b6_0_0:   Y_b6_0,0#9912 - mu_b6_1#10148 - mu_b6_2#10150
+                    - mu_b6_3#10171 - mu_b6_4#10180 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_8#10216
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_1_0:   Y_b6_1,0#9913 - mu_b6_1#10148 - mu_b6_2#10150
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_1_1:   Y_b6_1,1#9914 - mu_b6_1#10148 - mu_b6_2#10150
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_2_0:   Y_b6_2,0#9915 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_2_1:   Y_b6_2,1#9916 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_2_2:   Y_b6_2,2#9917 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_3_0:   Y_b6_3,0#9918 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_9#10226  = 0
+ convcomb_b6_3_1:   Y_b6_3,1#9919 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_3_2:   Y_b6_3,2#9920 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_3_3:   Y_b6_3,3#9921 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_9#10226  = 0
+ convcomb_b6_4_0:   Y_b6_4,0#9922 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_9#10226  = 0
+ convcomb_b6_4_1:   Y_b6_4,1#9923 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_4_2:   Y_b6_4,2#9924 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_4_3:   Y_b6_4,3#9925 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_9#10226  = 0
+ convcomb_b6_4_4:   Y_b6_4,4#9926 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_9#10226  = 0
+ convcomb_b6_5_0:   Y_b6_5,0#9927 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_6#10207  = 0
+ convcomb_b6_5_1:   Y_b6_5,1#9928 - mu_b6_1#10148  = 0
+ convcomb_b6_5_2:   Y_b6_5,2#9929 - mu_b6_1#10148 - mu_b6_3#10171  = 0
+ convcomb_b6_5_3:   Y_b6_5,3#9930 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191  = 0
+ convcomb_b6_5_4:   Y_b6_5,4#9931 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191  = 0
+ convcomb_b6_5_5:   Y_b6_5,5#9932 - mu_b6_1#10148 - mu_b6_3#10171
+                    - mu_b6_5#10191 - mu_b6_6#10207  = 0
+ convcomb_b6_6_0:   Y_b6_6,0#9933 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_9#10226  = 0
+ convcomb_b6_6_1:   Y_b6_6,1#9934 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_6_2:   Y_b6_6,2#9935 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_6_3:   Y_b6_6,3#9936 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_6_4:   Y_b6_6,4#9937 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_6_5:   Y_b6_6,5#9938 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207  = 0
+ convcomb_b6_6_6:   Y_b6_6,6#9939 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_9#10226  = 0
+ convcomb_b6_7_0:   Y_b6_7,0#9940 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_8#10216
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_7_1:   Y_b6_7,1#9941 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_7_2:   Y_b6_7,2#9942 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_7_3:   Y_b6_7,3#9943 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_7_4:   Y_b6_7,4#9944 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_7_5:   Y_b6_7,5#9945 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207  = 0
+ convcomb_b6_7_6:   Y_b6_7,6#9946 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_9#10226  = 0
+ convcomb_b6_7_7:   Y_b6_7,7#9947 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_6#10207 - mu_b6_7#10209 - mu_b6_8#10216
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_0:   Y_b6_8,0#9948 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_1:   Y_b6_8,1#9949 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_8_2:   Y_b6_8,2#9950 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_8_3:   Y_b6_8,3#9951 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_4:   Y_b6_8,4#9952 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_5:   Y_b6_8,5#9953 - mu_b6_1#10148 - mu_b6_5#10191  = 0
+ convcomb_b6_8_6:   Y_b6_8,6#9954 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_7:   Y_b6_8,7#9955 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_8_8:   Y_b6_8,8#9956 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_0:   Y_b6_9,0#9957 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_1:   Y_b6_9,1#9958 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_9_2:   Y_b6_9,2#9959 - mu_b6_1#10148 - mu_b6_9#10226  = 0
+ convcomb_b6_9_3:   Y_b6_9,3#9960 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_4:   Y_b6_9,4#9961 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_5:   Y_b6_9,5#9962 - mu_b6_1#10148 - mu_b6_5#10191  = 0
+ convcomb_b6_9_6:   Y_b6_9,6#9963 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_7:   Y_b6_9,7#9964 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_8:   Y_b6_9,8#9965 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b6_9_9:   Y_b6_9,9#9966 - mu_b6_1#10148 - mu_b6_5#10191
+                    - mu_b6_9#10226  = 0
+ convcomb_b7_0_0:   Y_b7_0,0#9967 - mu_b7_1#10144 - mu_b7_2#10161  = 0
+ convcomb_b7_1_0:   Y_b7_1,0#9968 - mu_b7_1#10144  = 0
+ convcomb_b7_1_1:   Y_b7_1,1#9969 - mu_b7_1#10144 - mu_b7_3#10169  = 0
+ convcomb_b7_2_0:   Y_b7_2,0#9970 - mu_b7_1#10144  = 0
+ convcomb_b7_2_1:   Y_b7_2,1#9971 - mu_b7_1#10144 - mu_b7_3#10169  = 0
+ convcomb_b7_2_2:   Y_b7_2,2#9972 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b7_3_0:   Y_b7_3,0#9973 - mu_b7_1#10144  = 0
+ convcomb_b7_3_1:   Y_b7_3,1#9974 - mu_b7_1#10144 - mu_b7_3#10169  = 0
+ convcomb_b7_3_2:   Y_b7_3,2#9975 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b7_3_3:   Y_b7_3,3#9976 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b7_4_0:   Y_b7_4,0#9977 - mu_b7_1#10144  = 0
+ convcomb_b7_4_1:   Y_b7_4,1#9978 - mu_b7_1#10144  = 0
+ convcomb_b7_4_2:   Y_b7_4,2#9979 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_4_3:   Y_b7_4,3#9980 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_4_4:   Y_b7_4,4#9981 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_5_0:   Y_b7_5,0#9982 - mu_b7_1#10144  = 0
+ convcomb_b7_5_1:   Y_b7_5,1#9983 - mu_b7_1#10144  = 0
+ convcomb_b7_5_2:   Y_b7_5,2#9984 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_5_3:   Y_b7_5,3#9985 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_5_4:   Y_b7_5,4#9986 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_5_5:   Y_b7_5,5#9987 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_6_0:   Y_b7_6,0#9988 - mu_b7_1#10144  = 0
+ convcomb_b7_6_1:   Y_b7_6,1#9989 - mu_b7_1#10144  = 0
+ convcomb_b7_6_2:   Y_b7_6,2#9990 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_6_3:   Y_b7_6,3#9991 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_6_4:   Y_b7_6,4#9992 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_6_5:   Y_b7_6,5#9993 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_6_6:   Y_b7_6,6#9994 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_0:   Y_b7_7,0#9995 - mu_b7_1#10144  = 0
+ convcomb_b7_7_1:   Y_b7_7,1#9996 - mu_b7_1#10144  = 0
+ convcomb_b7_7_2:   Y_b7_7,2#9997 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_3:   Y_b7_7,3#9998 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_4:   Y_b7_7,4#9999 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_5:   Y_b7_7,5#10000 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_6:   Y_b7_7,6#10001 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_7_7:   Y_b7_7,7#10002 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_8_0:   Y_b7_8,0#10003 - mu_b7_1#10144  = 0
+ convcomb_b7_8_1:   Y_b7_8,1#10004 - mu_b7_1#10144 - mu_b7_3#10169  = 0
+ convcomb_b7_8_2:   Y_b7_8,2#10005 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b7_8_3:   Y_b7_8,3#10006 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b7_8_4:   Y_b7_8,4#10007 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_8_5:   Y_b7_8,5#10008 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_8_6:   Y_b7_8,6#10009 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_8_7:   Y_b7_8,7#10010 - mu_b7_1#10144 - mu_b7_4#10184  = 0
+ convcomb_b7_8_8:   Y_b7_8,8#10011 - mu_b7_1#10144 - mu_b7_3#10169
+                    - mu_b7_4#10184  = 0
+ convcomb_b8_0_0:   Y_b8_0,0#10012 - mu_b8_1#10135 - mu_b8_2#10160
+                    - mu_b8_3#10168 - mu_b8_4#10187  = 0
+ convcomb_b8_1_0:   Y_b8_1,0#10013 - mu_b8_1#10135 - mu_b8_3#10168  = 0
+ convcomb_b8_1_1:   Y_b8_1,1#10014 - mu_b8_1#10135 - mu_b8_3#10168  = 0
+ convcomb_b8_2_0:   Y_b8_2,0#10015 - mu_b8_1#10135  = 0
+ convcomb_b8_2_1:   Y_b8_2,1#10016 - mu_b8_1#10135  = 0
+ convcomb_b8_2_2:   Y_b8_2,2#10017 - mu_b8_1#10135  = 0
+ convcomb_b8_3_0:   Y_b8_3,0#10018 - mu_b8_1#10135  = 0
+ convcomb_b8_3_1:   Y_b8_3,1#10019 - mu_b8_1#10135  = 0
+ convcomb_b8_3_2:   Y_b8_3,2#10020 - mu_b8_1#10135  = 0
+ convcomb_b8_3_3:   Y_b8_3,3#10021 - mu_b8_1#10135  = 0
+ convcomb_b8_4_0:   Y_b8_4,0#10022 - mu_b8_1#10135 - mu_b8_2#10160  = 0
+ convcomb_b8_4_1:   Y_b8_4,1#10023 - mu_b8_1#10135  = 0
+ convcomb_b8_4_2:   Y_b8_4,2#10024 - mu_b8_1#10135  = 0
+ convcomb_b8_4_3:   Y_b8_4,3#10025 - mu_b8_1#10135  = 0
+ convcomb_b8_4_4:   Y_b8_4,4#10026 - mu_b8_1#10135 - mu_b8_2#10160  = 0
+ convcomb_b8_5_0:   Y_b8_5,0#10027 - mu_b8_1#10135  = 0
+ convcomb_b8_5_1:   Y_b8_5,1#10028 - mu_b8_1#10135  = 0
+ convcomb_b8_5_2:   Y_b8_5,2#10029 - mu_b8_1#10135  = 0
+ convcomb_b8_5_3:   Y_b8_5,3#10030 - mu_b8_1#10135  = 0
+ convcomb_b8_5_4:   Y_b8_5,4#10031 - mu_b8_1#10135  = 0
+ convcomb_b8_5_5:   Y_b8_5,5#10032 - mu_b8_1#10135  = 0
+ convcomb_b8_6_0:   Y_b8_6,0#10033 - mu_b8_1#10135  = 0
+ convcomb_b8_6_1:   Y_b8_6,1#10034 - mu_b8_1#10135  = 0
+ convcomb_b8_6_2:   Y_b8_6,2#10035 - mu_b8_1#10135  = 0
+ convcomb_b8_6_3:   Y_b8_6,3#10036 - mu_b8_1#10135  = 0
+ convcomb_b8_6_4:   Y_b8_6,4#10037 - mu_b8_1#10135  = 0
+ convcomb_b8_6_5:   Y_b8_6,5#10038 - mu_b8_1#10135  = 0
+ convcomb_b8_6_6:   Y_b8_6,6#10039 - mu_b8_1#10135  = 0
+ convcomb_b8_7_0:   Y_b8_7,0#10040 - mu_b8_1#10135  = 0
+ convcomb_b8_7_1:   Y_b8_7,1#10041 - mu_b8_1#10135  = 0
+ convcomb_b8_7_2:   Y_b8_7,2#10042 - mu_b8_1#10135  = 0
+ convcomb_b8_7_3:   Y_b8_7,3#10043 - mu_b8_1#10135  = 0
+ convcomb_b8_7_4:   Y_b8_7,4#10044 - mu_b8_1#10135  = 0
+ convcomb_b8_7_5:   Y_b8_7,5#10045 - mu_b8_1#10135  = 0
+ convcomb_b8_7_6:   Y_b8_7,6#10046 - mu_b8_1#10135  = 0
+ convcomb_b8_7_7:   Y_b8_7,7#10047 - mu_b8_1#10135  = 0
+ convcomb_b9_0_0:   Y_b9_0,0#10048 - mu_b9_1#10139 - mu_b9_2#10158
+                    - mu_b9_3#10174 - mu_b9_4#10178 - mu_b9_5#10198
+                    - mu_b9_6#10202 - mu_b9_7#10214 - mu_b9_8#10223
+                    - mu_b9_9#10231 - mu_b9_10#10233 - mu_b9_11#10238  = 0
+ convcomb_b9_1_0:   Y_b9_1,0#10049 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231  = 0
+ convcomb_b9_1_1:   Y_b9_1,1#10050 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231  = 0
+ convcomb_b9_2_0:   Y_b9_2,0#10051 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202  = 0
+ convcomb_b9_2_1:   Y_b9_2,1#10052 - mu_b9_1#10139  = 0
+ convcomb_b9_2_2:   Y_b9_2,2#10053 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202  = 0
+ convcomb_b9_3_0:   Y_b9_3,0#10054 - mu_b9_1#10139 - mu_b9_2#10158
+                    - mu_b9_5#10198 - mu_b9_7#10214 - mu_b9_9#10231
+                    - mu_b9_10#10233 - mu_b9_11#10238  = 0
+ convcomb_b9_3_1:   Y_b9_3,1#10055 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_9#10231  = 0
+ convcomb_b9_3_2:   Y_b9_3,2#10056 - mu_b9_1#10139 - mu_b9_5#10198  = 0
+ convcomb_b9_3_3:   Y_b9_3,3#10057 - mu_b9_1#10139 - mu_b9_2#10158
+                    - mu_b9_5#10198 - mu_b9_7#10214 - mu_b9_9#10231
+                    - mu_b9_10#10233 - mu_b9_11#10238  = 0
+ convcomb_b9_4_0:   Y_b9_4,0#10058 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202 - mu_b9_7#10214 - mu_b9_8#10223  = 0
+ convcomb_b9_4_1:   Y_b9_4,1#10059 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223  = 0
+ convcomb_b9_4_2:   Y_b9_4,2#10060 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202  = 0
+ convcomb_b9_4_3:   Y_b9_4,3#10061 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_7#10214  = 0
+ convcomb_b9_4_4:   Y_b9_4,4#10062 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202 - mu_b9_7#10214 - mu_b9_8#10223  = 0
+ convcomb_b9_5_0:   Y_b9_5,0#10063 - mu_b9_1#10139 - mu_b9_4#10178
+                    - mu_b9_5#10198 - mu_b9_6#10202 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231 - mu_b9_10#10233
+                    - mu_b9_11#10238  = 0
+ convcomb_b9_5_1:   Y_b9_5,1#10064 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231  = 0
+ convcomb_b9_5_2:   Y_b9_5,2#10065 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202  = 0
+ convcomb_b9_5_3:   Y_b9_5,3#10066 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_7#10214 - mu_b9_9#10231 - mu_b9_10#10233
+                    - mu_b9_11#10238  = 0
+ convcomb_b9_5_4:   Y_b9_5,4#10067 - mu_b9_1#10139 - mu_b9_5#10198
+                    - mu_b9_6#10202 - mu_b9_7#10214 - mu_b9_8#10223  = 0
+ convcomb_b9_5_5:   Y_b9_5,5#10068 - mu_b9_1#10139 - mu_b9_4#10178
+                    - mu_b9_5#10198 - mu_b9_6#10202 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231 - mu_b9_10#10233
+                    - mu_b9_11#10238  = 0
+ convcomb_b9_6_0:   Y_b9_6,0#10069 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231 - mu_b9_10#10233  = 0
+ convcomb_b9_6_1:   Y_b9_6,1#10070 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231  = 0
+ convcomb_b9_6_2:   Y_b9_6,2#10071 - mu_b9_1#10139  = 0
+ convcomb_b9_6_3:   Y_b9_6,3#10072 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_9#10231 - mu_b9_10#10233  = 0
+ convcomb_b9_6_4:   Y_b9_6,4#10073 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223  = 0
+ convcomb_b9_6_5:   Y_b9_6,5#10074 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231 - mu_b9_10#10233  = 0
+ convcomb_b9_6_6:   Y_b9_6,6#10075 - mu_b9_1#10139 - mu_b9_7#10214
+                    - mu_b9_8#10223 - mu_b9_9#10231 - mu_b9_10#10233  = 0
+ convcomb_b10_0_0:  Y_b10_0,0#10076 - mu_b10_1#10149 - mu_b10_2#10156
+                    - mu_b10_3#10176 - mu_b10_4#10189 - mu_b10_5#10193  = 0
+ convcomb_b10_1_0:  Y_b10_1,0#10077 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_1_1:  Y_b10_1,1#10078 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_2_0:  Y_b10_2,0#10079 - mu_b10_1#10149 - mu_b10_5#10193  = 0
+ convcomb_b10_2_1:  Y_b10_2,1#10080 - mu_b10_1#10149 - mu_b10_5#10193  = 0
+ convcomb_b10_2_2:  Y_b10_2,2#10081 - mu_b10_1#10149 - mu_b10_5#10193  = 0
+ convcomb_b10_3_0:  Y_b10_3,0#10082 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_3_1:  Y_b10_3,1#10083 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_3_2:  Y_b10_3,2#10084 - mu_b10_1#10149 - mu_b10_5#10193  = 0
+ convcomb_b10_3_3:  Y_b10_3,3#10085 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_4_0:  Y_b10_4,0#10086 - mu_b10_1#10149 - mu_b10_3#10176  = 0
+ convcomb_b10_4_1:  Y_b10_4,1#10087 - mu_b10_1#10149 - mu_b10_3#10176  = 0
+ convcomb_b10_4_2:  Y_b10_4,2#10088 - mu_b10_1#10149  = 0
+ convcomb_b10_4_3:  Y_b10_4,3#10089 - mu_b10_1#10149 - mu_b10_3#10176  = 0
+ convcomb_b10_4_4:  Y_b10_4,4#10090 - mu_b10_1#10149 - mu_b10_3#10176  = 0
+ convcomb_b10_5_0:  Y_b10_5,0#10091 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_4#10189 - mu_b10_5#10193  = 0
+ convcomb_b10_5_1:  Y_b10_5,1#10092 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_5_2:  Y_b10_5,2#10093 - mu_b10_1#10149 - mu_b10_5#10193  = 0
+ convcomb_b10_5_3:  Y_b10_5,3#10094 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_5#10193  = 0
+ convcomb_b10_5_4:  Y_b10_5,4#10095 - mu_b10_1#10149 - mu_b10_3#10176  = 0
+ convcomb_b10_5_5:  Y_b10_5,5#10096 - mu_b10_1#10149 - mu_b10_3#10176
+                    - mu_b10_4#10189 - mu_b10_5#10193  = 0
+ convcomb_b11_0_0:  Y_b11_0,0#10097 - mu_b11_1#10133 - mu_b11_2#10163
+                    - mu_b11_3#10167 - mu_b11_4#10179 - mu_b11_5#10196
+                    - mu_b11_6#10228  = 0
+ convcomb_b11_1_0:  Y_b11_1,0#10098 - mu_b11_1#10133 - mu_b11_5#10196
+                    - mu_b11_6#10228  = 0
+ convcomb_b11_1_1:  Y_b11_1,1#10099 - mu_b11_1#10133 - mu_b11_5#10196
+                    - mu_b11_6#10228  = 0
+ convcomb_b11_2_0:  Y_b11_2,0#10100 - mu_b11_1#10133 - mu_b11_3#10167
+                    - mu_b11_5#10196  = 0
+ convcomb_b11_2_1:  Y_b11_2,1#10101 - mu_b11_1#10133 - mu_b11_5#10196  = 0
+ convcomb_b11_2_2:  Y_b11_2,2#10102 - mu_b11_1#10133 - mu_b11_3#10167
+                    - mu_b11_5#10196  = 0
+ convcomb_b11_3_0:  Y_b11_3,0#10103 - mu_b11_1#10133 - mu_b11_3#10167
+                    - mu_b11_4#10179  = 0
+ convcomb_b11_3_1:  Y_b11_3,1#10104 - mu_b11_1#10133  = 0
+ convcomb_b11_3_2:  Y_b11_3,2#10105 - mu_b11_1#10133 - mu_b11_3#10167  = 0
+ convcomb_b11_3_3:  Y_b11_3,3#10106 - mu_b11_1#10133 - mu_b11_3#10167
+                    - mu_b11_4#10179  = 0
+ convcomb_b11_4_0:  Y_b11_4,0#10107 - mu_b11_1#10133 - mu_b11_3#10167  = 0
+ convcomb_b11_4_1:  Y_b11_4,1#10108 - mu_b11_1#10133  = 0
+ convcomb_b11_4_2:  Y_b11_4,2#10109 - mu_b11_1#10133 - mu_b11_3#10167  = 0
+ convcomb_b11_4_3:  Y_b11_4,3#10110 - mu_b11_1#10133 - mu_b11_3#10167  = 0
+ convcomb_b11_4_4:  Y_b11_4,4#10111 - mu_b11_1#10133 - mu_b11_3#10167  = 0
+ convcomb_b12_0_0:  Y_b12_0,0#10112 - mu_b12_1#10147 - mu_b12_2#10154
+                    - mu_b12_4#10186  = 0
+ convcomb_b12_1_0:  Y_b12_1,0#10113 - mu_b12_1#10147 - mu_b12_4#10186  = 0
+ convcomb_b12_1_1:  Y_b12_1,1#10114 - mu_b12_1#10147 - mu_b12_3#10172
+                    - mu_b12_4#10186  = 0
+ convcomb_b12_2_0:  Y_b12_2,0#10115 - mu_b12_1#10147  = 0
+ convcomb_b12_2_1:  Y_b12_2,1#10116 - mu_b12_1#10147 - mu_b12_3#10172  = 0
+ convcomb_b12_2_2:  Y_b12_2,2#10117 - mu_b12_1#10147 - mu_b12_3#10172  = 0
+ convcomb_b12_3_0:  Y_b12_3,0#10118 - mu_b12_1#10147  = 0
+ convcomb_b12_3_1:  Y_b12_3,1#10119 - mu_b12_1#10147 - mu_b12_3#10172  = 0
+ convcomb_b12_3_2:  Y_b12_3,2#10120 - mu_b12_1#10147 - mu_b12_3#10172  = 0
+ convcomb_b12_3_3:  Y_b12_3,3#10121 - mu_b12_1#10147 - mu_b12_3#10172  = 0
+ convcomb_b13_0_0:  Y_b13_0,0#10122 - mu_b13_1#10140 - mu_b13_2#10157  = 0
+ convcomb_b13_1_0:  Y_b13_1,0#10123 - mu_b13_1#10140  = 0
+ convcomb_b13_1_1:  Y_b13_1,1#10124 - mu_b13_1#10140  = 0
+ convcomb_b13_2_0:  Y_b13_2,0#10125 - mu_b13_1#10140  = 0
+ convcomb_b13_2_1:  Y_b13_2,1#10126 - mu_b13_1#10140  = 0
+ convcomb_b13_2_2:  Y_b13_2,2#10127 - mu_b13_1#10140  = 0
+ convcomb_b14_0_0:  Y_b14_0,0#10128 - mu_b14_1#10138  = 0
+ convcomb_b14_1_0:  Y_b14_1,0#10129 - mu_b14_1#10138  = 0
+ convcomb_b14_1_1:  Y_b14_1,1#10130 - mu_b14_1#10138  = 0
+ convcomb_b15_0_0:  Y_b15_0,0#10131 - mu_b15_1#10141  = 0
+ convcomb_b16_0_0:  Y_b16_0,0#10132 - mu_b16_1#10137  = 0
+ s_0:               mu_b0_1#10143 + mu_b0_2#10151 + mu_b0_3#10165
+                    + mu_b0_4#10185 + mu_b0_5#10194 + mu_b0_6#10206
+                    + mu_b0_7#10212 + mu_b0_8#10215 + mu_b0_9#10224
+                    + mu_b0_10#10230 + mu_b0_11#10234 + mu_b0_12#10237
+                    + mu_b0_13#10239 <= 1
+ s_1:               mu_b1_1#10145 + mu_b1_2#10155 + mu_b1_3#10166
+                    + mu_b1_4#10181 + mu_b1_5#10197 + mu_b1_6#10205
+                    + mu_b1_7#10213 + mu_b1_8#10219 + mu_b1_9#10220
+                    + mu_b1_10#10229 + mu_b1_11#10232 + mu_b1_12#10236
+                    + mu_b1_13#10241 + mu_b1_14#10242 + mu_b1_15#10244 <= 1
+ s_2:               mu_b2_1#10142 + mu_b2_2#10162 + mu_b2_3#10175
+                    + mu_b2_4#10188 + mu_b2_5#10199 + mu_b2_6#10204
+                    + mu_b2_7#10211 + mu_b2_8#10217 + mu_b2_9#10221
+                    + mu_b2_10#10227 + mu_b2_11#10235 + mu_b2_12#10240
+                    + mu_b2_13#10243 <= 1
+ s_3:               mu_b3_1#10136 + mu_b3_2#10153 + mu_b3_3#10164
+                    + mu_b3_4#10183 + mu_b3_5#10192 + mu_b3_6#10200 <= 1
+ s_4:               mu_b4_1#10134 + mu_b4_2#10152 + mu_b4_3#10173
+                    + mu_b4_4#10177 + mu_b4_5#10190 + mu_b4_6#10201
+                    + mu_b4_7#10208 <= 1
+ s_5:               mu_b5_1#10146 + mu_b5_2#10159 + mu_b5_3#10170
+                    + mu_b5_4#10182 + mu_b5_5#10195 + mu_b5_6#10203
+                    + mu_b5_7#10210 + mu_b5_8#10218 + mu_b5_9#10222
+                    + mu_b5_10#10225 <= 1
+ s_6:               mu_b6_1#10148 + mu_b6_2#10150 + mu_b6_3#10171
+                    + mu_b6_4#10180 + mu_b6_5#10191 + mu_b6_6#10207
+                    + mu_b6_7#10209 + mu_b6_8#10216 + mu_b6_9#10226 <= 1
+ s_7:               mu_b7_1#10144 + mu_b7_2#10161 + mu_b7_3#10169
+                    + mu_b7_4#10184 <= 1
+ s_8:               mu_b8_1#10135 + mu_b8_2#10160 + mu_b8_3#10168
+                    + mu_b8_4#10187 <= 1
+ s_9:               mu_b9_1#10139 + mu_b9_2#10158 + mu_b9_3#10174
+                    + mu_b9_4#10178 + mu_b9_5#10198 + mu_b9_6#10202
+                    + mu_b9_7#10214 + mu_b9_8#10223 + mu_b9_9#10231
+                    + mu_b9_10#10233 + mu_b9_11#10238 <= 1
+ s_10:              mu_b10_1#10149 + mu_b10_2#10156 + mu_b10_3#10176
+                    + mu_b10_4#10189 + mu_b10_5#10193 <= 1
+ s_11:              mu_b11_1#10133 + mu_b11_2#10163 + mu_b11_3#10167
+                    + mu_b11_4#10179 + mu_b11_5#10196 + mu_b11_6#10228 <= 1
+ s_12:              mu_b12_1#10147 + mu_b12_2#10154 + mu_b12_3#10172
+                    + mu_b12_4#10186 <= 1
+ s_13:              mu_b13_1#10140 + mu_b13_2#10157 <= 1
+ s_14:              mu_b14_1#10138 <= 1
+ s_15:              mu_b15_1#10141 <= 1
+ s_16:              mu_b16_1#10137 <= 1
 End

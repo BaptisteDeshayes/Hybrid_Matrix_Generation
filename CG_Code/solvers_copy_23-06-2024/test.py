@@ -1,13 +1,13 @@
+# qaoa_clean_simulator.py
 """
-qaoa_noisy_pipeline.py
+Simulateur QAOA non-bruité (analytique) avec PennyLane.
 
 Exigences :
-  pip install pennylane qiskit qiskit-aer qiskit-ibm-runtime scipy
+  pip install pennylane scipy
 
 Usage :
-  - Remplace `INPUT_FILE` par le chemin vers ton fichier QUBO (format similaire à l'exemple).
-  - Pour simuler avec bruit réaliste : laisse USE_HARDWARE=False (par défaut).
-  - Pour exécuter sur un vrai QPU IBM : définis USE_HARDWARE=True et renseigne IBM_TOKEN + backend name.
+  - Remplacer INPUT_FILE par le chemin vers ton fichier QUBO (format LP).
+  - Le simulateur utilisé est analytique (default.qubit), pas de bruit, pas de QPU.
 """
 
 import re
@@ -16,65 +16,74 @@ import pennylane as qml
 from scipy.optimize import minimize
 
 # ---------- CONFIG ----------
-INPUT_FILE = "pricing_problem.lp"   # chemin vers ton fichier
+INPUT_FILE = "pricing_problem.lp"   # chemin vers ton fichier QUBO (LP)
 P = 3                        # nombre de couches QAOA
-SHOTS = 1                 # nombre de shots pour simulateur bruité / hardware
-USE_HARDWARE = False         # False -> simulateur bruité, True -> QPU IBM
-IBMQ_TOKEN = "TON_TOKEN_IBMQ"
-IBMQ_BACKEND = "ibmq_montreal"
 MAXITER = 200                # itérations de l'optimiseur
+
 
 # ---------------------------------------------------------------------
 # ---------- 1) Parser QUBO (variables actives seulement) -------------
 # ---------------------------------------------------------------------
 def parse_qubo_lp(filepath):
-    """Parse le QUBO complet depuis le fichier."""
+    """
+    Parse un fichier LP (format simple attendu) et reconstruit la matrice Q complète.
+    - Gère les termes : a x_i * x_j   ,   b x_i ^ 2   ,   c x_i
+    - Retourne Q (numpy.ndarray) et la liste des noms de variables (x1..xn)
+    """
     with open(filepath, "r", encoding="latin-1") as f:
         data = f.read()
 
-    # Toutes les variables x1..xn
+    # Extraire tous les indices de variables présents pour déterminer n
     var_pattern = re.compile(r"\bx(\d+)\b")
-    indices = sorted(set(int(m) for m in var_pattern.findall(data)))
+    indices = sorted({int(m) for m in var_pattern.findall(data)})
+    if len(indices) == 0:
+        raise ValueError("Aucune variable 'xN' trouvée dans le fichier.")
     n = max(indices)
     var_names = [f"x{i}" for i in range(1, n+1)]
     Q = np.zeros((n, n), dtype=float)
 
-    # Termes quadratiques et linéaires
-    term_pattern = re.compile(
-        r"([+\-]?\s*[0-9]*\.?[0-9]+(?:[eE][+\-]?[0-9]+)?)\s*x(\d+)\s*(?:\*\s*x(\d+)|\^\s*2)"
-    )
-    for match in term_pattern.finditer(data):
-        coeff_str, i_str, j_str = match.groups()
-        coeff = float(coeff_str.replace(" ", ""))
-        i = int(i_str) - 1
-        if j_str is None:
-            Q[i, i] += coeff
-        else:
-            j = int(j_str) - 1
-            Q[i, j] += coeff
-            Q[j, i] += coeff
+    # Normaliser les espaces pour parsing plus simple
+    normalized = data.replace(" ", "").replace("\t", "")
 
-    # division par 2 si présente
-    if "/ 2" in data or "/2" in data:
+    # Termes quadratiques croisés: coeff xI*xJ  (ex: 2x1*x3 ou -1.5x2*x4)
+    cross_pattern = re.compile(r"([+\-]?\d+\.?\d*(?:[eE][+\-]?\d+)?)x(\d+)\*x(\d+)")
+    for m in cross_pattern.finditer(normalized):
+        coeff = float(m.group(1))
+        i = int(m.group(2)) - 1
+        j = int(m.group(3)) - 1
+        Q[i, j] += coeff
+        Q[j, i] += coeff
+
+    # Termes carrés: coeff xI^2  (ex: 3x5^2)
+    square_pattern = re.compile(r"([+\-]?\d+\.?\d*(?:[eE][+\-]?\d+)?)x(\d+)\^2")
+    for m in square_pattern.finditer(normalized):
+        coeff = float(m.group(1))
+        i = int(m.group(2)) - 1
+        Q[i, i] += coeff
+
+    # Termes linéaires (sans * ni ^): coeff xI  (ex: -4.2x3)
+    # On évite de re-capturer ceux déjà pris par les patterns précédents car ceux contiennent * ou ^
+    linear_pattern = re.compile(r"([+\-]?\d+\.?\d*(?:[eE][+\-]?\d+)?)x(\d+)(?![\*\^])")
+    for m in linear_pattern.finditer(normalized):
+        coeff = float(m.group(1))
+        i = int(m.group(2)) - 1
+        Q[i, i] += coeff
+
+    # Si le fichier contenait une division globale par 2 (cas fréquent dans certaines notations), on la détecte.
+    if "/2" in normalized:
         Q = Q / 2.0
-
-    # Termes linéaires x_i seuls
-    lin_pattern = re.compile(r"([+\-]?\s*[0-9]*\.?[0-9]+)\s*x(\d+)(?!\s*\*|\s*\^)")
-    for m in lin_pattern.finditer(data):
-        coeff = float(m.group(1).replace(" ", ""))
-        idx = int(m.group(2)) - 1
-        Q[idx, idx] += coeff
 
     return Q, var_names
 
 def parse_active_qubo_lp(filepath):
     """
-    Retourne le QUBO réduit sur variables actives + info pour reconstruction complète.
+    Retourne :
+      Q_active, var_names_active, Q_full, n_full, active_indices
+    Où 'active' = variables apparaissant dans les contraintes 0 <= x_i <= 1
     """
     Q_full, var_names_full = parse_qubo_lp(filepath)
     n_full = len(var_names_full)
 
-    # Variables actives dans les bounds
     active_vars = []
     with open(filepath, "r", encoding="latin-1") as f:
         for line in f:
@@ -82,10 +91,11 @@ def parse_active_qubo_lp(filepath):
             if m:
                 active_vars.append(m.group(1))
 
-    # indices des variables actives
-    active_indices = [var_names_full.index(v) for v in active_vars]
+    if len(active_vars) == 0:
+        # si aucune contrainte active trouvée, on considère toutes les variables actives
+        active_vars = var_names_full.copy()
 
-    # QUBO réduit
+    active_indices = [var_names_full.index(v) for v in active_vars]
     Q_active = Q_full[np.ix_(active_indices, active_indices)]
     var_names_active = [var_names_full[i] for i in active_indices]
 
@@ -95,29 +105,33 @@ def parse_active_qubo_lp(filepath):
 # ---------- 2) QUBO -> Hamiltonian Z mapping (PennyLane) -------------
 # ---------------------------------------------------------------------
 def qubo_to_hamiltonian(Q):
-    """Conversion QUBO -> Hamiltonian PauliZ."""
+    """
+    Convertit QUBO (matrice Q over {0,1} variables) en Hamiltonien sur Z:
+    H = const + sum_i a_i Z_i + sum_{i<j} b_{ij} Z_i Z_j
+    Basé sur standard transformation: x = (1 - Z)/2
+    Renvoie (qml.Hamiltonian, const_shift)
+    """
     Q = np.array(Q, dtype=float)
     n = Q.shape[0]
-
-    Qs = 0.5 * (Q + Q.T)
+    Qs = 0.5 * (Q + Q.T)  # symétriser
     const = 0.25 * np.sum(Qs)
 
     coeffs = []
     ops = []
 
-    # termes linéaires Z_i
+    # coefficients linéaires en Z_i
     linear = -0.5 * np.sum(Qs, axis=1)
     for i in range(n):
         if abs(linear[i]) > 1e-12:
-            coeffs.append(linear[i])
+            coeffs.append(float(linear[i]))
             ops.append(qml.PauliZ(i))
 
-    # termes quadratiques Z_i Z_j
+    # coefficients quadratiques Z_i Z_j
     for i in range(n):
         for j in range(i + 1, n):
             c = 0.25 * Qs[i, j]
             if abs(c) > 1e-12:
-                coeffs.append(c)
+                coeffs.append(float(c))
                 ops.append(qml.PauliZ(i) @ qml.PauliZ(j))
 
     if len(coeffs) == 0:
@@ -128,54 +142,33 @@ def qubo_to_hamiltonian(Q):
     return ham, float(const)
 
 # ---------------------------------------------------------------------
-# ---------- 3) Device creation ---------------------------------------
+# ---------- 3) Device creation (non-bruité, analytique) --------------
 # ---------------------------------------------------------------------
-def create_device(n_qubits, shots=2000, noisy=True, use_ibmq=False, ibmq_token=None, ibmq_backend=None):
-    """Retourne un device PennyLane adapté."""
-    if use_ibmq:
-        if ibmq_token is None:
-            raise ValueError("Please provide IBMQ token to use hardware backend.")
-        dev = qml.device(
-            "qiskit.ibmq",
-            wires=n_qubits,
-            backend=ibmq_backend,
-            shots=shots,
-        )
-        return dev
-
-    # simulateur Aer (bruité ou non)
-    try:
-        if noisy:
-            from qiskit.providers.fake_provider import FakeVigo
-            from qiskit_aer.noise import NoiseModel
-            fake = FakeVigo()
-            noise_model = NoiseModel.from_backend(fake)
-            dev = qml.device(
-                "qiskit.aer",
-                wires=n_qubits,
-                noise_model=noise_model,
-                shots=shots,
-            )
-        else:
-            dev = qml.device("qiskit.aer", wires=n_qubits, shots=shots)
-    except Exception:
-        # fallback shot-based pour gros qubits
-        print("Warning: qiskit.aer unavailable, using default.mixed (shot-based).")
-        dev = qml.device("default.mixed", wires=n_qubits, shots=shots)
+def create_device(n_qubits):
+    """
+    Retourne un device PennyLane analytique non-bruité pour simuler QAOA.
+    Utilise 'default.qubit' (analytique, pas de shots par défaut).
+    """
+    dev = qml.device("default.qubit", wires=n_qubits)
     return dev
 
 # ---------------------------------------------------------------------
 # ---------- 4) QAOA templates ----------------------------------------
 # ---------------------------------------------------------------------
 def build_qaoa_qnodes(dev, ham, n_qubits, p):
-    """Construit les QNodes pour expectation et probs."""
+    """Construit QNodes pour expectation et probabilités (analytique)."""
     @qml.qnode(dev)
     def qaoa_expectation(params):
         gammas, betas = params[:p], params[p:]
+        # état initial uniforme
         for i in range(n_qubits):
             qml.Hadamard(wires=i)
+        # couches QAOA
         for layer in range(p):
+            # Phase separator: approx time evolution under Ham for time gamma
+            # ApproxTimeEvolution fonctionne avec Hamiltonian
             qml.templates.ApproxTimeEvolution(ham, gammas[layer], 1)
+            # Mixer
             for i in range(n_qubits):
                 qml.RX(2 * betas[layer], wires=i)
         return qml.expval(ham)
@@ -197,13 +190,14 @@ def build_qaoa_qnodes(dev, ham, n_qubits, p):
 # ---------- 5) Utils: QUBO value, bitstring --------------------------
 # ---------------------------------------------------------------------
 def qubo_value_from_bitstring(Q, bitstring):
-    x = np.array([int(b) for b in bitstring[::-1]])
+    # bitstring attendu little-endian (LSB first)
+    x = np.array([int(b) for b in bitstring[::-1]], dtype=int)
     return float(x @ Q @ x)
 
 def probs_to_most_likely_bitstring(probs):
     idx = int(np.argmax(probs))
     n = int(np.log2(len(probs)))
-    bitstr = format(idx, f"0{n}b")[::-1]
+    bitstr = format(idx, f"0{n}b")[::-1]  # little-endian
     return bitstr
 
 def reconstruct_full_bitstring(active_bitstring, n_full, active_indices):
@@ -212,35 +206,21 @@ def reconstruct_full_bitstring(active_bitstring, n_full, active_indices):
         full_bits[idx] = bit
     return "".join(full_bits)
 
-
-
-
 # ---------------------------------------------------------------------
 # ---------- 7) Écriture de la solution dans un fichier ---------------
 # ---------------------------------------------------------------------
 def write_solution_to_file(bitstring, energy, filename="quantum_solution.txt"):
-    """
-    Écrit la solution dans un fichier texte au format :
-        x1 0
-        x2 1
-        ...
-        energy <valeur>
-    bitstring : little endian (comme dans le reste du script)
-    """
     with open(filename, "w") as f:
         for i, bit in enumerate(bitstring, start=1):
             f.write(f"x{i} {bit}\n")
         f.write(f"energy {energy}\n")
-
     print(f"Solution écrite dans {filename}")
-
-
-
 
 # ---------------------------------------------------------------------
 # ---------- 6) Pipeline principale -----------------------------------
 # ---------------------------------------------------------------------
 def main():
+
     # Parse QUBO actif
     Q_active, var_names_active, Q_full, n_full, active_indices = parse_active_qubo_lp(INPUT_FILE)
     n_qubits = len(var_names_active)
@@ -250,15 +230,8 @@ def main():
     ham, const = qubo_to_hamiltonian(Q_active)
     print("Hamiltonian constructed. Constant shift =", const)
 
-    # Device
-    dev = create_device(
-        n_qubits,
-        shots=SHOTS,
-        noisy=(not USE_HARDWARE),
-        use_ibmq=USE_HARDWARE,
-        ibmq_token=(IBMQ_TOKEN if USE_HARDWARE else None),
-        ibmq_backend=(IBMQ_BACKEND if USE_HARDWARE else None),
-    )
+    # Device (analytique, non-bruité)
+    dev = create_device(n_qubits)
     print("Using PennyLane device:", dev.name)
 
     # QNodes
@@ -286,14 +259,16 @@ def main():
 
     print("Best full bitstring (little-endian):", best_bitstring_full)
     print("QUBO value for full bitstring:", qval_best_full)
-        # --- Écriture dans fichier ---
+
+    # Écriture
     write_solution_to_file(best_bitstring_full, qval_best_full)
 
+    # Affichage top probabilités
     print("Top probabilities (truncated):")
     pairs = [(format(i, f"0{n_qubits}b")[::-1], prob) for i, prob in enumerate(probs)]
     pairs_sorted = sorted(pairs, key=lambda x: x[1], reverse=True)
     for bs, pr in pairs_sorted[:10]:
-        print(f"  {bs} : {pr:.4f}")
+        print(f"  {bs} : {pr:.6f}")
 
 if __name__ == "__main__":
     main()
