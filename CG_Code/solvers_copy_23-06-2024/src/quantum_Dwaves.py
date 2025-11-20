@@ -85,7 +85,7 @@ bqm = lp_to_bqm("pricing_problem.lp")
 sampler = SimulatedAnnealingSampler()
 
 # Résolution
-sampleset = sampler.sample(bqm, num_reads=3)
+sampleset = sampler.sample(bqm, num_reads=1)
 
 #print("Résultats :")
 #print(sampleset) #Pour afficher tout les resultats des differentes simulation faites
@@ -93,7 +93,6 @@ sampleset = sampler.sample(bqm, num_reads=3)
 best = sampleset.first
 #print("Meilleure solution :", best.sample, "Énergie :", best.energy)
 #print("Énergie :", best.energy)
-
 # ecris la so:tuon dans un fichier texte.
 with open("quantum_solution.txt", "w") as f:
     for var, val in best.sample.items():

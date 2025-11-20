@@ -308,7 +308,8 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                 sub_gosolver = clock();
             
                            
-                sub->solve_quantum();
+                sub->solve_qaoa();
+                //sub->solve_dwave();
                 solver_sequence[l].push_back('Q');
                 stats.count_Q[l]++;
                 stats.last_Q_index[l] = solver_sequence[l].size() - 1;

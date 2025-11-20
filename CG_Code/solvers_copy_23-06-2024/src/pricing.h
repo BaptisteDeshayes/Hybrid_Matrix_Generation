@@ -31,7 +31,8 @@ public:
 	void closeblock(int);
 	double getredcost(int);
 	void solve_cplex(int);
-	void solve_quantum();
+	void solve_dwave();
+	void solve_qaoa();
 
 	double* getx(int);
 

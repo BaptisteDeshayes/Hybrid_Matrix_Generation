@@ -16,9 +16,9 @@ import pennylane as qml
 from scipy.optimize import minimize
 
 # ---------- CONFIG ----------
-INPUT_FILE = "pricing.lp"   # chemin vers ton fichier
+INPUT_FILE = "pricing_problem.lp"   # chemin vers ton fichier
 P = 3                        # nombre de couches QAOA
-SHOTS = 2000                 # nombre de shots pour simulateur bruité / hardware
+SHOTS = 1                 # nombre de shots pour simulateur bruité / hardware
 USE_HARDWARE = False         # False -> simulateur bruité, True -> QPU IBM
 IBMQ_TOKEN = "TON_TOKEN_IBMQ"
 IBMQ_BACKEND = "ibmq_montreal"
@@ -212,6 +212,31 @@ def reconstruct_full_bitstring(active_bitstring, n_full, active_indices):
         full_bits[idx] = bit
     return "".join(full_bits)
 
+
+
+
+# ---------------------------------------------------------------------
+# ---------- 7) Écriture de la solution dans un fichier ---------------
+# ---------------------------------------------------------------------
+def write_solution_to_file(bitstring, energy, filename="quantum_solution.txt"):
+    """
+    Écrit la solution dans un fichier texte au format :
+        x1 0
+        x2 1
+        ...
+        energy <valeur>
+    bitstring : little endian (comme dans le reste du script)
+    """
+    with open(filename, "w") as f:
+        for i, bit in enumerate(bitstring, start=1):
+            f.write(f"x{i} {bit}\n")
+        f.write(f"energy {energy}\n")
+
+    print(f"Solution écrite dans {filename}")
+
+
+
+
 # ---------------------------------------------------------------------
 # ---------- 6) Pipeline principale -----------------------------------
 # ---------------------------------------------------------------------
@@ -261,6 +286,9 @@ def main():
 
     print("Best full bitstring (little-endian):", best_bitstring_full)
     print("QUBO value for full bitstring:", qval_best_full)
+        # --- Écriture dans fichier ---
+    write_solution_to_file(best_bitstring_full, qval_best_full)
+
     print("Top probabilities (truncated):")
     pairs = [(format(i, f"0{n_qubits}b")[::-1], prob) for i, prob in enumerate(probs)]
     pairs_sorted = sorted(pairs, key=lambda x: x[1], reverse=True)
