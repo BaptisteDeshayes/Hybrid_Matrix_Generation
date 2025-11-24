@@ -317,14 +317,15 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
             
 
-                sub->write("pricing.lp");
-                system("cat pricing.lp");
+                //sub->write("pricing.lp");
+                //system("cat pricing.lp");
                 sub_stop = clock();
                 time_pricing += (1.0 * (sub_stop - sub_gosolver)) / CLOCKS_PER_SEC;
 
                 if (!populate) {
                     //get red cost
                     red_cost = sub->getredcost(l);
+                    cout << "Reduce cost from quantum solver for block " << l << " : " << red_cost << endl;
                     //cout << "redcost " << l <<" : " << red_cost << endl;
                     //if (red_cost < -tol){system("cat pricing.lp");}
                     //cout << "Reduce cost of " << l <<" : "<< red_cost << endl;
@@ -344,6 +345,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                         }else // Si le coût réduit (Cplex) est positif ou nul, on arrête de traiter ce bloc
                         { // petite tolérance numérique
                             stop[l] = true;
+                            sub->closeblock(l);
                             continue; // on saute le reste du traitement pour ce bloc
                         }
 

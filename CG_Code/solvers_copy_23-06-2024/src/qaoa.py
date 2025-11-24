@@ -214,7 +214,7 @@ def write_solution_to_file(bitstring, energy, filename="quantum_solution.txt"):
         for i, bit in enumerate(bitstring, start=1):
             f.write(f"x{i} {bit}\n")
         f.write(f"energy {energy}\n")
-    print(f"Solution écrite dans {filename}")
+    #print(f"Solution écrite dans {filename}")
 
 # ---------------------------------------------------------------------
 # ---------- 6) Pipeline principale -----------------------------------
@@ -228,11 +228,11 @@ def main():
 
     # Hamiltonian
     ham, const = qubo_to_hamiltonian(Q_active)
-    print("Hamiltonian constructed. Constant shift =", const)
+    #print("Hamiltonian constructed. Constant shift =", const)
 
     # Device (analytique, non-bruité)
     dev = create_device(n_qubits)
-    print("Using PennyLane device:", dev.name)
+    #print("Using PennyLane device:", dev.name)
 
     # QNodes
     qaoa_expectation, qaoa_probs = build_qaoa_qnodes(dev, ham, n_qubits, P)
@@ -257,18 +257,18 @@ def main():
     best_bitstring_full = reconstruct_full_bitstring(best_bitstring_active, n_full, active_indices)
     qval_best_full = qubo_value_from_bitstring(Q_full, best_bitstring_full)
 
-    print("Best full bitstring (little-endian):", best_bitstring_full)
-    print("QUBO value for full bitstring:", qval_best_full)
+    #print("Best full bitstring (little-endian):", best_bitstring_full)
+    #print("QUBO value for full bitstring:", qval_best_full)
 
     # Écriture
     write_solution_to_file(best_bitstring_full, qval_best_full)
 
     # Affichage top probabilités
-    print("Top probabilities (truncated):")
+    #print("Top probabilities (truncated):")
     pairs = [(format(i, f"0{n_qubits}b")[::-1], prob) for i, prob in enumerate(probs)]
     pairs_sorted = sorted(pairs, key=lambda x: x[1], reverse=True)
-    for bs, pr in pairs_sorted[:10]:
-        print(f"  {bs} : {pr:.6f}")
+    #for bs, pr in pairs_sorted[:10]:
+        #print(f"  {bs} : {pr:.6f}")
 
 if __name__ == "__main__":
     main()

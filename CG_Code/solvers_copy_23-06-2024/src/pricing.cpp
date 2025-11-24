@@ -348,7 +348,7 @@ void pricing::solve_qaoa() {
     }
 
     // --- 2) Appel du script QAOA ---
-    int ret = system("~/env/qantumenv/bin/python3.12 test.py");
+    int ret = system("~/env/qantumenv/bin/python3.12 src/qaoa.py");
 
     if (ret != 0) {
         cerr << "Erreur lors de l'exécution du script QAOA" << endl;

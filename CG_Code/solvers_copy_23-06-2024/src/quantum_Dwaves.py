@@ -96,7 +96,7 @@ sampleset = sampler.sample(bqm, num_reads=1)
 
 best = sampleset.first
 #print("Meilleure solution :", best.sample, "Énergie :", best.energy)
-#print("Énergie :", best.energy)
+print("Énergie :", best.energy)
 # ecris la so:tuon dans un fichier texte.
 with open("quantum_solution.txt", "w") as f:
     for var, val in best.sample.items():
