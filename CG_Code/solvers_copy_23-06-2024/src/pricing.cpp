@@ -407,8 +407,10 @@ unordered_map<string,int> pricing::read_quantum_solution(const string& filename,
             energy = val;
         } else {
             solution[var] = (int)val;
+			//cout << "Variable lue: " << var << " = " << val << endl;
         }
     }
+
     return solution;
 }
 

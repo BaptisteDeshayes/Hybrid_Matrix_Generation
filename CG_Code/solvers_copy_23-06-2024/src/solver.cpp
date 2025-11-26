@@ -302,14 +302,17 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
                 //get red cost
                 red_cost = sub->getredcost(l);
+                if (red_cost < -tol) {
+                    cplex_upgrade++; 
+                }
             } else {
 
                 //let's see if enough is enough or more needs to be done
                 sub_gosolver = clock();
             
                            
-                //sub->solve_qaoa();
-                sub->solve_dwave();
+                sub->solve_qaoa();
+                //sub->solve_dwave();
                 solver_sequence[l].push_back('Q');
                 stats.count_Q[l]++;
                 stats.last_Q_index[l] = solver_sequence[l].size() - 1;
@@ -325,7 +328,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                 if (!populate) {
                     //get red cost
                     red_cost = sub->getredcost(l);
-                    cout << "Reduce cost from quantum solver for block " << l << " : " << red_cost << endl;
+                    //cout << "Reduce cost from quantum solver for block " << l << " : " << red_cost << endl;
                     //cout << "redcost " << l <<" : " << red_cost << endl;
                     //if (red_cost < -tol){system("cat pricing.lp");}
                     //cout << "Reduce cost of " << l <<" : "<< red_cost << endl;

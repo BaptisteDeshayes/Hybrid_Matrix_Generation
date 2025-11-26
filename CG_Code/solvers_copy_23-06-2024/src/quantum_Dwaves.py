@@ -80,7 +80,7 @@ def parse_lp_objective(lp_file):
 #bqm = dimod.BinaryQuadraticModel(linear, quadratic, 0.0, vartype=dimod.BINARY)
 bqm = lp_to_bqm("pricing_problem.lp")
 #print("Variables :", list(bqm.variables))
-print("Nombre de variables dans le fichier quantique :", len(bqm.variables))
+#print("Nombre de variables dans le fichier quantique :", len(bqm.variables))
 
 
 #bqp = lp_to_bqm("test2.lp")
@@ -96,7 +96,7 @@ sampleset = sampler.sample(bqm, num_reads=1)
 
 best = sampleset.first
 #print("Meilleure solution :", best.sample, "Énergie :", best.energy)
-print("Énergie :", best.energy)
+#print("Énergie :", best.energy)
 # ecris la so:tuon dans un fichier texte.
 with open("quantum_solution.txt", "w") as f:
     for var, val in best.sample.items():
