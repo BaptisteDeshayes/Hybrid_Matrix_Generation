@@ -13,10 +13,10 @@ import pennylane as qml
 from scipy.optimize import minimize
 
 # ---------- CONFIG ----------
-INPUT_FILE = "pricing_problem.lp"
+INPUT_FILE = "../pricing.lp"
 P = 3
 MAXITER = 200
-DEBUG = False   # passer à True pour activer les prints détaillés
+DEBUG = True   # passer à True pour activer les prints détaillés
 
 
 # ---------------------------------------------------------------------

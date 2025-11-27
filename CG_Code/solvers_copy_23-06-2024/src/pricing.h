@@ -43,7 +43,7 @@ public:
 	int write(char*);
 
 	//read the solution writted by the python file
-	unordered_map<string,int> read_quantum_solution(const string& filename, double &energy);
+	unordered_map<string,int> read_quantum_solution(const string& filename,int solution_number, double &energy);
 
 	int getalert();
 	int getterminate();
@@ -52,7 +52,7 @@ public:
 	void setDuals_matrix(double**);
 	void setduals_conv(double);
 	int setcutup(double);
-        int setparam_intsollim(int);
+    int setparam_intsollim(int);
 
 private:
 

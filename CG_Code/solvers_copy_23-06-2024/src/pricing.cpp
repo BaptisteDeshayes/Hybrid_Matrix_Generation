@@ -3,6 +3,8 @@ using std::cout;
 using std::endl;
 #include "pricing.h"
 #include <math.h>
+#include <sstream>
+
 
 
 //#include <assert.h>
@@ -300,7 +302,7 @@ void pricing::solve_dwave() {
     system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py ");
 
     double energy = 0.0;
-    auto sol = read_quantum_solution("quantum_solution.txt", energy);
+    auto sol = read_quantum_solution("quantum_solution.txt", 1, energy);
 
     if (sol.empty()) {
         cerr << "Aucune solution lue depuis quantum_solution.txt" << endl;
@@ -358,7 +360,7 @@ void pricing::solve_qaoa() {
 
     // --- 3) Lecture de la solution ---
     double energy = 0.0;
-    auto sol = read_quantum_solution("quantum_solution.txt", energy);
+    auto sol = read_quantum_solution("quantum_solution.txt", 1, energy);
 
     if (sol.empty()) {
         cerr << "Aucune solution lue depuis quantum_solution.txt" << endl;
@@ -394,25 +396,45 @@ void pricing::solve_qaoa() {
 }
 
 
-////
 
-unordered_map<string,int> pricing::read_quantum_solution(const string& filename, double &energy) {
-    unordered_map<string,int> solution;
+unordered_map<string,int> pricing::read_quantum_solution(const string& filename, int solution_number, double &energy){
     ifstream infile(filename);
-    string var;
-    double val;
+    unordered_map<string,int> solution;
+    energy = 0.0;
 
-    while (infile >> var >> val) {
-        if (var == "energy") {
+    if (!infile.is_open()) {
+        cerr << "Error opening file: " << filename << endl;
+        return solution; // map vide
+    }
+
+    string line;
+    int currentSolutionNumber = 0;
+
+    while (getline(infile, line)) {
+        if (line.empty()) continue;
+
+        if (line.rfind("Solution", 0) == 0) {
+            currentSolutionNumber++;
+            if (currentSolutionNumber > solution_number) break;
+            if (currentSolutionNumber < solution_number) solution.clear();
+            continue;
+        }
+
+        string var;
+        double val;
+        stringstream ss(line);
+        if (!(ss >> var >> val)) continue;
+
+        if (var == "energy" && currentSolutionNumber == solution_number) {
             energy = val;
-        } else {
-            solution[var] = (int)val;
-			//cout << "Variable lue: " << var << " = " << val << endl;
+        } else if (currentSolutionNumber == solution_number) {
+            solution[var] = static_cast<int>(val);
         }
     }
 
-    return solution;
+    return solution; // vide si pas trouvée
 }
+
 
 
 //getx
