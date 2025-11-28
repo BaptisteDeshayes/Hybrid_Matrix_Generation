@@ -4,6 +4,8 @@ using std::endl;
 #include "pricing.h"
 #include <math.h>
 #include <sstream>
+#include <unordered_map>
+#include <vector>
 
 
 
@@ -287,54 +289,57 @@ void pricing::solve_cplex(int l) {
 }//end solve
 
 // --- Résolution via Python / Quantum Solver ---
-void pricing::solve_dwave() {
+
+std::vector<QuantumSolution> pricing::solve_dwave() {
     terminate = 0;
-	//cout << "Quantum solve for pricing" << endl ;
+    std::vector<QuantumSolution> solutions;
+
     // Export du LP
     status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
     if (status) {
         cerr << "Erreur export LP" << endl;
         terminate = 1;
-        return;
+        return solutions;
     }
 
     // Appel du script Python
-    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py ");
+    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py");
 
-    double energy = 0.0;
-    auto sol = read_quantum_solution("quantum_solution.txt", 1, energy);
+    int solution_number = 1;
 
-    if (sol.empty()) {
+    while (true) {
+        double energy = 0.0;
+
+        // ⬇ récupère la solution SANS l’énergie
+        auto solmap = read_quantum_solution("quantum_solution.txt", solution_number, energy);
+
+        //cout << "energy_solvedwave :" << energy << endl;
+
+        if (solmap.empty()) {
+            //cout << "vide" << endl;
+            break;
+        }
+
+        // ⬇ créer la structure
+        QuantumSolution qs;
+        qs.energy = energy;
+        qs.solution = solmap;
+
+        // ⬇ l’ajouter au tableau
+        solutions.push_back(qs);
+
+        solution_number++;
+    }
+
+    if (solutions.empty()) {
         cerr << "Aucune solution lue depuis quantum_solution.txt" << endl;
         terminate = 1;
-        return;
-    }
-	solpricing = energy;
-    //cout << "Énergie solution = " << energy << endl;
-
-    // Initialiser toutes les variables à 0
-    for (int i = 0; i < CPXgetnumcols(env, lp); i++) {
-        xoptpricing[i] = 0.0;
     }
 
-    // Remplir avec la solution Python
-    for (auto &kv : sol) {
-        string var = kv.first;
-        int value = kv.second;
-
-        if (var[0] == 'x') {
-            int idx = stoi(var.substr(1)) - 1; // x1 -> index 0
-            if (idx >= 0 && idx < CPXgetnumcols(env, lp)) {
-                xoptpricing[idx] = (double)value;
-            }
-        }
-    }
-
-    // Mettre à jour xoptblock
-    for (int i = 0; i < dimblock; i++) {
-        xoptblock[i] = xoptpricing[blockindices[i]];
-    }
+    return solutions;
 }
+
+
 
 
 void pricing::solve_qaoa() {
@@ -396,6 +401,53 @@ void pricing::solve_qaoa() {
 }
 
 
+void pricing::set_solution(const QuantumSolution& qsol) {
+
+    // Export du LP
+    status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
+    if (status) {
+        cerr << "Erreur export LP" << endl;
+        terminate = 1;
+        return;
+    }
+
+    // --- 1) Vérification ---
+    if (qsol.solution.empty()) {
+        cerr << "Aucune solution transmise à set_solution()" << endl;
+        terminate = 1;
+        return;
+    }
+
+    // --- 2) Stockage de l'énergie ---
+    solpricing = qsol.energy;
+    // (ou qsol.energy si c'est bien le champ de la structure)
+
+    // --- 3) Mise à zéro de toutes les variables ---
+    int nbVars = CPXgetnumcols(env, lp);
+    for (int i = 0; i < nbVars; i++) {
+        xoptpricing[i] = 0.0;
+    }
+
+    // --- 4) Remplir la solution depuis qsol.solution ---
+    for (const auto &kv : qsol.solution) {
+        const string &var = kv.first;
+        int value = kv.second;
+
+        if (!var.empty() && var[0] == 'x') {
+            int idx = stoi(var.substr(1)) - 1;   // "x14" → 13
+            if (idx >= 0 && idx < nbVars) {
+                xoptpricing[idx] = (double)value;
+            }
+        }
+    }
+
+    // --- 5) Mettre à jour le bloc local ---
+    for (int i = 0; i < dimblock; i++) {
+        xoptblock[i] = xoptpricing[blockindices[i]];
+    }
+}
+
+
 
 unordered_map<string,int> pricing::read_quantum_solution(const string& filename, int solution_number, double &energy){
     ifstream infile(filename);
@@ -425,13 +477,13 @@ unordered_map<string,int> pricing::read_quantum_solution(const string& filename,
         stringstream ss(line);
         if (!(ss >> var >> val)) continue;
 
-        if (var == "energy" && currentSolutionNumber == solution_number) {
+        if (var == "energy" && currentSolutionNumber == solution_number) {	
             energy = val;
         } else if (currentSolutionNumber == solution_number) {
             solution[var] = static_cast<int>(val);
         }
     }
-
+	
     return solution; // vide si pas trouvée
 }
 

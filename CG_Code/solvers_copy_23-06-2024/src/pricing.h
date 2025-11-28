@@ -11,6 +11,11 @@ using namespace std;
 
 //class qinstance;
 
+struct QuantumSolution {
+    double energy;
+    std::unordered_map<std::string, int> solution;
+};
+
 class pricing{
 
 public:
@@ -31,8 +36,10 @@ public:
 	void closeblock(int);
 	double getredcost(int);
 	void solve_cplex(int);
-	void solve_dwave();
+	std::vector<QuantumSolution> solve_dwave();
 	void solve_qaoa();
+	void set_solution(const QuantumSolution& qsol);
+
 
 	double* getx(int);
 

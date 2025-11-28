@@ -5,13 +5,13 @@
 #############################################
 
 # Nom de l’instance (juste le nom, pas le chemin)
-INSTANCE_NAME="ins.16.v3_nc_qc"  
+INSTANCE_NAME="ins.16.v1_nc_qc"  
 
 # Fichier de sortie
-OUT_PATH="../output/multiblock_qaoa_onecol.csv"
+OUT_PATH="../output/multiblock_annealing_multicol.csv"
 
 # Nombre de répétitions
-REPEAT=9
+REPEAT=10
 
 # Chemins de base
 PATH_INSTANCE="../../../instances/sonet/slimsonet/"

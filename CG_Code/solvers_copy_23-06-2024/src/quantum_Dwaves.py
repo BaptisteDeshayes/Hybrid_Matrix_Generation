@@ -169,7 +169,7 @@ sampler = SimulatedAnnealingSampler()
 sampleset = sampler.sample(bqm, num_reads=20)
 best = sampleset.first
 
-#print(sampleset)
+#print("energy :", best.energy)
 
 # 5) Éviter les doublons
 unique_solutions = set()
@@ -195,6 +195,7 @@ with open("quantum_solution.txt", "w") as f:
             f.write(f"{var} {sol[var]}\n")
         f.write(f"energy {en}\n\n")
 
-print(f"{len(solutions_list)} solutions uniques écrites dans quantum_solution.txt")
+
+#print(f"{len(solutions_list)} solutions uniques écrites dans quantum_solution.txt")
 
 
