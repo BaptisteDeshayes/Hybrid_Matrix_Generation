@@ -99,6 +99,8 @@ int main(int argc, char** argv) {
         header_ss << ";block_" << b+1 << "_countC";
         header_ss << ";block_" << b+1 << "_firstC";
         header_ss << ";block_" << b+1 << "_lastQ";
+        header_ss << ";block_" << b+1 << "_nbColumn";
+
     }
     header_ss << endl;
     string dynamic_header = header_ss.str();
@@ -148,27 +150,32 @@ int main(int argc, char** argv) {
 
                 // Moyennes par bloc
                 int first_block_idx = 12; // colonnes fixes avant les blocs
-                int old_nb_blocks = (tokens.size() - first_block_idx) / 4;
+                int old_nb_blocks = (tokens.size() - first_block_idx) / 5;
 
                 if (old_nb_blocks == nb_blocks) {
                     for (int b = 0; b < nb_blocks; ++b) {
-                        double old_Q      = stod(tokens[first_block_idx + 4*b]);
-                        double old_C      = stod(tokens[first_block_idx + 4*b + 1]);
-                        double old_firstC = stod(tokens[first_block_idx + 4*b + 2]);
-                        double old_lastQ  = stod(tokens[first_block_idx + 4*b + 3]);
+                        double old_Q      = stod(tokens[first_block_idx + 5*b]);
+                        double old_C      = stod(tokens[first_block_idx + 5*b + 1]);
+                        double old_firstC = stod(tokens[first_block_idx + 5*b + 2]);
+                        double old_lastQ  = stod(tokens[first_block_idx + 5*b + 3]);
+                        double old_nbCol = stod(tokens[first_block_idx + 5*b + 4]);
+
 
                         double avg_Q      = (old_Q * nb_exec + stats.count_Q[b]) / new_nb_exec;
                         double avg_C      = (old_C * nb_exec + stats.count_C[b]) / new_nb_exec;
                         double avg_firstC = (old_firstC * nb_exec + stats.first_C_index[b]) / new_nb_exec;
                         double avg_lastQ  = (old_lastQ * nb_exec + stats.last_Q_index[b]) / new_nb_exec;
+                        double avg_nbCol = (old_nbCol * nb_exec + stats.nb_columm[b]) / new_nb_exec;
 
-                        new_csv << ";" << avg_Q << ";" << avg_C << ";" << avg_firstC << ";" << avg_lastQ;
+
+                        new_csv << ";" << avg_Q << ";" << avg_C << ";" << avg_firstC << ";" << avg_lastQ  << ";" << avg_nbCol;
+
                     }
                 } else {
                     cout << "⚠️ Différence de nombre de blocs détectée : anciennes données ignorées." << endl;
                     for (int b = 0; b < nb_blocks; ++b) {
                         new_csv << ";" << stats.count_Q[b] << ";" << stats.count_C[b]
-                                << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b];
+                                << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b]<< ";" << stats.nb_columm[b];
                     }
                 }
 
@@ -192,7 +199,7 @@ int main(int argc, char** argv) {
 
         for (int b = 0; b < nb_blocks; ++b) {
             new_csv << ";" << stats.count_Q[b] << ";" << stats.count_C[b]
-                    << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b];
+                    << ";" << stats.first_C_index[b] << ";" << stats.last_Q_index[b] << ";" << stats.nb_columm[b];;
         }
         new_csv << endl;
     }
@@ -202,7 +209,7 @@ int main(int argc, char** argv) {
     if (!writer.is_open()) {
         cerr << "Erreur : impossible d'ouvrir le fichier " << output_filename << endl;
         return 1;
-    }
+    } 
 
     if (!file_exists)
         writer << dynamic_header;
@@ -215,11 +222,12 @@ int main(int argc, char** argv) {
     // --- Affichage console ---
     cout << "\n=== Résumé SolverStats ===" << endl;
     for (int b = 0; b < nb_blocks; ++b) {
-        cout << "Bloc " << b+1 << " : "
+        cout << "Bloc " << b << " : "
              << "Q=" << stats.count_Q[b]
              << ", C=" << stats.count_C[b]
              << ", firstC=" << stats.first_C_index[b]
              << ", lastQ=" << stats.last_Q_index[b]
+             << ", column add=" << stats.nb_columm[b]
              << endl;
     }
 

@@ -50,6 +50,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
     stats.count_C.assign(nblocks, 0);
     stats.first_C_index.assign(nblocks, -1);
     stats.last_Q_index.assign(nblocks, -1);
+    stats.nb_columm.assign(nblocks, 0);
 
     vector<double> xoptmaster;
     clock_t clock_go, clock_stop, master_go, master_stop, sub_go, sub_stop, sub_gosolver;
@@ -77,7 +78,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
     ///////////////////////           START CYCLE               ////////////
     ////////////////////////////////////////////////////////////////////////
     for (j = 0; j < maxit; j++) {
-        cout << j << endl;
+        //cout << j << endl;
         if (j % 100 == 0) cout << "-----------  It. " << j << "  ---------------" << endl;
         cout << "sol = " << sol << endl;
         
@@ -109,10 +110,23 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
         enough = 0;
         columncounter = 0;
 
+        // Calcul des blocs restants avant l'itération
+        int blocks_done_this_iteration = 0;
+        int blocks_remaining = 0;
+        for (int b = 0; b < nblocks; b++) {
+            if (!stop[b]) blocks_remaining++;
+        }
+
         for (l_ind = 0; l_ind < nblocks && !enough; l_ind++) {
+            k++;
+
             l = orderblocks[l_ind];
             dimblock = pb->sizes[l];
             if (stop[l]) continue;
+
+            // Compteur d'affichage
+            blocks_done_this_iteration++;
+            cout << "[It. " << j << "] Bloc traité : " << blocks_done_this_iteration << " / " << blocks_remaining << endl;
 
             if (dimblock <= addallcols) {
                 if (j == 0) {
@@ -120,6 +134,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                     ms->addallxp(l);
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
+                    stats.nb_columm[l] += pow(2, dimblock) - 1;
                     columncounter += pow(2, dimblock) - 1;
                 }
             continue;
@@ -143,33 +158,39 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             // Vérifier si le pattern "CQCQC" apparaît dans la séquence du bloc
             std::string seq(solver_sequence[l].begin(), solver_sequence[l].end());
             if (seq.find("CQCQC") != std::string::npos) {
-                cout << "Pattern CQCQC détecté dans solver_sequence[" << l << "] → utilisation directe de CPLEX." << endl;
+                //cout << "Pattern CQCQC détecté dans solver_sequence[" << l << "] → utilisation directe de CPLEX." << endl;
 
                 // Résolution CPLEX immédiatement
                 sub->solve_cplex(l);
+                cplex_solve_calls++;
                 solver_sequence[l].push_back('C');
                 if(stats.first_C_index[l] == -1) {
                     stats.first_C_index[l] = j; // première occurrence de CPLEX
                 }
+
                 stats.count_C[l]++;
 
                 red_cost = sub->getredcost(l);
-                cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
+                //cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
 
                 xp = sub->getx(l);
                 if (red_cost < -tol && sub->getterminate() == 0) {
                     ms->addcol(xp, l);
+                    stats.nb_columm[l]++;
                     columncounter++;
+                    cplex_upgrade++;
                 }
                 if (red_cost >= 0) stop[l] = true;
 
                 // On saute complètement D-Wave
+                sub->closeblock(l);
                 continue;
         }
 
 
-            // D-Wave multiple solutions
-            auto dwave_solutions = sub->solve_dwave(); // vector of unordered_map<string,int>
+            // Quantum multiple solutions
+            //auto quantum_solution = sub->solve_dwave(); // vector of unordered_map<string,int>
+            auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
 
             solver_sequence[l].push_back('Q');
             if(stats.last_Q_index[l] == -1 || stats.last_Q_index[l] < j) {
@@ -177,16 +198,16 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             }
             stats.count_Q[l]++;
             bool all_non_negative = true;
-            cout << "Number of D-Wave solutions for block " << l << ": " << dwave_solutions.size() << endl;
-            for (auto &sol : dwave_solutions) {
+            //cout << "Number of Quantum solutions for block " << l << ": " << quantum_solution.size() << endl;
+            for (auto &sol : quantum_solution) {
                 //cout << "D-Wave solution: ";
                 //for (const auto& [var, val] : sol) {
                 //    cout << var << "=" << val << " ";
                 //}
-                cout << "solution energy: " << sol.energy << endl;
+                //cout << "solution energy: " << sol.energy << endl;
                 sub->set_solution(sol); // mettre à jour xoptpricing / xoptblock
                 red_cost = sub->getredcost(l);
-                cout << "D-Wave solution red cost (block " << l << "): " << red_cost << endl;
+                //cout << "Quantum solution red cost (block " << l << "): " << red_cost << endl;
 
                 if (red_cost < -tol && sub->getterminate() == 0) {
                     // Ajouter au master seulement si coût réduit négatif
@@ -194,34 +215,38 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                     xp = sub->getx(l);
                     master_go = clock();
                     ms->addcol(xp, l);
+                    stats.nb_columm[l]++;
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
                 } else {
                     all_non_negative &= true; // pour savoir si toutes les solutions sont >= 0
                 }
 
-                all_non_negative &= (red_cost >= 0);
+                all_non_negative &= (red_cost >= -tol);
             }
 
             // Si toutes les solutions D-Wave sont non négatives, on passe à CPLEX
             if (all_non_negative) {
                 sub->solve_cplex(l);
+                cplex_solve_calls++;
                 solver_sequence[l].push_back('C');
                 stats.count_C[l]++;
                 if(stats.first_C_index[l] == -1) {
                     stats.first_C_index[l] = j; // première occurrence de CPLEX
                 }
                 red_cost = sub->getredcost(l);
-                cout << "CPLEX solution red cost (block " << l << "): " << red_cost << endl;
+                //cout << "CPLEX solution red cost (block " << l << "): " << red_cost << endl;
                 xp = sub->getx(l);
-                
+                //cout << "getterminate: " << sub->getterminate() << endl;
                 if (red_cost < -tol && sub->getterminate() == 0) {
                     columncounter++;
+                    stats.nb_columm[l]++;
                     ms->addcol(xp, l);
+                    cplex_upgrade++;
                 }   
                 master_go = clock();
                 
-                if (red_cost >= 0) stop[l] = true;
+                if (red_cost >= -tol) stop[l] = true;
             }
 
             sub_stop = clock();

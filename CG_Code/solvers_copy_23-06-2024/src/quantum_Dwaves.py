@@ -3,6 +3,8 @@ import re
 from dimod import SimulatedAnnealingSampler
 
 
+DEBUG = False
+
 # =====================================================================
 # 1) Detection des variables actives (borne sup > 1)
 # =====================================================================
@@ -186,6 +188,25 @@ for sample, energy in zip(sampleset.samples(), sampleset.data_vectors["energy"])
         solutions_list.append((full_solution, energy))
 
 
+if DEBUG:
+    if len(solutions_list) > 4 :
+        print("Nombre de solutions trouvées :", len(sampleset))
+        print("Solutions avant filtrage :")
+        print(sampleset.data_vectors["energy"])
+        print(bqm)
+        print("Nombre de solutions uniques après filtrage :", len(solutions_list))
+
+if DEBUG:
+    print("Nombre de solutions uniques après filtrage :", len(solutions_list))
+    
+    print("Solutions uniques :")
+    for idx, (sol, en) in enumerate(solutions_list):
+        print(f"Solution {idx+1} :")
+        for var in all_vars:
+            print(f"{var} {sol[var]}")
+        print(f"energy {en}")
+        print()
+        
 
 # 6) Sauvegarde des solutions uniques
 with open("quantum_solution.txt", "w") as f:

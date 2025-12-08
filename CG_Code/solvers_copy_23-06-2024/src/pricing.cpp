@@ -303,7 +303,8 @@ std::vector<QuantumSolution> pricing::solve_dwave() {
     }
 
     // Appel du script Python
-    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py");
+    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py"); //Local
+	//system("/home/dist/deshayes/miniconda3/envs/quantum/bin/python3 src/quantum_Dwaves.py"); //Magi
 
     int solution_number = 1;
 
@@ -342,62 +343,56 @@ std::vector<QuantumSolution> pricing::solve_dwave() {
 
 
 
-void pricing::solve_qaoa() {
+std::vector<QuantumSolution> pricing::solve_qaoa() {
 
     terminate = 0;
+    std::vector<QuantumSolution> solutions;
 
-    // --- 1) Export du LP ---
+    // Export du LP
     status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
     if (status) {
         cerr << "Erreur export LP" << endl;
         terminate = 1;
-        return;
+        return solutions;
     }
 
-    // --- 2) Appel du script QAOA ---
-    int ret = system("~/env/qantumenv/bin/python3.12 src/qaoa.py");
+    // Appel du script Python
+    system("~/env/qantumenv/bin/python3.12 src/qaoa.py");
+	//system("/home/dist/deshayes/miniconda3/envs/quantum/bin/python3 src/qaoa.py"); //Magi
 
-    if (ret != 0) {
-        cerr << "Erreur lors de l'exécution du script QAOA" << endl;
-        terminate = 1;
-        return;
+    int solution_number = 1;
+
+    while (true) {
+        double energy = 0.0;
+
+        // ⬇ récupère la solution SANS l’énergie
+        auto solmap = read_quantum_solution("quantum_solution.txt", solution_number, energy);
+		
+
+        //cout << "energy_qaoa :" << energy << endl;
+
+        if (solmap.empty()) {
+            //cout << "vide" << endl;
+            break;
+        }
+
+        // ⬇ créer la structure
+        QuantumSolution qs;
+        qs.energy = energy;
+        qs.solution = solmap;
+
+        // ⬇ l’ajouter au tableau
+        solutions.push_back(qs);
+
+        solution_number++;
     }
 
-    // --- 3) Lecture de la solution ---
-    double energy = 0.0;
-    auto sol = read_quantum_solution("quantum_solution.txt", 1, energy);
-
-    if (sol.empty()) {
+    if (solutions.empty()) {
         cerr << "Aucune solution lue depuis quantum_solution.txt" << endl;
         terminate = 1;
-        return;
     }
 
-    solpricing = energy;
-
-    // --- 4) Initialiser toutes les variables CPLEX à 0 ---
-    int nbVars = CPXgetnumcols(env, lp);
-    for (int i = 0; i < nbVars; i++) {
-        xoptpricing[i] = 0.0;
-    }
-
-    // --- 5) Remplir la solution depuis quantum_solution.txt ---
-    for (auto &kv : sol) {
-        string var = kv.first;
-        int value = kv.second;
-
-        if (var[0] == 'x') {
-            int idx = stoi(var.substr(1)) - 1; // "x14" -> 13
-            if (idx >= 0 && idx < nbVars) {
-                xoptpricing[idx] = (double)value;
-            }
-        }
-    }
-
-    // --- 6) Mise à jour du bloc local ---
-    for (int i = 0; i < dimblock; i++) {
-        xoptblock[i] = xoptpricing[blockindices[i]];
-    }
+    return solutions;
 }
 
 

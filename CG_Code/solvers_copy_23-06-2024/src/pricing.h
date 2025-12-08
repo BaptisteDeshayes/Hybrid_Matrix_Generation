@@ -37,7 +37,7 @@ public:
 	double getredcost(int);
 	void solve_cplex(int);
 	std::vector<QuantumSolution> solve_dwave();
-	void solve_qaoa();
+	std::vector<QuantumSolution> solve_qaoa();
 	void set_solution(const QuantumSolution& qsol);
 
 

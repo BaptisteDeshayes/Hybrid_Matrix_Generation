@@ -9,6 +9,7 @@ struct SolverStats {
     std::vector<int> count_C;
     std::vector<int> first_C_index;
     std::vector<int> last_Q_index;
+    std::vector<int> nb_columm;
 };
 
 #endif
