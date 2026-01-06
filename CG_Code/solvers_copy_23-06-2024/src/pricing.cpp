@@ -295,7 +295,9 @@ std::vector<QuantumSolution> pricing::solve_dwave() {
     std::vector<QuantumSolution> solutions;
 
     // Export du LP
-    status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
+    std::string filename = "pricing_problem_" + version + ".lp";
+
+	int status = CPXwriteprob(env, lp, filename.c_str(), "LP");
     if (status) {
         cerr << "Erreur export LP" << endl;
         terminate = 1;
@@ -303,16 +305,17 @@ std::vector<QuantumSolution> pricing::solve_dwave() {
     }
 
     // Appel du script Python
-    system("~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py"); //Local
-	//system("/home/dist/deshayes/miniconda3/envs/quantum/bin/python3 src/quantum_Dwaves.py"); //Magi
-
+   	//std::string cmd ="~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py " + version; //Local
+	std::string cmd= "/home/dist/deshayes/miniconda3/envs/qaoa_env/bin/python3 src/quantum_Dwaves.py " + version; //Magi
+	system(cmd.c_str());
     int solution_number = 1;
 
     while (true) {
         double energy = 0.0;
 
         // ⬇ récupère la solution SANS l’énergie
-        auto solmap = read_quantum_solution("quantum_solution.txt", solution_number, energy);
+		std::string filename_sol = "quantum_solution_" + version + ".txt";
+        auto solmap = read_quantum_solution(filename_sol, solution_number, energy);
 
         //cout << "energy_solvedwave :" << energy << endl;
 
@@ -348,8 +351,9 @@ std::vector<QuantumSolution> pricing::solve_qaoa() {
     terminate = 0;
     std::vector<QuantumSolution> solutions;
 
-    // Export du LP
-    status = CPXwriteprob(env, lp, "pricing_problem.lp", "LP");
+	std::string filename = "pricing_problem_" + version + ".lp";
+
+	int status = CPXwriteprob(env, lp, filename.c_str(), "LP");
     if (status) {
         cerr << "Erreur export LP" << endl;
         terminate = 1;
@@ -357,8 +361,12 @@ std::vector<QuantumSolution> pricing::solve_qaoa() {
     }
 
     // Appel du script Python
-    system("~/env/qantumenv/bin/python3.12 src/qaoa.py");
-	//system("/home/dist/deshayes/miniconda3/envs/quantum/bin/python3 src/qaoa.py"); //Magi
+	//std::string cmd ="~/env/qantumenv/bin/python3.12 src/qaoa.py " + version; //local
+	std::string cmd = "/home/dist/deshayes/miniconda3/envs/qaoa_env/bin/python3 src/qaoa.py " + version; //Magi
+	
+
+    system(cmd.c_str());
+	
 
     int solution_number = 1;
 
@@ -366,7 +374,8 @@ std::vector<QuantumSolution> pricing::solve_qaoa() {
         double energy = 0.0;
 
         // ⬇ récupère la solution SANS l’énergie
-        auto solmap = read_quantum_solution("quantum_solution.txt", solution_number, energy);
+		std::string filename_sol = "quantum_solution_" + version + ".txt";
+        auto solmap = read_quantum_solution(filename_sol, solution_number, energy);
 		
 
         //cout << "energy_qaoa :" << energy << endl;
@@ -445,7 +454,8 @@ void pricing::set_solution(const QuantumSolution& qsol) {
 
 
 unordered_map<string,int> pricing::read_quantum_solution(const string& filename, int solution_number, double &energy){
-    ifstream infile(filename);
+    //cout << filename << endl ;
+	ifstream infile(filename);
     unordered_map<string,int> solution;
     energy = 0.0;
 

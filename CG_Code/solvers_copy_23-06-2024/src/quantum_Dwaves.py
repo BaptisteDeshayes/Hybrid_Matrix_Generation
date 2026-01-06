@@ -1,9 +1,30 @@
 import dimod
 import re
 from dimod import SimulatedAnnealingSampler
+import sys
+import os
 
 
 DEBUG = False
+
+# =====================================================================
+# 0) Lecture de la version depuis la ligne de commande
+# =====================================================================
+
+if len(sys.argv) < 2:
+    print("Erreur : version manquante")
+    print("Usage : python quantum_Dwaves.py <version>")
+    sys.exit(1)
+
+version = sys.argv[1]
+
+lp_file = f"pricing_problem_{version}.lp"
+
+if not os.path.exists(lp_file):
+    print(f"Erreur : fichier LP introuvable : {lp_file}")
+    sys.exit(1)
+
+#print(f"Lecture du fichier LP : {lp_file}")
 
 # =====================================================================
 # 1) Detection des variables actives (borne sup > 1)
@@ -41,15 +62,13 @@ def detect_active_vars(lp_file):
             if m2:
                 var = m2.group(1)
                 all_vars.append(var)
-                # ne pas ajouter à active_vars
                 continue
 
-    # Si aucune active trouvée → on garde tout (sécurité)
+    # Sécurité : si aucune active détectée
     if len(active_vars) == 0:
         return all_vars.copy(), all_vars
 
     return active_vars, all_vars
-
 
 
 # =====================================================================
@@ -58,17 +77,22 @@ def detect_active_vars(lp_file):
 
 def parse_lp_objective_and_filter(lp_file, active_vars):
     """
-    Comme ton parseur, mais NE GARDE que les variables de active_vars.
-    Les autres sont ignorées.
+    Parse l'objectif LP et ne garde que les variables actives
     """
 
     with open(lp_file, "r") as f:
         content = f.read()
 
-    # Trouver objectif
-    obj_match = re.search(r"Minimize\s+\w+:\s*(.*?)\s*Bounds", content, re.S | re.I)
+    # Trouver l'objectif
+    obj_match = re.search(
+        r"Minimize\s+\w+:\s*(.*?)\s*Bounds",
+        content,
+        re.S | re.I
+    )
+
     if not obj_match:
         raise ValueError("Impossible de trouver l'objectif LP")
+
     obj_str = obj_match.group(1).replace("\n", " ")
 
     # Nettoyage
@@ -79,16 +103,17 @@ def parse_lp_objective_and_filter(lp_file, active_vars):
     linear = {}
     quadratic = {}
 
-    # Tokenisation
-    tokens = re.findall(r"([+-]?\s*\d*\.?\d*\s*\*?\s*x\d+(?:\s*\*\s*x\d+)?)", obj_str)
+    tokens = re.findall(
+        r"([+-]?\s*\d*\.?\d*\s*\*?\s*x\d+(?:\s*\*\s*x\d+)?)",
+        obj_str
+    )
 
     for tok in tokens:
         tok = tok.replace(" ", "")
-        if "*" in tok:
-            # Quadratique
-            parts = tok.split("*")
 
-            # Coefficient
+        # Quadratique
+        if "*" in tok:
+            parts = tok.split("*")
             try:
                 coeff = float(parts[0])
                 v1 = parts[1]
@@ -100,13 +125,12 @@ def parse_lp_objective_and_filter(lp_file, active_vars):
 
             coeff /= divisor
 
-            # Garder seulement si v1 et v2 actifs
             if v1 in active_vars and v2 in active_vars:
                 key = tuple(sorted((v1, v2)))
                 quadratic[key] = quadratic.get(key, 0.0) + coeff
 
+        # Linéaire
         else:
-            # Linéaire
             m = re.match(r"([+-]?\d*\.?\d*)(x\d+)", tok)
             if m:
                 coeff_str, var = m.groups()
@@ -114,7 +138,6 @@ def parse_lp_objective_and_filter(lp_file, active_vars):
                     else (1.0 if coeff_str != "-" else -1.0)
                 coeff /= divisor
 
-                # Garder seulement si variable active
                 if var in active_vars:
                     linear[var] = linear.get(var, 0.0) + coeff
 
@@ -141,10 +164,7 @@ def build_bqm(linear, quadratic, active_vars):
 def rebuild_full_solution(best_sample, all_vars, active_vars):
     full = {}
     for v in all_vars:
-        if v in active_vars:
-            full[v] = best_sample[v]
-        else:
-            full[v] = 0
+        full[v] = best_sample[v] if v in active_vars else 0
     return full
 
 
@@ -152,35 +172,25 @@ def rebuild_full_solution(best_sample, all_vars, active_vars):
 # 5) MAIN
 # =====================================================================
 
-lp_file = "pricing_problem.lp"
-
 # 1) Variables actives
 active_vars, all_vars = detect_active_vars(lp_file)
-#print(f"Variables actives détectées : {active_vars}")
-#print(f"Total variables : {all_vars}")
-
 
 # 2) Parser filtré
 linear, quadratic = parse_lp_objective_and_filter(lp_file, active_vars)
 
-# 3) BQM Réduit
+# 3) BQM réduit
 bqm = build_bqm(linear, quadratic, active_vars)
 
 # 4) Solveur (Simulated Annealing)
 sampler = SimulatedAnnealingSampler()
 sampleset = sampler.sample(bqm, num_reads=20)
-best = sampleset.first
 
-#print("energy :", best.energy)
-
-# 5) Éviter les doublons
+# 5) Élimination des doublons
 unique_solutions = set()
 solutions_list = []
-for sample, energy in zip(sampleset.samples(), sampleset.data_vectors["energy"]):
-    # reconstruire solution complète
-    full_solution = rebuild_full_solution(sample, all_vars, active_vars)
 
-    # transformer en tuple ordonné → comparable / hashable
+for sample, energy in zip(sampleset.samples(), sampleset.data_vectors["energy"]):
+    full_solution = rebuild_full_solution(sample, all_vars, active_vars)
     sol_tuple = tuple(full_solution[v] for v in all_vars)
 
     if sol_tuple not in unique_solutions:
@@ -188,35 +198,29 @@ for sample, energy in zip(sampleset.samples(), sampleset.data_vectors["energy"])
         solutions_list.append((full_solution, energy))
 
 
-if DEBUG:
-    if len(solutions_list) > 4 :
-        print("Nombre de solutions trouvées :", len(sampleset))
-        print("Solutions avant filtrage :")
-        print(sampleset.data_vectors["energy"])
-        print(bqm)
-        print("Nombre de solutions uniques après filtrage :", len(solutions_list))
+# =====================================================================
+# DEBUG
+# =====================================================================
 
 if DEBUG:
-    print("Nombre de solutions uniques après filtrage :", len(solutions_list))
-    
-    print("Solutions uniques :")
-    for idx, (sol, en) in enumerate(solutions_list):
-        print(f"Solution {idx+1} :")
-        for var in all_vars:
-            print(f"{var} {sol[var]}")
-        print(f"energy {en}")
-        print()
-        
+    print("Variables actives :", active_vars)
+    print("Toutes les variables :", all_vars)
+    print("BQM :", bqm)
+    print("QUBO :", bqm.to_qubo())
+    print("Nombre de solutions uniques :", len(solutions_list))
 
-# 6) Sauvegarde des solutions uniques
-with open("quantum_solution.txt", "w") as f:
+
+# =====================================================================
+# 6) Sauvegarde des solutions
+# =====================================================================
+
+output_file = f"quantum_solution_{version}.txt"
+
+with open(output_file, "w") as f:
     for idx, (sol, en) in enumerate(solutions_list):
         f.write(f"Solution {idx+1} :\n")
         for var in all_vars:
             f.write(f"{var} {sol[var]}\n")
         f.write(f"energy {en}\n\n")
 
-
-#print(f"{len(solutions_list)} solutions uniques écrites dans quantum_solution.txt")
-
-
+#print(f"{len(solutions_list)} solutions uniques écrites dans {output_file}")

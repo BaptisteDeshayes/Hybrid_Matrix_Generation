@@ -71,6 +71,8 @@ int onecol=0;
 int swap_param=0;
 
 
+std::string version = "unknown";
+
 ofstream output;
 
 

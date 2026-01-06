@@ -5,6 +5,7 @@
 #include <iostream>
 #include<fstream>
 #include<vector>
+#include<string>
 #include "master.h"
 #include "pricing.h"
 #include "qinstance.h"
@@ -83,6 +84,8 @@ extern int swap_param;
 
 extern int cplex_solve_calls;
 extern int cplex_upgrade;
+extern std::string version;
+
 
 
 #endif

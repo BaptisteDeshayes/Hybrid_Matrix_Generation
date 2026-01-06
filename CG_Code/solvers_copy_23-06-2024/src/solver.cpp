@@ -134,8 +134,8 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                     ms->addallxp(l);
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
-                    stats.nb_columm[l] += pow(2, dimblock) - 1;
-                    columncounter += pow(2, dimblock) - 1;
+                    stats.nb_columm[l] += 1;//pow(2, dimblock) - 1;
+                    columncounter += 1;//pow(2, dimblock) - 1;
                 }
             continue;
             }
@@ -148,8 +148,6 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             sub->setduals_conv(duals_conv);
             sub->setDuals_matrix(Duals_matrix);
             sub->chgobj(l);
-
-
 
             // ===========================
             //  Vérification du pattern CQCQC
@@ -171,12 +169,16 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                 stats.count_C[l]++;
 
                 red_cost = sub->getredcost(l);
+                
                 //cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
+                
 
                 xp = sub->getx(l);
                 if (red_cost < -tol && sub->getterminate() == 0) {
                     ms->addcol(xp, l);
                     stats.nb_columm[l]++;
+                    if(l==0)cout << "+1 " << endl ;
+
                     columncounter++;
                     cplex_upgrade++;
                 }
@@ -189,8 +191,8 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
 
             // Quantum multiple solutions
-            //auto quantum_solution = sub->solve_dwave(); // vector of unordered_map<string,int>
-            auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
+            auto quantum_solution = sub->solve_dwave(); // vector of unordered_map<string,int>
+            //auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
 
             solver_sequence[l].push_back('Q');
             if(stats.last_Q_index[l] == -1 || stats.last_Q_index[l] < j) {
@@ -204,11 +206,9 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                 //for (const auto& [var, val] : sol) {
                 //    cout << var << "=" << val << " ";
                 //}
-                //cout << "solution energy: " << sol.energy << endl;
+                //cout << "solution energy: " << sol.energy << endl;  
                 sub->set_solution(sol); // mettre à jour xoptpricing / xoptblock
                 red_cost = sub->getredcost(l);
-                //cout << "Quantum solution red cost (block " << l << "): " << red_cost << endl;
-
                 if (red_cost < -tol && sub->getterminate() == 0) {
                     // Ajouter au master seulement si coût réduit négatif
                     columncounter++;
@@ -235,7 +235,9 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                     stats.first_C_index[l] = j; // première occurrence de CPLEX
                 }
                 red_cost = sub->getredcost(l);
-                //cout << "CPLEX solution red cost (block " << l << "): " << red_cost << endl;
+                
+                //cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
+                
                 xp = sub->getx(l);
                 //cout << "getterminate: " << sub->getterminate() << endl;
                 if (red_cost < -tol && sub->getterminate() == 0) {
@@ -254,7 +256,7 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
             sub->closeblock(l);
 
-
+            //cout << "Columncounter so far : " << columncounter << endl;
 
             if (onecol && columncounter >= 1) enough = 1;
         }    // end blocks loop
