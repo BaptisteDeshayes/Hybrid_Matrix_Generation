@@ -84,8 +84,11 @@ int main(int argc, char** argv) {
         writer << kframe << ";" << seed << ";" << pb.density << ";";
 	writer << sol << ";" << k << ";" << dimlast << ";" << cputime
 	<< ";" << time_master << ";" << time_total_master
-	<< ";" << time_pricing << ";" << time_total_pricing
-	 << endl;
+	<< ";" << time_pricing << ";" << time_total_pricing;
+	for (size_t b = 0; b < k_per_block.size(); b++) {
+    	writer << ";" << k_per_block[b];
+	}
+	writer << endl;
 	for(int i=0;i<n;i++){
                 //cout << "xopt [" << i <<"] = " << xopt[i] << endl;
 	}

@@ -81,4 +81,6 @@ extern int masterdel;
 extern int onecol;
 extern int swap_param;
 
+extern std::vector<int> k_per_block;
+
 #endif

@@ -48,6 +48,7 @@ void solveCPR(qinstance* pb, int par_pricing){
 		orderblocks[i]=i;
 	}
 
+	k_per_block.assign(nblocks, 0);
 	int dimblock=0;
 	int numsolns=0;//number of solutions in the solution pool
 	int columncounter=0;
@@ -233,6 +234,7 @@ if (j%100==0) cout <<"sol = " << sol << endl;
 //vediamo se basta o bisogna fare di più
 			sub_gosolver=clock();
 			sub->solve(l);
+			k_per_block[l]++;
 			sub_stop=clock();
 			time_pricing+=( 1.0 * (sub_stop - sub_gosolver) ) / CLOCKS_PER_SEC ;
 

@@ -70,6 +70,8 @@ int swap_param=0;
 
 ofstream output;
 
+std::vector<int> k_per_block;
+
 
 
 
