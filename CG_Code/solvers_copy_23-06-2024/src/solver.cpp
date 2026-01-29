@@ -10,6 +10,8 @@ using std::endl;
 #include <cmath>
 #include <time.h>
 #include <fstream>
+#include <sstream>
+
 
 void shuffle_array(int*, int n); // randomly permutes indices of array of size n
 double* swapentries(double* array, int dim, double p);
@@ -148,6 +150,15 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             sub->setduals_conv(duals_conv);
             sub->setDuals_matrix(Duals_matrix);
             sub->chgobj(l);
+            
+
+            // ENregistre les pricing ppour test sur les algo quantiques
+            if(l >= 10){ //J'ai mit 10 car je garde que les plus petits les autres sont trop gros pour tourner en simulation dee Grover
+                std::ostringstream fname;
+                fname << "src/pricing_test/pricing_" << version << "_block_" << l << "_it_" << j << ".lp";
+
+                CPXwriteprob(env, sub->lp, fname.str().c_str(), "LP");
+            }
 
             // ===========================
             //  Vérification du pattern CQCQC
