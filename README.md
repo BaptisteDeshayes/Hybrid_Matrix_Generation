@@ -4,7 +4,7 @@
 
 This repository contains the code developed for the research article:
 
-**"[Exact Quantum Decomposition for Binary Quadratic Problems]"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)).
+**"Exact Quantum Decomposition for Binary Quadratic Problems"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)).
 
 The article is authored by:
 
