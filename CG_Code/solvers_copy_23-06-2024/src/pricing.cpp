@@ -305,8 +305,8 @@ std::vector<QuantumSolution> pricing::solve_dwave() {
     }
 
     // Appel du script Python
-   	//std::string cmd ="~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py " + version; //Local
-	std::string cmd= "/home/dist/deshayes/miniconda3/envs/qaoa_env/bin/python3 src/quantum_Dwaves.py " + version; //Magi
+   	std::string cmd ="~/env/qantumenv/bin/python3.12 src/quantum_Dwaves.py " + version; //Local
+	//std::string cmd= "/home/dist/deshayes/miniconda3/envs/qaoa_env/bin/python3 src/quantum_Dwaves.py " + version; //Magi
 	system(cmd.c_str());
     int solution_number = 1;
 

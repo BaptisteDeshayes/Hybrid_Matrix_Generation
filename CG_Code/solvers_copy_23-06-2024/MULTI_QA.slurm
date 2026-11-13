@@ -26,10 +26,8 @@ echo "Running job array task: $SLURM_ARRAY_TASK_ID"
 
 # Lancer le solver
 VERSION=6
-REPEAT=10
-for ((j=1; j<=REPEAT; j++)); do
-	for ((i=1; i<=VERSION; i++)); do
-		srun ./cpsolver  ../../instances/sonet/slimsonet/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc.lp ../../instances/blocks/separatesonets/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc.txt ../output/magi_output/multi_qa_multicol_ins.$SLURM_ARRAY_TASK_ID.csv 1 1 0 1 0 0 0 0 0 0 ../../instances/sonet/arrow_fat_mu/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc_arrow_0.lp
-	done
+for ((i=1; i<=VERSION; i++)); do
+	srun ./cpsolver  ../../instances/sonet/slimsonet/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc.lp ../../instances/blocks/separatesonets/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc.txt ../output/magi_output/multi_clasique_onecol_ins.$SLURM_ARRAY_TASK_ID.csv 1 1 0 1 0 0 0 0 0 0 ../../instances/sonet/arrow_fat_mu/ins.$SLURM_ARRAY_TASK_ID.v${i}_nc_qc_arrow_0.lp
+
 done
 

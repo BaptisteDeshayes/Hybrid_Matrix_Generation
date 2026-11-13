@@ -12,11 +12,11 @@ using std::endl;
 #include <fstream>
 #include <sstream>
 
+void shuffle_array(int *, int n); // randomly permutes indices of array of size n
+double *swapentries(double *array, int dim, double p);
 
-void shuffle_array(int*, int n); // randomly permutes indices of array of size n
-double* swapentries(double* array, int dim, double p);
-
-SolverStats solveCPR(qinstance* pb, int par_pricing) {
+SolverStats solveCPR(qinstance *pb, int par_pricing)
+{
     srand(0);
     int n = pb->n;
     int nblocks = pb->nblocks;
@@ -26,14 +26,15 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
     double sum = 0;
     double red_cost = 0.;
     int i, j, l, l_ind, dim = 0;
-    int* orderblocks = new int[nblocks];
-    double* duals = NULL;
-    double** Duals_matrix = NULL;
+    int *orderblocks = new int[nblocks];
+    double *duals = NULL;
+    double **Duals_matrix = NULL;
     double duals_conv = 0.;
-    double* xp = NULL;
-    double* xpnew = NULL;
+    double *xp = NULL;
+    double *xpnew = NULL;
 
-    for (i = 0; i < nblocks; i++) {
+    for (i = 0; i < nblocks; i++)
+    {
         orderblocks[i] = i;
     }
 
@@ -62,7 +63,8 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
     // Create Cplex environment:
     CPXENVptr env = CPXopenCPLEX(&status);
-    if (env == NULL) {
+    if (env == NULL)
+    {
         char errmsg[CPXMESSAGEBUFSIZE];
         fprintf(stderr, "Could not open CPLEX environment.\n");
         CPXgeterrorstring(env, status, errmsg);
@@ -79,11 +81,12 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
     ////////////////////////////////////////////////////////////////////////
     ///////////////////////           START CYCLE               ////////////
     ////////////////////////////////////////////////////////////////////////
-    for (j = 0; j < maxit; j++) {
-        //cout << j << endl;
-        if (j % 100 == 0) cout << "-----------  It. " << j << "  ---------------" << endl;
+    for (j = 0; j < maxit; j++)
+    {
+        // cout << j << endl;
+        if (j % 100 == 0)
+            cout << "-----------  It. " << j << "  ---------------" << endl;
         cout << "sol = " << sol << endl;
-        
 
         master_go = clock();
         ms->solve();
@@ -93,20 +96,25 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
         time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
 
         master_go = clock();
-        if (masterdel == 1 && !(j % 5)) ms->removemuzeros(0.2, 10);
-        else if (masterdel == 2 && !(j % 10)) ms->removemuzeros(0.5, 10);
-        else if (masterdel == 3 && !(j % 20)) ms->removeallzeros();
+        if (masterdel == 1 && !(j % 5))
+            ms->removemuzeros(0.2, 10);
+        else if (masterdel == 2 && !(j % 10))
+            ms->removemuzeros(0.5, 10);
+        else if (masterdel == 3 && !(j % 20))
+            ms->removeallzeros();
 
         old_sol = sol;
         sol = ms->getsol();
-        if (j % 100 == 0) cout << "sol = " << sol << endl;
+        if (j % 100 == 0)
+            cout << "sol = " << sol << endl;
 
         duals = ms->getduals();
         master_stop = clock();
         time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
 
         // shuffle blocks
-        for (i = 0; i < nblocks; i++) orderblocks[i] = i;
+        for (i = 0; i < nblocks; i++)
+            orderblocks[i] = i;
         shuffle_array(orderblocks, nblocks);
 
         enough = 0;
@@ -115,31 +123,37 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
         // Calcul des blocs restants avant l'itération
         int blocks_done_this_iteration = 0;
         int blocks_remaining = 0;
-        for (int b = 0; b < nblocks; b++) {
-            if (!stop[b]) blocks_remaining++;
+        for (int b = 0; b < nblocks; b++)
+        {
+            if (!stop[b])
+                blocks_remaining++;
         }
 
-        for (l_ind = 0; l_ind < nblocks && !enough; l_ind++) {
+        for (l_ind = 0; l_ind < nblocks && !enough; l_ind++)
+        {
             k++;
 
             l = orderblocks[l_ind];
             dimblock = pb->sizes[l];
-            if (stop[l]) continue;
+            if (stop[l])
+                continue;
 
             // Compteur d'affichage
             blocks_done_this_iteration++;
-            cout << "[It. " << j << "] Bloc traité : " << blocks_done_this_iteration << " / " << blocks_remaining << endl;
+            // cout << "[It. " << j << "] Bloc traité : " << blocks_done_this_iteration << " / " << blocks_remaining << endl;
 
-            if (dimblock <= addallcols) {
-                if (j == 0) {
+            if (dimblock <= addallcols)
+            {
+                if (j == 0)
+                {
                     master_go = clock();
                     ms->addallxp(l);
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
-                    stats.nb_columm[l] += 1;//pow(2, dimblock) - 1;
-                    columncounter += 1;//pow(2, dimblock) - 1;
+                    stats.nb_columm[l] += 1; // pow(2, dimblock) - 1;
+                    columncounter += 1;      // pow(2, dimblock) - 1;
                 }
-            continue;
+                continue;
             }
 
             duals_conv = ms->getdualsconv(l);
@@ -150,10 +164,10 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             sub->setduals_conv(duals_conv);
             sub->setDuals_matrix(Duals_matrix);
             sub->chgobj(l);
-            
 
             // ENregistre les pricing ppour test sur les algo quantiques
-            if(l >= 10){ //J'ai mit 10 car je garde que les plus petits les autres sont trop gros pour tourner en simulation dee Grover
+            if (l >= 10)
+            { // J'ai mit 10 car je garde que les plus petits les autres sont trop gros pour tourner en simulation dee Grover
                 std::ostringstream fname;
                 fname << "src/pricing_test/pricing_" << version << "_block_" << l << "_it_" << j << ".lp";
 
@@ -166,61 +180,67 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
             // Vérifier si le pattern "CQCQC" apparaît dans la séquence du bloc
             std::string seq(solver_sequence[l].begin(), solver_sequence[l].end());
-            if (seq.find("CQCQC") != std::string::npos) {
-                //cout << "Pattern CQCQC détecté dans solver_sequence[" << l << "] → utilisation directe de CPLEX." << endl;
+            if (seq.find("CQCQC") != std::string::npos)
+            {
+                // cout << "Pattern CQCQC détecté dans solver_sequence[" << l << "] → utilisation directe de CPLEX." << endl;
 
                 // Résolution CPLEX immédiatement
                 sub->solve_cplex(l);
                 cplex_solve_calls++;
                 solver_sequence[l].push_back('C');
-                if(stats.first_C_index[l] == -1) {
+                if (stats.first_C_index[l] == -1)
+                {
                     stats.first_C_index[l] = j; // première occurrence de CPLEX
                 }
 
                 stats.count_C[l]++;
 
                 red_cost = sub->getredcost(l);
-                
-                //cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
-                
+
+                // cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
 
                 xp = sub->getx(l);
-                if (red_cost < -tol && sub->getterminate() == 0) {
+                if (red_cost < -tol && sub->getterminate() == 0)
+                {
                     ms->addcol(xp, l);
                     stats.nb_columm[l]++;
-                    if(l==0)cout << "+1 " << endl ;
+                    if (l == 0)
+                        cout << "+1 " << endl;
 
                     columncounter++;
                     cplex_upgrade++;
                 }
-                if (red_cost >= 0) stop[l] = true;
+                if (red_cost >= 0)
+                    stop[l] = true;
 
                 // On saute complètement D-Wave
                 sub->closeblock(l);
                 continue;
-        }
-
+            }
 
             // Quantum multiple solutions
             auto quantum_solution = sub->solve_dwave(); // vector of unordered_map<string,int>
-            //auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
+            // auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
 
             solver_sequence[l].push_back('Q');
-            if(stats.last_Q_index[l] == -1 || stats.last_Q_index[l] < j) {
+            if (stats.last_Q_index[l] == -1 || stats.last_Q_index[l] < j)
+            {
                 stats.last_Q_index[l] = j; // dernière occurrence de D-Wave
             }
             stats.count_Q[l]++;
             bool all_non_negative = true;
-            //cout << "Number of Quantum solutions for block " << l << ": " << quantum_solution.size() << endl;
-            for (auto &sol : quantum_solution) {
-                //cout << "D-Wave solution: ";
-                //for (const auto& [var, val] : sol) {
-                //    cout << var << "=" << val << " ";
-                //}
-                //cout << "solution energy: " << sol.energy << endl;  
+            // cout << "Number of Quantum solutions for block " << l << ": " << quantum_solution.size() << endl;
+            for (auto &sol : quantum_solution)
+            {
+                // cout << "D-Wave solution: ";
+                // for (const auto& [var, val] : sol) {
+                //     cout << var << "=" << val << " ";
+                // }
+                // cout << "solution energy: " << sol.energy << endl;
                 sub->set_solution(sol); // mettre à jour xoptpricing / xoptblock
                 red_cost = sub->getredcost(l);
-                if (red_cost < -tol && sub->getterminate() == 0) {
+                if (red_cost < -tol && sub->getterminate() == 0)
+                {
                     // Ajouter au master seulement si coût réduit négatif
                     columncounter++;
                     xp = sub->getx(l);
@@ -229,7 +249,9 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
                     stats.nb_columm[l]++;
                     master_stop = clock();
                     time_total_master += (1.0 * (master_stop - master_go)) / CLOCKS_PER_SEC;
-                } else {
+                }
+                else
+                {
                     all_non_negative &= true; // pour savoir si toutes les solutions sont >= 0
                 }
 
@@ -237,29 +259,33 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
             }
 
             // Si toutes les solutions D-Wave sont non négatives, on passe à CPLEX
-            if (all_non_negative) {
+            if (all_non_negative)
+            {
                 sub->solve_cplex(l);
                 cplex_solve_calls++;
                 solver_sequence[l].push_back('C');
                 stats.count_C[l]++;
-                if(stats.first_C_index[l] == -1) {
+                if (stats.first_C_index[l] == -1)
+                {
                     stats.first_C_index[l] = j; // première occurrence de CPLEX
                 }
                 red_cost = sub->getredcost(l);
-                
-                //cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
-                
+
+                // cout << "CPLEX red cost (block " << l << ") : " << red_cost << endl;
+
                 xp = sub->getx(l);
-                //cout << "getterminate: " << sub->getterminate() << endl;
-                if (red_cost < -tol && sub->getterminate() == 0) {
+                // cout << "getterminate: " << sub->getterminate() << endl;
+                if (red_cost < -tol && sub->getterminate() == 0)
+                {
                     columncounter++;
                     stats.nb_columm[l]++;
                     ms->addcol(xp, l);
                     cplex_upgrade++;
-                }   
+                }
                 master_go = clock();
-                
-                if (red_cost >= -tol) stop[l] = true;
+
+                if (red_cost >= -tol)
+                    stop[l] = true;
             }
 
             sub_stop = clock();
@@ -267,18 +293,22 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
 
             sub->closeblock(l);
 
-            //cout << "Columncounter so far : " << columncounter << endl;
+            // cout << "Columncounter so far : " << columncounter << endl;
 
-            if (onecol && columncounter >= 1) enough = 1;
-        }    // end blocks loop
+            if (onecol && columncounter >= 1)
+                enough = 1;
+        } // end blocks loop
 
         cout << "Columnconter: " << columncounter << endl;
-        if (columncounter == 0) break;
-        if (sub->getalert()) break;
+        if (columncounter == 0)
+            break;
+        if (sub->getalert())
+            break;
 
         clock_stop = clock();
         duration = (1.0 * (clock_stop - clock_go)) / CLOCKS_PER_SEC;
-        if (duration > TIMELIMIT) break;
+        if (duration > TIMELIMIT)
+            break;
     } // end iterations
 
     clock_stop = clock();
@@ -289,24 +319,27 @@ SolverStats solveCPR(qinstance* pb, int par_pricing) {
     cputime = duration;
     dimlast = ms->getdim();
 
-    cout << "\n==================== HISTORIQUE DES SOLVEURS ====================\n";
-    for (int l = 0; l < nblocks; ++l) {
-        cout << "Bloc " << l << " : ";
-        cout << "Sequence = ";
-        for (char s : solver_sequence[l]) cout << s << " ";
-        cout << endl;
-    }
-    cout << "================================================================\n";
+    // cout << "\n==================== HISTORIQUE DES SOLVEURS ====================\n";
+    // for (int l = 0; l < nblocks; ++l) {
+    //     cout << "Bloc " << l << " : ";
+    //     cout << "Sequence = ";
+    //     for (char s : solver_sequence[l]) cout << s << " ";
+    //     cout << endl;
+    // }
+    // cout << "================================================================\n";
 
 TERMINATE:
     delete ms;
     delete sub;
-    if (xpnew) delete[] xpnew;
+    if (xpnew)
+        delete[] xpnew;
     delete[] orderblocks;
 
-    if (env != NULL) {
+    if (env != NULL)
+    {
         status = CPXcloseCPLEX(&env);
-        if (status) {
+        if (status)
+        {
             char errmsg[CPXMESSAGEBUFSIZE];
             fprintf(stderr, "Could not close CPLEX environment.\n");
             CPXgeterrorstring(env, status, errmsg);
@@ -317,9 +350,11 @@ TERMINATE:
     return stats;
 }
 
-void shuffle_array(int* a, int n) {
+void shuffle_array(int *a, int n)
+{
     int i, j, tmp;
-    for (i = n - 1; i > 0; i--) {
+    for (i = n - 1; i > 0; i--)
+    {
         j = rand() % (i + 1);
         tmp = a[i];
         a[i] = a[j];
@@ -327,11 +362,15 @@ void shuffle_array(int* a, int n) {
     }
 }
 
-double* swapentries(double* array, int dim, double p) {
-    double* out = new double[dim];
-    for (int i = 0; i < dim; i++) {
-        if ((rand() / (double)RAND_MAX) <= p) out[i] = 1 - array[i];
-        else out[i] = array[i];
+double *swapentries(double *array, int dim, double p)
+{
+    double *out = new double[dim];
+    for (int i = 0; i < dim; i++)
+    {
+        if ((rand() / (double)RAND_MAX) <= p)
+            out[i] = 1 - array[i];
+        else
+            out[i] = array[i];
     }
     return out;
 }

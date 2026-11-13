@@ -461,7 +461,7 @@ void master::solve(){
 		cout<<"failed to solve the master. Problem = " << pb->name <<endl;
 	}
 //getduals
-	status = CPXgetpi (env, lp, duals, 0, CPXgetnumrows(env,lp)-1);
+	status = CPXgetpi(env, lp, duals, 0, CPXgetnumrows(env,lp)-1);
 
 	if ( status ) {
 		cout<<"failed to get the dual variables. Problem name = " << pb->name <<endl;

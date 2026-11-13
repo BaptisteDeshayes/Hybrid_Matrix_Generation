@@ -165,6 +165,23 @@ def analyze_grover_results(result, k=5):
     return top_k, n_negative
 
 
+import itertools
+
+def exact_enumeration_top_k(qp: QuadraticProgram, active_vars, k=5):
+    n = len(active_vars)
+    results = []
+
+    for bits in itertools.product([0, 1], repeat=n):
+        x_dict = solution_vector_to_dict(bits, active_vars)
+        fval = compute_qubo_energy(qp, x_dict)
+        results.append((bits, fval))
+
+    # tri par énergie croissante
+    results.sort(key=lambda t: t[1])
+
+    return results[:k]
+
+
 # ============================================================
 # MAIN
 # ============================================================
@@ -173,22 +190,18 @@ import sys
 
 if __name__ == "__main__":
 
-    DEBUG = False
+    if len(sys.argv) < 3:
+        raise ValueError(
+            "❌ Usage: python MultiGroverTest.py <fichier.lp> <sortie.csv>"
+        )
 
-    if len(sys.argv) < 2:
-        raise ValueError("❌ Usage: python grover_test.py <fichier.lp>")
+    lp_path = sys.argv[1]
+    output_csv = sys.argv[2]
 
-    lp_path = sys.argv[1]  # chemin du fichier LP
-    lp_dir = os.path.dirname(lp_path)
     lp_file = os.path.basename(lp_path)
 
-    # nom du fichier CSV de sortie
-    output_csv = os.path.join(
-        lp_dir,
-        lp_file.replace(".lp", "_results.csv")
-    )
-
     print(f"\n=== Test de l'instance : {lp_file} ===")
+
 
     qp = QuadraticProgram()
     qp.read_from_lp_file(lp_path)
@@ -232,34 +245,48 @@ if __name__ == "__main__":
 
         m *= l
 
+
+    
+
+
+    
+    top_k_exact = exact_enumeration_top_k(
+        qubo,
+        active_vars,
+        k=5
+    )
+
     # ============================================================
     # CSV GLOBAL (append)
     # ============================================================
 
-    output_csv = os.path.join(lp_dir, "grover_results.csv")
-
-    top_k_str = [
-        f"x={''.join(map(str, s.x))}, "
-        f"f_val={s.fval_original:.6f}, "
-        f"p={s.probability:.4f}"
-        for s in top_k
-    ]
+    
 
     row = {
-        "instance": lp_file,
-        "nb_variables_actives": n_vars,
-        "iterations_grover": n_it,
-        "nb_solutions_negatives": n_negative,
-        "top_1": top_k_str[0] if len(top_k_str) > 0 else "",
-        "top_2": top_k_str[1] if len(top_k_str) > 1 else "",
-        "top_3": top_k_str[2] if len(top_k_str) > 2 else "",
-        "top_4": top_k_str[3] if len(top_k_str) > 3 else "",
-        "top_5": top_k_str[4] if len(top_k_str) > 4 else "",
+    "instance": lp_file,
+    "nb_variables_actives": n_vars,
+    "iterations_grover": n_it,
+    "nb_solutions_negatives": n_negative,
     }
+
+    # Ajout des solutions sur la même ligne
+    for i, s in enumerate(top_k, start=1):
+        row[f"x_{i}"] = "{"+", ".join(map(str, s.x)) + "}"
+        row[f"f_{i}"] = s.fval_original
+        row[f"p_{i}"] = s.probability
+
+    # Ajout des solutions exactes sur la même ligne
+    for i, (x_bits, fval) in enumerate(top_k_exact, start=1):
+        row[f"ex_x_{i}"] = "{"+", ".join(map(str, x_bits)) + "}"
+        row[f"ex_f_{i}"] = fval
+
 
     df = pd.DataFrame([row])
 
-    # 👉 append sans écraser
+
+
+
+    # append sans écraser
     if os.path.exists(output_csv):
         df.to_csv(output_csv, mode="a", header=False, index=False)
     else:
