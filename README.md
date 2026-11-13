@@ -53,7 +53,7 @@ mkdir -p ../../result/magi_output
 ./cpsolver \
   ../../instances/sonet/slimsonet/ins.16.v2_nc_qc.lp \
   ../../instances/blocks/separatesonets/ins.16.v2_nc_qc.txt \
-  ../../result/magi_output/ins_16_v2.csv \
+  ../../result/ins_16_v2.csv \
   1 1 0 0 0 0 0 0 0 0 ins.16.v2
 ```
 
