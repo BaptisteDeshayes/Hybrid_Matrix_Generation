@@ -1,5 +1,7 @@
 # Hybrid Matrix Generation
 
+This repository contains a column-generation solver for SONET instances. The C++ program uses CPLEX for the master problem and classical subproblems. By default, the pricing solver uses `dimod`'s simulated annealing through `src/quantum_Dwaves.py`.
+
 ## Reference
 
 This repository contains the code developed for the research article:
@@ -14,7 +16,6 @@ The article is authored by:
 
 If you use this code in your research, please cite the associated article.
 
-This repository contains a column-generation solver for SONET instances. The C++ program uses CPLEX for the master problem and classical subproblems. By default, the pricing solver uses `dimod`'s simulated annealing through `src/quantum_Dwaves.py`.
 
 ## Repository layout
 
