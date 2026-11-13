@@ -54,10 +54,10 @@ mkdir -p ../../result/magi_output
   ../../instances/sonet/slimsonet/ins.16.v2_nc_qc.lp \
   ../../instances/blocks/separatesonets/ins.16.v2_nc_qc.txt \
   ../../result/magi_output/ins_16_v2.csv \
-  1 1 0 0 0 0 0 0 0 0
+  1 1 0 0 0 0 0 0 0 0 ins.16.v2
 ```
 
-Le premier fichier est l'instance LP, le deuxième sa définition de blocs et le troisième le CSV de sortie. Les dix valeurs finales sont les paramètres requis par le programme, dans l'ordre suivant :
+Le premier fichier est l'instance LP, le deuxième sa définition de blocs et le troisième le CSV de sortie. Les onzes valeurs finales sont les paramètres requis par le programme, dans l'ordre suivant :
 
 | Position | Paramètre | Valeur de l'exemple |
 | --- | --- | ---: |
@@ -71,6 +71,7 @@ Le premier fichier est l'instance LP, le deuxième sa définition de blocs et le
 | 8 | `swap` | `0` |
 | 9 | `kframe` | `0` |
 | 10 | `seed` | `0` |
+| 11 | `dummy`| |`ins.16.v2`|
 
 Le programme écrit les résultats et les statistiques par bloc dans `result/magi_output/ins_16_v2.csv`. Si le CSV existe déjà, les résultats de la même instance sont agrégés avec les exécutions précédentes; ils ne sont pas ajoutés comme des lignes d'historique distinctes.
 

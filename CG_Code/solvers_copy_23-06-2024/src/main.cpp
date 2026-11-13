@@ -19,36 +19,41 @@ using namespace std;
 #include "qinstance.h"
 #include "globalvariables.h"
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv)
+{
 
     // --- Lecture des paramètres ---
-    char* input_name;
-    char* blockfile;
-    char* output_name;
+    char *input_name;
+    char *blockfile;
+    char *output_name;
     int par_pricing;
     int kframe;
     int seed;
     par_write = 0;
 
-    if (argc >= 14) {
-        input_name  = argv[1];
-        blockfile   = argv[2];
+    if (argc >= 14)
+    {
+        input_name = argv[1];
+        blockfile = argv[2];
         output_name = argv[3];
         par_pricing = atoi(argv[4]);
-        BIGM_perc   = atof(argv[5]);
-        earlystop   = atoi(argv[6]);
-        populate    = atoi(argv[7]);
-        addallcols  = atoi(argv[8]);
-        masterdel   = atoi(argv[9]);
-        onecol      = atoi(argv[10]);
-        swap_param  = atoi(argv[11]);
-        kframe      = atoi(argv[12]);
-        seed        = atoi(argv[13]);
-        if (argc == 15) {
+        BIGM_perc = atof(argv[5]);
+        earlystop = atoi(argv[6]);
+        populate = atoi(argv[7]);
+        addallcols = atoi(argv[8]);
+        masterdel = atoi(argv[9]);
+        onecol = atoi(argv[10]);
+        swap_param = atoi(argv[11]);
+        kframe = atoi(argv[12]);
+        seed = atoi(argv[13]);
+        if (argc == 15)
+        {
             out_path = argv[14];
             par_write = 1;
         }
-    } else {
+    }
+    else
+    {
         printf("ERROR INPUT: \n lp_name \t block_name \t out_name \t par_pricing \t perc_bigm \t earlystop \t (populate \t addallcols \t masterdel \t onecol \t swap \t kframe \t seed)\n");
         exit(2);
     }
@@ -57,17 +62,17 @@ int main(int argc, char** argv) {
     // 🔹 Extraction de la version X.vY depuis input_name
     // ==========================================================
     string inputname_str = input_name;
-    
 
     regex version_pattern(R"(ins\.(\d+\.v\d+))");
     smatch match;
 
-    if (regex_search(inputname_str, match, version_pattern)) {
-        version = match[1];  // ex: "16.v1"
+    if (regex_search(inputname_str, match, version_pattern))
+    {
+        version = match[1]; // ex: "16.v1"
     }
 
-    //cout << "Version détectée : " << version << endl;
-    // ==========================================================
+    // cout << "Version détectée : " << version << endl;
+    //  ==========================================================
 
     string output_filename = output_name;
 
@@ -77,12 +82,15 @@ int main(int argc, char** argv) {
     bool file_exists = false;
 
     ifstream infile(output_filename);
-    if (infile.good()) {
+    if (infile.good())
+    {
         file_exists = true;
         string line;
         bool first = true;
-        while (getline(infile, line)) {
-            if (first) {
+        while (getline(infile, line))
+        {
+            if (first)
+            {
                 header = line;
                 first = false;
                 continue;
@@ -113,12 +121,13 @@ int main(int argc, char** argv) {
     header_ss << "input_name;version;pb_density;sol;k;cplex;cplex_find;dimlast;"
               << "cputime;time_master;time_total_master;time_pricing;time_total_pricing;nb_exec";
 
-    for (int b = 0; b < nb_blocks; ++b) {
-        header_ss << ";block_" << b+1 << "_countQ";
-        header_ss << ";block_" << b+1 << "_countC";
-        header_ss << ";block_" << b+1 << "_firstC";
-        header_ss << ";block_" << b+1 << "_lastQ";
-        header_ss << ";block_" << b+1 << "_nbColumn";
+    for (int b = 0; b < nb_blocks; ++b)
+    {
+        header_ss << ";block_" << b + 1 << "_countQ";
+        header_ss << ";block_" << b + 1 << "_countC";
+        header_ss << ";block_" << b + 1 << "_firstC";
+        header_ss << ";block_" << b + 1 << "_lastQ";
+        header_ss << ";block_" << b + 1 << "_nbColumn";
     }
     header_ss << endl;
 
@@ -129,13 +138,16 @@ int main(int argc, char** argv) {
     ostringstream new_csv;
     new_csv << fixed << setprecision(6);
 
-    if (file_exists) {
-        for (string& line : lines) {
+    if (file_exists)
+    {
+        for (string &line : lines)
+        {
             stringstream ss(line);
             string instance_name;
             getline(ss, instance_name, ';');
 
-            if (instance_name == input_name) {
+            if (instance_name == input_name)
+            {
                 updated = true;
 
                 vector<string> tokens;
@@ -143,19 +155,19 @@ int main(int argc, char** argv) {
                 while (getline(ss, token, ';'))
                     tokens.push_back(token);
 
-                double pb_density   = stod(tokens[1]);
-                double old_sol      = stod(tokens[2]);
-                double old_k        = stod(tokens[3]);
-                double old_cplex    = stod(tokens[4]);
-                double old_upgrade  = stod(tokens[5]);
-                double old_dimlast  = stod(tokens[6]);
-                int nb_exec         = stoi(tokens[12]);
-                int new_nb_exec     = nb_exec + 1;
+                double pb_density = stod(tokens[1]);
+                double old_sol = stod(tokens[2]);
+                double old_k = stod(tokens[3]);
+                double old_cplex = stod(tokens[4]);
+                double old_upgrade = stod(tokens[5]);
+                double old_dimlast = stod(tokens[6]);
+                int nb_exec = stoi(tokens[12]);
+                int new_nb_exec = nb_exec + 1;
 
-                double avg_k        = (old_k * nb_exec + new_k) / new_nb_exec;
-                double avg_cplex    = (old_cplex * nb_exec + new_cplex_calls) / new_nb_exec;
-                double avg_upgrade  = (old_upgrade * nb_exec + new_cplex_upgrade) / new_nb_exec;
-                double avg_dimlast  = (old_dimlast * nb_exec + new_dimlast) / new_nb_exec;
+                double avg_k = (old_k * nb_exec + new_k) / new_nb_exec;
+                double avg_cplex = (old_cplex * nb_exec + new_cplex_calls) / new_nb_exec;
+                double avg_upgrade = (old_upgrade * nb_exec + new_cplex_upgrade) / new_nb_exec;
+                double avg_dimlast = (old_dimlast * nb_exec + new_dimlast) / new_nb_exec;
 
                 new_csv << input_name << ";" << version << ";" << pb.density << ";" << sol << ";"
                         << avg_k << ";" << avg_cplex << ";" << avg_upgrade << ";"
@@ -166,19 +178,21 @@ int main(int argc, char** argv) {
                 int first_block_idx = 13;
                 int old_nb_blocks = (tokens.size() - first_block_idx) / 5;
 
-                if (old_nb_blocks == nb_blocks) {
-                    for (int b = 0; b < nb_blocks; ++b) {
-                        double old_Q      = stod(tokens[first_block_idx + 5*b]);
-                        double old_C      = stod(tokens[first_block_idx + 5*b + 1]);
-                        double old_firstC = stod(tokens[first_block_idx + 5*b + 2]);
-                        double old_lastQ  = stod(tokens[first_block_idx + 5*b + 3]);
-                        double old_nbCol  = stod(tokens[first_block_idx + 5*b + 4]);
+                if (old_nb_blocks == nb_blocks)
+                {
+                    for (int b = 0; b < nb_blocks; ++b)
+                    {
+                        double old_Q = stod(tokens[first_block_idx + 5 * b]);
+                        double old_C = stod(tokens[first_block_idx + 5 * b + 1]);
+                        double old_firstC = stod(tokens[first_block_idx + 5 * b + 2]);
+                        double old_lastQ = stod(tokens[first_block_idx + 5 * b + 3]);
+                        double old_nbCol = stod(tokens[first_block_idx + 5 * b + 4]);
 
-                        double avg_Q      = (old_Q * nb_exec + stats.count_Q[b]) / new_nb_exec;
-                        double avg_C      = (old_C * nb_exec + stats.count_C[b]) / new_nb_exec;
+                        double avg_Q = (old_Q * nb_exec + stats.count_Q[b]) / new_nb_exec;
+                        double avg_C = (old_C * nb_exec + stats.count_C[b]) / new_nb_exec;
                         double avg_firstC = (old_firstC * nb_exec + stats.first_C_index[b]) / new_nb_exec;
-                        double avg_lastQ  = (old_lastQ * nb_exec + stats.last_Q_index[b]) / new_nb_exec;
-                        double avg_nbCol  = (old_nbCol * nb_exec + stats.nb_columm[b]) / new_nb_exec;
+                        double avg_lastQ = (old_lastQ * nb_exec + stats.last_Q_index[b]) / new_nb_exec;
+                        double avg_nbCol = (old_nbCol * nb_exec + stats.nb_columm[b]) / new_nb_exec;
 
                         new_csv << ";" << avg_Q << ";" << avg_C << ";" << avg_firstC
                                 << ";" << avg_lastQ << ";" << avg_nbCol;
@@ -186,13 +200,16 @@ int main(int argc, char** argv) {
                 }
 
                 new_csv << endl;
-            } else {
+            }
+            else
+            {
                 new_csv << line << endl;
             }
         }
     }
 
-    if (!updated) {
+    if (!updated)
+    {
         if (!file_exists)
             new_csv << dynamic_header;
 
@@ -202,7 +219,8 @@ int main(int argc, char** argv) {
                 << time_total_master << ";" << time_pricing << ";" << time_total_pricing
                 << ";1";
 
-        for (int b = 0; b < nb_blocks; ++b) {
+        for (int b = 0; b < nb_blocks; ++b)
+        {
             new_csv << ";" << stats.count_Q[b] << ";" << stats.count_C[b]
                     << ";" << stats.first_C_index[b]
                     << ";" << stats.last_Q_index[b]
@@ -213,7 +231,8 @@ int main(int argc, char** argv) {
 
     // --- Écriture du fichier ---
     ofstream writer(output_filename, ios::out);
-    if (!writer.is_open()) {
+    if (!writer.is_open())
+    {
         cerr << "Erreur : impossible d'ouvrir le fichier " << output_filename << endl;
         return 1;
     }
@@ -228,8 +247,9 @@ int main(int argc, char** argv) {
 
     // --- Affichage console ---
     cout << "\n=== Résumé SolverStats ===" << endl;
-    for (int b = 0; b < nb_blocks; ++b) {
-        cout << "Bloc " << b+1 << " : "
+    for (int b = 0; b < nb_blocks; ++b)
+    {
+        cout << "Bloc " << b + 1 << " : "
              << "Q=" << stats.count_Q[b]
              << ", C=" << stats.count_C[b]
              << ", firstC=" << stats.first_C_index[b]

@@ -3,66 +3,66 @@
 #define GLOBALVARIABLES_H
 
 #include <iostream>
-#include<fstream>
-#include<vector>
-#include<string>
+#include <fstream>
+#include <vector>
+#include <string>
 #include "master.h"
 #include "pricing.h"
 #include "qinstance.h"
 
-//#include "parameters.h"
+// #include "parameters.h"
 
-//global variables
+// global variables
 
 class pricing;
 class master;
-//class qinstance;
+// class qinstance;
 extern char add_qc;
-extern char * output_name;
+extern char *output_name;
 extern int maxit;
 extern double BIGM;
 extern double BIGM_perc;
 extern double tol;
-extern master*	ms;
-extern pricing*	sub;
-//extern vector <double> x0;
-//extern vector <double> xk;
+extern master *ms;
+extern pricing *sub;
+// extern vector <double> x0;
+// extern vector <double> xk;
 extern clock_t iBBSDstart, iBBSDopt, CRtimestart, CRtimestop, branchleftstart, branchleftstop, branchrightstart, branchrightstop;
 extern clock_t adjuststart, adjuststop, timelimBBstart, timelimBBstop;
 extern ofstream timnod;
 extern double iBBSDoptdur, CRtime, branchlefttime, branchrighttime, adjusttime, timeRestart;
 extern int nodesBBSD, n_pruned_infeas, n_pruned_bound, n_pruned_opt, nodesCplex, nodesCplexint, nodesBBSDint, nadjust, nleft, nright;
 extern int pricingint;
-//extern vector <vector <double> > sigma;
+// extern vector <vector <double> > sigma;
 extern int prob;
 extern int unbounded;
-extern vector <double> xopt_BB;
-extern vector <double> xopt;
+extern vector<double> xopt_BB;
+extern vector<double> xopt;
 extern double sol;
 extern double cputime;
 extern double tempo;
 extern int k;
 extern int dimlast;
 extern double obj_mas;
-//extern double* newcost;
-extern double* gradf;
+// extern double* newcost;
+extern double *gradf;
 extern double tolerance;
-//extern bool cuts;
+// extern bool cuts;
 extern ofstream output;
 extern double timelim;
 extern int timelim_reached;
 extern int par_right_cols;
 extern int par_gradientcuts;
 
-extern char* out_path;
+extern char *out_path;
 extern int par_write;
 
 extern vector<double> currentsol, currenttime;
-//#endif
+// #endif
 
 extern double UB;
 extern double LB;
-//extern double dualbound;
+// extern double dualbound;
 
 extern double time_master;
 extern double time_restart_master;
@@ -85,7 +85,5 @@ extern int swap_param;
 extern int cplex_solve_calls;
 extern int cplex_upgrade;
 extern std::string version;
-
-
 
 #endif

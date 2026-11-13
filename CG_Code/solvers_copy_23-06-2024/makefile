@@ -1,8 +1,8 @@
 SYSTEM     = x86-64_linux
 LIBFORMAT  = static_pic
 
-#CPLEXDIR      =/opt/ibm/ILOG/CPLEX_Studio2211/cplex
-CPLEXDIR      = /softs/ibm/ILOG/cplex_studio2211/cplex
+CPLEXDIR      =/opt/ibm/ILOG/CPLEX_Studio2211/cplex
+#CPLEXDIR      = /softs/ibm/ILOG/cplex_studio2211/cplex
 
 #CC  = g++ -O3
 CC  = g++ -g
