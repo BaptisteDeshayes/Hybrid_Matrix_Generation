@@ -1,51 +1,62 @@
 # Hybrid Matrix Generation
 
-Ce dépôt contient un solveur de génération de colonnes pour des instances SONET. Le programme C++ utilise CPLEX pour le problème maître et les sous-problèmes classiques. Le solveur de pricing appelé par défaut utilise le recuit simulé de `dimod` via `src/quantum_Dwaves.py`.
+This repository contains a column-generation solver for SONET instances. The C++ program uses CPLEX for the master problem and classical subproblems. By default, the pricing solver uses `dimod`'s simulated annealing through `src/quantum_Dwaves.py`.
 
-## Organisation
+## Repository layout
 
 ```text
 Hybrid_Matrix_Generation/
 ├── CG_Code/solvers_copy_23-06-2024/
-│   ├── src/                 # Code C++, scripts Python et solveur
+│   ├── src/                   # C++ code, Python scripts, and solver
 │   └── makefile
 ├── instances/
-│   ├── sonet/slimsonet/     # Fichiers LP des instances
-│   └── blocks/separatesonets/ # Fichiers de partition en blocs
-└── result/magi_output/      # Résultats CSV
+│   ├── sonet/slimsonet/       # Instance LP files
+│   └── blocks/separatesonets/ # Block partition files
+└── result/magi_output/        # CSV results
 ```
 
-Chaque instance utilisée par `cpsolver` nécessite un fichier `.lp` et le fichier `.txt` décrivant ses blocs. Les deux fichiers doivent porter le même nom de base.
+Each instance used by `cpsolver` requires an `.lp` file and a `.txt` file describing its blocks. Both files must have the same base name.
 
-## Prérequis
+## Requirements
 
-- C++ et `make`.
-- IBM ILOG CPLEX installé, avec les bibliothèques, les en-têtes et une licence valide.
-- Python 3.12 et `dimod` pour le pricing par recuit simulé.
+- C++ and `make`.
+- IBM ILOG CPLEX installed, with its libraries, headers, and a valid license.
+- Python 3.12 and `dimod` for simulated-annealing pricing.
 
-Le `makefile` définit actuellement `CPLEXDIR` comme `/softs/ibm/ILOG/cplex_studio2211/cplex`. Si CPLEX est installé ailleurs, adaptez cette variable dans `CG_Code/solvers_copy_23-06-2024/makefile`.
+The `makefile` currently sets `CPLEXDIR` to `/softs/ibm/ILOG/cplex_studio2211/cplex`. If CPLEX is installed elsewhere, update this variable in `CG_Code/solvers_copy_23-06-2024/makefile`.
 
-Le chemin de l'interpréteur Python est également défini en dur dans `src/pricing.cpp` (`~/env/qantumenv/bin/python3.12`). Avant l'exécution, vérifiez qu'il existe et que cet environnement contient `dimod`; sinon, remplacez-le par le chemin de votre interpréteur Python. Le script est lancé depuis le dossier `CG_Code/solvers_copy_23-06-2024`, donc le chemin `src/quantum_Dwaves.py` est relatif à ce dossier.
+The Python interpreter path is hard-coded in `src/pricing.cpp` (`~/env/qantumenv/bin/python3.12`). Before running the program, make sure this path exists and that the environment contains `dimod`; otherwise, replace it with the path to your Python interpreter. The script is launched from `CG_Code/solvers_copy_23-06-2024`, so `src/quantum_Dwaves.py` is relative to that directory.
 
-## Compiler
+## Choose the pricing solver
 
-Depuis la racine du dépôt :
+The pricing solver is selected in `CG_Code/solvers_copy_23-06-2024/src/solver.cpp`, where the two alternatives are next to each other:
+
+```cpp
+auto quantum_solution = sub->solve_dwave(); // vector of unordered_map<string,int>
+// auto quantum_solution = sub->solve_qaoa(); // vector of unordered_map<string,int>
+```
+
+To use QAOA instead of D-Wave, comment out the `solve_dwave()` line and uncomment the `solve_qaoa()` line. To switch back, do the reverse. Keep exactly one of these lines active, then rebuild the executable with `make` from `CG_Code/solvers_copy_23-06-2024`. CPLEX remains part of the existing pricing flow and is used by the solver's classical fallback logic.
+
+## Build
+
+From the repository root:
 
 ```bash
 cd CG_Code/solvers_copy_23-06-2024
 make
 ```
 
-La compilation crée l'exécutable `cpsolver` dans ce dossier. Pour supprimer l'exécutable et les fichiers objets avant de recompiler :
+The build creates the `cpsolver` executable in this directory. To remove the executable and object files before rebuilding:
 
 ```bash
 make clean
 make
 ```
 
-## Exécuter l'instance 16.v2
+## Run instance 16.v2
 
-Depuis `CG_Code/solvers_copy_23-06-2024`, lancer :
+From `CG_Code/solvers_copy_23-06-2024`, run:
 
 ```bash
 mkdir -p ../../result/magi_output
@@ -57,9 +68,9 @@ mkdir -p ../../result/magi_output
   1 1 0 0 0 0 0 0 0 0 ins.16.v2
 ```
 
-Le premier fichier est l'instance LP, le deuxième sa définition de blocs et le troisième le CSV de sortie. Les onzes valeurs finales sont les paramètres requis par le programme, dans l'ordre suivant :
+The first file is the instance LP, the second is its block definition, and the third is the output CSV. The final eleven values are the parameters required by the program, in this order:
 
-| Position | Paramètre | Valeur de l'exemple |
+| Position | Parameter | Example value |
 | --- | --- | ---: |
 | 1 | `par_pricing` | `1` |
 | 2 | `BIGM_perc` | `1` |
@@ -71,27 +82,27 @@ Le premier fichier est l'instance LP, le deuxième sa définition de blocs et le
 | 8 | `swap` | `0` |
 | 9 | `kframe` | `0` |
 | 10 | `seed` | `0` |
-| 11 | `dummy`| |`ins.16.v2`|
+| 11 | `dummy` | `ins.16.v2` |
 
-Le programme écrit les résultats et les statistiques par bloc dans `result/magi_output/ins_16_v2.csv`. Si le CSV existe déjà, les résultats de la même instance sont agrégés avec les exécutions précédentes; ils ne sont pas ajoutés comme des lignes d'historique distinctes.
+The program writes results and per-block statistics to `result/magi_output/ins_16_v2.csv`. If the CSV already exists, results for the same instance are aggregated with previous runs rather than appended as separate history rows.
 
-## Utiliser une autre instance
+## Use another instance
 
-Remplacez les deux chemins d'entrée par les fichiers `.lp` et `.txt` correspondants, en conservant le même nom de base. Par exemple, pour `ins.17.v2_nc_qc`, utilisez :
+Replace the two input paths with the corresponding `.lp` and `.txt` files, keeping the same base name. For example, for `ins.17.v2_nc_qc`, use:
 
 ```text
 ../../instances/sonet/slimsonet/ins.17.v2_nc_qc.lp
 ../../instances/blocks/separatesonets/ins.17.v2_nc_qc.txt
 ```
 
-Vous pouvez choisir un autre nom de CSV dans `../../result/magi_output/` pour séparer les résultats.
+You can choose a different CSV filename in `../../result/magi_output/` to keep results separate.
 
-## Export optionnel du LP « arrow »
+## Optional arrow LP export
 
-Un dernier argument facultatif permet de demander l'export du LP transformé par le constructeur de l'instance. Cet argument doit être un dossier existant et se terminer par `/`, car le programme lui concatène le nom du fichier. Sans cet argument, l'export n'est pas activé. Cet export est distinct du CSV des résultats.
+An optional final argument requests the export of the LP transformed by the instance builder. This argument must be an existing directory ending in `/`, because the program appends the filename to it. Without this argument, export is disabled. This export is separate from the results CSV.
 
-## Dépannage
+## Troubleshooting
 
-- `make` ne trouve pas CPLEX : vérifiez `CPLEXDIR` et la présence de `include/` et `lib/` dans l'installation.
-- Le programme ne trouve pas les fichiers d'entrée : exécutez-le depuis `CG_Code/solvers_copy_23-06-2024` et vérifiez les chemins relatifs.
-- Le pricing ne démarre pas ou aucune solution n'est lue : vérifiez le chemin Python dans `src/pricing.cpp`, l'installation de `dimod` et l'exécution depuis le dossier du projet.
+- `make` cannot find CPLEX: check `CPLEXDIR` and make sure the installation contains `include/` and `lib/`.
+- The program cannot find the input files: run it from `CG_Code/solvers_copy_23-06-2024` and check the relative paths.
+- Pricing does not start or no solution is read: check the Python path in `src/pricing.cpp`, the `dimod` installation, and that you are running from the project directory.
