@@ -1,5 +1,19 @@
 # Hybrid Matrix Generation
 
+## Reference
+
+This repository contains the code developed for the research article:
+
+**"[Exact Quantum Decomposition for Binary Quadratic Problems]"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)).
+
+The article is authored by:
+
+- **Baptiste Deshayes** — Laboratoire d'Informatique de Paris Nord (LIPN), Université Sorbonne Paris Nord ([deshayes@lipn.univ-paris13.fr](mailto:deshayes@lipn.univ-paris13.fr)).
+- **Silvia Di Gregorio** — Laboratoire d'Informatique de Paris Nord (LIPN), Université Sorbonne Paris Nord ([digregorio@lipn.univ-paris13.fr](mailto:digregorio@lipn.univ-paris13.fr)).
+- **Lucas Létocart** — Laboratoire d'Informatique de Paris Nord (LIPN), Université Sorbonne Paris Nord ([letocart@lipn.univ-paris13.fr](mailto:letocart@lipn.univ-paris13.fr)).
+
+If you use this code in your research, please cite the associated article.
+
 This repository contains a column-generation solver for SONET instances. The C++ program uses CPLEX for the master problem and classical subproblems. By default, the pricing solver uses `dimod`'s simulated annealing through `src/quantum_Dwaves.py`.
 
 ## Repository layout
