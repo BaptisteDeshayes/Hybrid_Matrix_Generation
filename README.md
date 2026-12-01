@@ -6,7 +6,7 @@ This repository contains a column-generation solver for SONET instances. The C++
 
 This repository contains the code developed for the research article:
 
-**"Exact Quantum Decomposition for Binary Quadratic Problems"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)).
+**"Decomposition for Binary Quadratic Problems: Combining Exact and Quantum Methods"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)).
 
 The article is authored by:
 
